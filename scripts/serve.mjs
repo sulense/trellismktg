@@ -27,6 +27,33 @@ const MIME = {
 };
 
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg']);
+const cache = new Map();
+
+const getCompressed = (filePath, ext, ae) => {
+  const mtime = fs.statSync(filePath).mtimeMs;
+  const encoding = COMPRESSIBLE.has(ext)
+    ? ae.includes('br')
+      ? 'br'
+      : ae.includes('gzip')
+        ? 'gzip'
+        : 'raw'
+    : 'raw';
+  const key = `${filePath}|${mtime}|${encoding}`;
+  const hit = cache.get(key);
+  if (hit) return { encoding, body: hit };
+
+  const raw = fs.readFileSync(filePath);
+  let body = raw;
+  if (encoding === 'br') {
+    body = zlib.brotliCompressSync(raw, {
+      params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 4 },
+    });
+  } else if (encoding === 'gzip') {
+    body = zlib.gzipSync(raw, { level: 6 });
+  }
+  cache.set(key, body);
+  return { encoding, body };
+};
 
 const server = http.createServer((req, res) => {
   const reqUrl = (req.url || '/').split('?')[0];
@@ -62,23 +89,16 @@ const server = http.createServer((req, res) => {
   ) {
     headers['Cache-Control'] = 'public, max-age=31536000, immutable';
   } else {
-    headers['Cache-Control'] = 'public, max-age=3600';
+    headers['Cache-Control'] = 'no-cache';
   }
 
-  const raw = fs.readFileSync(filePath);
   const ae = req.headers['accept-encoding'] || '';
-  if (COMPRESSIBLE.has(ext) && ae.includes('br')) {
-    headers['Content-Encoding'] = 'br';
-    res.writeHead(200, headers);
-    res.end(zlib.brotliCompressSync(raw));
-  } else if (COMPRESSIBLE.has(ext) && ae.includes('gzip')) {
-    headers['Content-Encoding'] = 'gzip';
-    res.writeHead(200, headers);
-    res.end(zlib.gzipSync(raw));
-  } else {
-    res.writeHead(200, headers);
-    res.end(raw);
+  const { encoding, body } = getCompressed(filePath, ext, ae);
+  if (encoding !== 'raw') {
+    headers['Content-Encoding'] = encoding;
   }
+  res.writeHead(200, headers);
+  res.end(body);
 });
 
 server.listen(PORT, HOST, () => {

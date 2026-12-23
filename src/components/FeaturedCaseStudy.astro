@@ -18,83 +18,93 @@ const {
 } = Astro.props;
 ---
 
-<!-- Exact warm sand sunlit vertical-tile framed card (#1cab86d -> #1c531b9: 0 50px padding, 160px vertical rhythm) -->
+<!-- Exact warm sand sunlit vertical-tile framed card (#1cab86d -> #1c531b9: 150px 50px desktop, 100px laptop, 50/25px mobile) -->
 <section class="framed-outer">
-  <div class="framed-inner bg-sand text-primary py-20 lg:pt-[160px] lg:pb-[136px] px-5 lg:px-[50px]">
+  <div class="framed-inner bg-sand text-primary pt-[50px] pb-[25px] md:py-[100px] desk:py-[150px] px-[25px] md:px-[50px]">
     <picture>
       <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
       <img
         src="/media/hero/sand-tile-desktop.webp"
-        width="1440"
-        height="900"
+        width="1500"
+        height="1000"
         alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
         data-parallax
-        class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        class="absolute inset-x-0 -top-[60px] w-full h-[calc(100%+120px)] object-cover object-center -z-10 pointer-events-none select-none"
       />
     </picture>
 
-    <div class="max-w-[1290px] mx-auto">
-      <!-- Centered header (#e9237d0): kicker 12px + 48px heading in 700px column -->
-      <div class="text-center mb-10 lg:mb-[70px] cv-auto" data-reveal="up">
+    <div class="max-w-[400px] sm:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1340px] mx-auto">
+      <!-- Centered header (#e9237d0): kicker 12px + 48px heading in 700px column, 50px gap below -->
+      <div class="text-center mb-[25px] md:mb-[50px] cv-auto" data-reveal="up">
         <LeafKicker text={kicker} align="center" showLeaf={false} />
-        <h2 class="mt-[20px] max-w-[700px] mx-auto text-primary heading-accent text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.2]" set:html={headingHtml} />
+        <h2
+          class="mt-[12px] md:mt-[15px] max-w-[700px] mx-auto text-primary heading-accent-bright text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2]"
+          set:html={headingHtml}
+        />
       </div>
 
-      <!-- Case Study Card (#d8d5a69): cream, radius 20, 460px tall, floating logo badge (#3f697c1) -->
-      <div class="relative" data-reveal="zoom">
-        <div class="mb-4 lg:mb-0 lg:absolute lg:-left-[20px] lg:top-[40px] z-20 flex justify-center lg:block">
-          <div class="inline-flex items-center justify-center bg-white rounded-[15px] p-[15px] w-[175px] h-[80px] shadow-[0_25px_100px_rgba(0,0,0,0.15)]">
+      <!-- Case Study Card (#d8d5a69): cream, radius 20, exact live 1340px width & 460px desktop height, floating grayscale 504 badge -->
+      <div class="relative">
+        <div
+          class="absolute -left-[10px] top-[15px] md:-left-[20px] md:top-[40px] z-20"
+          data-reveal="slide-left"
+          data-reveal-delay="160"
+        >
+          <div class="inline-flex items-center justify-center bg-white rounded-[10px] md:rounded-[15px] p-[10px] md:p-[15px] w-[125px] md:w-[150px] lg:w-[175px] shadow-[0_25px_100px_rgba(0,0,0,0.25)]">
             <Image
               src={logo504}
               alt="504 Real Estate Media logo"
-              width={145}
-              height={30}
-              widths={[145, 290]}
-              sizes="145px"
+              width={150}
+              height={50}
+              widths={[150, 300]}
+              sizes="(max-width: 767px) 100px, (max-width: 1024px) 120px, 150px"
               format="webp"
               loading="lazy"
               decoding="async"
-              class="w-[145px] h-[50px] object-contain"
+              class="w-[100px] h-[30px] md:w-[120px] md:h-[40px] lg:w-[150px] lg:h-[50px] object-contain grayscale"
             />
           </div>
         </div>
 
-        <div class="rounded-[20px] bg-cream p-[10px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] flex flex-col lg:flex-row lg:h-[460px]">
-          <!-- Left map visual: 10px pad -> #EAE3D2 radius-10 frame with 10px inset (#5f5a4a8 -> #9351991) -->
-          <div class="p-[10px] lg:w-[762px] shrink-0 cv-auto">
-            <div class="rounded-[10px] bg-sand p-[10px] h-full">
+        <div
+          class="rounded-[10px] md:rounded-[20px] bg-cream shadow-[0_25px_100px_rgba(0,0,0,0.25)] flex flex-col md:flex-row lg:min-h-[380px] desk:h-[460px]"
+          data-reveal="zoom"
+        >
+          <!-- Left map visual (#5f5a4a8 -> #9351991): 60% desktop / 50% tablet width, clean cream inset (zero brown edge) -->
+          <div class="p-0 md:p-[15px] md:pr-0 md:w-[50%] lg:w-[60%] shrink-0 cv-auto">
+            <div class="rounded-t-[10px] md:rounded-[10px] h-full overflow-hidden">
               <Picture
                 src={map504Img}
                 formats={['webp']}
                 widths={[480, 768]}
-                sizes="(max-width: 1024px) 90vw, 722px"
-                quality={76}
+                sizes="(max-width: 767px) 92vw, (max-width: 1024px) 48vw, 760px"
+                quality={78}
                 alt="Local Google Map Pack ranking progression for 504 Real Estate Media across New Orleans"
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover block trellis-photo-hover"
+                class="w-full h-[220px] md:h-full object-cover block trellis-photo-hover"
               />
             </div>
           </div>
 
-          <!-- Right copy (#c398ff6): 40px padding, vertically centered -->
-          <div class="p-6 lg:p-[40px] flex-1 flex flex-col justify-center items-start">
+          <!-- Right copy (#c398ff6): 40% desktop / 50% tablet width, vertically centered, exact 2-line H3 wrap -->
+          <div class="p-[20px] md:p-[25px] lg:p-[36px] desk:p-[40px] md:w-[50%] lg:w-[40%] flex flex-col justify-center items-start">
             <LeafKicker text="Case Study" />
-            <h3 class="mt-[19px] max-w-[428px] text-primary heading-accent text-[26px] sm:text-[30px] lg:text-[36px] leading-[1.2]">
-              From zero rankings to <b>#1 across the city</b>
+            <h3 class="mt-[16px] max-w-[300px] lg:max-w-[350px] desk:max-w-none text-primary heading-accent-bright text-[22px] md:text-[28px] desk:text-[36px] leading-[1.2]">
+              From zero rankings to <b>#1</b><br class="hidden desk:block" /> <b>across the city</b>
             </h3>
-            <p class="mt-[21px] max-w-[400px] text-body text-[16px] leading-[1.6] m-0">
+            <p class="mt-[16px] mb-[10px] max-w-[350px] desk:max-w-[400px] text-body font-sans text-[14px] desk:text-[16px] leading-[1.6]">
               We helped 504 Real Estate Media &amp; Photography go from ranking for nearly nothing, to ranking in the top 3 across the city – in the local map pack and standard organic rankings.
             </p>
-            <div class="mt-[30px]">
+            <div class="mt-[16px]">
               <Button
                 href="/case-study/504-imaging-media-3/"
                 variant="primary"
-                class="!text-[12px]"
-                ariaLabel="View 504 Real Estate Media SEO case study"
+                class="!text-[10px] lg:!text-[11px] desk:!text-[12px] !px-[20px] !py-[11px] lg:!px-[25px] lg:!py-[14px] desk:!px-[30px] desk:!py-[15px]"
+                ariaLabel="View Case Study: 504 Real Estate Media SEO"
               >
                 <svg aria-hidden="true" width="12" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -107,28 +117,32 @@ const {
           </div>
         </div>
 
-        <!-- Overlapping email screenshot speech bubble (#7f781b2) + Gary R. Mendoza (#40a56e2) -->
-        <div class="relative z-10 mt-6 lg:-mt-[69px] lg:ml-[65px] max-w-[645px]" data-reveal="up">
+        <!-- Overlapping email screenshot speech bubble (#d363c29: 50% width = 670px desktop, left 5%, top 85% overlap) + Gary R. Mendoza -->
+        <div
+          class="relative z-10 -mt-[10px] md:-mt-[58px] desk:-mt-[69px] md:-ml-[20px] lg:ml-[5%] md:w-[50%]"
+          data-reveal="slide-up"
+          data-reveal-delay="160"
+        >
           <figure class="m-0" style="--bubble-bg: #FFFFFF;">
-            <div class="relative bg-white rounded-[15px] p-[15px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] speech-tail-br">
+            <div class="relative bg-white rounded-[8px] md:rounded-[15px] p-[5px] md:p-[15px] shadow-[0_25px_100px_rgba(0,0,0,0.25)] speech-tail-br">
               <Picture
                 src={quote504Img}
                 formats={['webp']}
-                widths={[615, 742]}
-                sizes="(max-width: 1024px) 92vw, 615px"
-                quality={80}
+                widths={[570, 742]}
+                sizes="(max-width: 767px) 92vw, 570px"
+                quality={82}
                 alt="Email from Gary Mendoza: Really appreciate your work, paying major dividends. Have a couple more companies I formed that I'd like to talk about after the new year."
                 loading="lazy"
                 decoding="async"
                 class="w-full h-auto block"
               />
             </div>
-            <figcaption class="mt-[20px] p-[10px] flex items-center justify-end gap-[12px] text-right">
+            <figcaption class="mt-[18px] p-[10px] flex items-center justify-end gap-[12px] text-right">
               <div class="leading-tight">
-                <div class="font-display text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-primary">
+                <div class="font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-primary">
                   Gary R. Mendoza
                 </div>
-                <div class="font-sans text-[14px] text-body mt-1">
+                <div class="font-sans text-[12px] lg:text-[13px] desk:text-[14px] leading-[1.2] text-body mt-1">
                   504 Imaging &amp; Media
                 </div>
               </div>
@@ -143,7 +157,7 @@ const {
                 quality={82}
                 loading="lazy"
                 decoding="async"
-                class="w-16 h-16 rounded-full object-cover shrink-0"
+                class="w-[50px] h-[50px] desk:w-[64px] desk:h-[64px] rounded-full object-cover shrink-0"
               />
             </figcaption>
           </figure>
@@ -154,16 +168,24 @@ const {
 </section>
 
 <style>
-  /* Bottom-right downward speech tail pointing at Gary's avatar */
+  /* Exact live #7f781b2 bottom-right downward speech tail pointing at Gary's avatar */
   .speech-tail-br::after {
     content: '';
     position: absolute;
-    right: 32px;
+    left: 60px;
     bottom: -15px;
     width: 0;
     height: 0;
     border-style: solid;
     border-width: 15px 15px 0 0;
     border-color: #ffffff transparent transparent transparent;
+  }
+
+  @media (min-width: 768px) {
+    .speech-tail-br::after {
+      left: auto;
+      right: 40px;
+      transform: scaleX(-1);
+    }
   }
 </style>

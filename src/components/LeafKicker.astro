@@ -1,4 +1,4 @@
-﻿---
+---
 export interface Props {
   text: string;
   tone?: 'light' | 'dark';
@@ -15,13 +15,13 @@ const {
   class: className = '',
 } = Astro.props;
 
-const textColor = tone === 'dark' ? 'text-cream' : 'text-primary';
+const textColor = tone === 'dark' ? 'text-cream' : 'text-body';
 const justify = align === 'center' ? 'justify-center' : 'justify-start';
 ---
 
 <div class:list={['inline-flex items-center gap-[10px]', justify, className]}>
   {showLeaf && (
-    <img src="/brand/icon-leaf.png" alt="" aria-hidden="true" width="16" height="18" decoding="async" class="shrink-0 w-[16px] h-[18px]" />
+    <img src="/brand/icon-leaf.png" alt="" aria-hidden="true" width="16" height="23" decoding="async" class="shrink-0 w-[13px] h-[19px] sm:w-[14px] sm:h-[20px] object-contain" />
   )}
-  <span class:list={['kicker-text pt-[0.12em]', textColor]}>{text}</span>
+  <span class:list={['kicker-text !text-[10px] md:!text-[11px] xl:!text-[12px] pt-[0.2em]', textColor]}>{text}</span>
 </div>

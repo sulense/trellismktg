@@ -47,21 +47,26 @@ const hasSplitCta = ctaText.includes('?');
 const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
 ---
 
-<!-- Exact centered FAQ section (#fe70b12 -> #77ac17c #EAE3D2 lattice tray + white 15px cards) -->
-<section id={id} class="py-20 md:py-[150px] px-5 md:px-[50px]">
+<!-- Exact centered FAQ section (#fe70b12 -> #77ac17c -> #eebba36: 800px desktop / 700px laptop, exclusive single-open 300ms accordion) -->
+<section id={id} class="py-[75px] md:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]">
   {emitSchema && <JsonLd data={faqSchema} />}
-  <div class="max-w-[800px] mx-auto">
-    <div class="text-center max-w-[650px] mx-auto mb-[29px] cv-auto" data-reveal="up">
+  <div class="max-w-[400px] sm:max-w-[600px] lg:max-w-[700px] desk:max-w-[800px] mx-auto">
+    <div class="text-center max-w-[650px] mx-auto mb-[25px] md:mb-[35px] cv-auto" data-reveal="up">
       {kicker && <LeafKicker text={kicker} align="center" showLeaf={false} />}
       {headingHtml ? (
-        <h2 class:list={[kicker ? 'mt-4' : '', 'text-primary heading-accent']} set:html={headingHtml} />
+        <h2
+          class:list={[kicker ? 'mt-3' : '', 'text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2]']}
+          set:html={headingHtml}
+        />
       ) : (
-        <h2 class:list={[kicker ? 'mt-4' : '', 'text-primary heading-accent']}>{heading}</h2>
+        <h2 class:list={[kicker ? 'mt-3' : '', 'text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2]']}>
+          {heading}
+        </h2>
       )}
     </div>
 
     <!-- #EAE3D2 rounded 20px lattice tray (#77ac17c) -->
-    <div class="relative rounded-[20px] bg-sand p-[10px] overflow-hidden isolate" data-reveal="up">
+    <div class="relative rounded-[15px] md:rounded-[20px] bg-sand p-[10px] overflow-hidden isolate" data-reveal="up" data-reveal-delay="80">
       <picture>
         <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
         <img
@@ -76,27 +81,27 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
         />
       </picture>
 
-      <div class="space-y-[10px]">
+      <div class="space-y-[10px]" data-faq-accordion>
         {items.map((item, idx) => (
           <details
-            class="faq-item group rounded-[15px] bg-white"
+            class="faq-item group rounded-[15px] bg-white overflow-hidden"
             open={idx === 0}
           >
-            <summary class="flex items-center justify-between gap-4 p-[25px] text-left focus-visible:outline-accent">
-              <h3 class="text-[17px] md:text-[18px] font-serif text-primary group-open:text-accent-dark group-hover:text-accent-dark transition-colors leading-[1.2] tracking-normal">
+            <summary class="flex items-center justify-between gap-4 p-[20px] md:p-[25px] text-left focus-visible:outline-accent">
+              <h3 class="text-[16px] desk:text-[18px] font-serif font-semibold text-primary group-open:text-accent-dark transition-colors duration-300 leading-[1.4] tracking-[-0.025em]">
                 {item.question}
               </h3>
               <span
                 aria-hidden="true"
-                class="shrink-0 w-6 h-6 text-primary/70 group-open:text-accent-dark flex items-center justify-center transition-colors"
+                class="shrink-0 w-5 h-5 text-primary group-open:text-accent-dark flex items-center justify-center transition-colors duration-300"
               >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M2 7h10" />
-                  <path d="M7 2v10" class="faq-plus-v origin-center transition-transform duration-250" />
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M1.5 6h9" />
+                  <path d="M6 1.5v9" class="faq-plus-v origin-center transition-transform duration-300" />
                 </svg>
               </span>
             </summary>
-            <div class="px-[25px] pb-[25px] pt-0 text-primary text-[16px] leading-[1.6]">
+            <div data-faq-content class="px-[20px] md:px-[25px] pb-[20px] md:pb-[25px] pt-0 text-body font-sans text-[14px] desk:text-[16px] leading-[1.6]">
               {item.answerHtml ? (
                 <p class="m-0" set:html={item.answerHtml} />
               ) : (
@@ -108,8 +113,8 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
       </div>
     </div>
 
-    <div class="mt-[21px] text-center" data-reveal="up">
-      <p class="m-0 text-primary text-[18px] leading-[1.8]">
+    <div class="mt-[25px] text-center" data-reveal="up" data-reveal-delay="100">
+      <p class="m-0 text-primary font-sans text-[16px] desk:text-[18px] leading-[1.8]">
         {hasSplitCta ? (
           <Fragment>
             <strong class="font-bold text-accent-dark">{ctaLead}?</strong>{' '}
@@ -122,3 +127,124 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
     </div>
   </div>
 </section>
+
+<script>
+  const initFaqAccordions = () => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll<HTMLElement>('[data-faq-accordion]').forEach((group) => {
+      if (group.dataset.faqGroupBound === 'true') return;
+      group.dataset.faqGroupBound = 'true';
+
+      const items = Array.from(group.querySelectorAll<HTMLDetailsElement>('details.faq-item'));
+      const controllers = new Map<
+        HTMLDetailsElement,
+        { open: () => void; close: () => void; isOpenOrOpening: () => boolean }
+      >();
+
+      items.forEach((details) => {
+        const summary = details.querySelector<HTMLElement>('summary');
+        const content = details.querySelector<HTMLElement>('[data-faq-content]');
+        if (!summary || !content) return;
+
+        let anim: Animation | null = null;
+        let state: 'idle' | 'opening' | 'closing' = 'idle';
+
+        const close = () => {
+          if (!details.open && state !== 'opening') return;
+          if (reducedMotion) {
+            details.open = false;
+            return;
+          }
+          if (anim) anim.cancel();
+          state = 'closing';
+          details.style.overflow = 'hidden';
+          const startH = `${details.offsetHeight}px`;
+          const endH = `${summary.offsetHeight}px`;
+          anim = details.animate(
+            { height: [startH, endH] },
+            { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+          content.animate({ opacity: [1, 0] }, { duration: 220, easing: 'ease-out' });
+          anim.onfinish = () => {
+            details.open = false;
+            details.style.height = '';
+            details.style.overflow = '';
+            anim = null;
+            state = 'idle';
+          };
+          anim.oncancel = () => {
+            state = 'idle';
+          };
+        };
+
+        const open = () => {
+          if (details.open && state !== 'closing') return;
+          if (reducedMotion) {
+            details.open = true;
+            return;
+          }
+          if (anim) anim.cancel();
+          state = 'opening';
+          details.style.overflow = 'hidden';
+          const startH = `${details.offsetHeight}px`;
+          details.style.height = startH;
+          details.open = true;
+          requestAnimationFrame(() => {
+            const endH = `${summary.offsetHeight + content.offsetHeight}px`;
+            anim = details.animate(
+              { height: [startH, endH] },
+              { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+            content.animate(
+              { opacity: [0, 1], transform: ['translateY(-6px)', 'translateY(0)'] },
+              { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+            anim.onfinish = () => {
+              details.open = true;
+              details.style.height = '';
+              details.style.overflow = '';
+              anim = null;
+              state = 'idle';
+            };
+            anim.oncancel = () => {
+              state = 'idle';
+            };
+          });
+        };
+
+        controllers.set(details, {
+          open,
+          close,
+          isOpenOrOpening: () => (state === 'opening' ? true : state === 'closing' ? false : details.open),
+        });
+
+        summary.addEventListener('click', (e) => {
+          e.preventDefault();
+          const ctrl = controllers.get(details);
+          if (!ctrl) return;
+
+          if (ctrl.isOpenOrOpening()) {
+            ctrl.close();
+          } else {
+            // Exact live max_items_expended: "one" — collapse any currently open sibling smoothly upward
+            items.forEach((other) => {
+              if (other !== details) controllers.get(other)?.close();
+            });
+            ctrl.open();
+          }
+        });
+      });
+    });
+  };
+
+  let faqInit = false;
+  const armFaq = () => {
+    if (faqInit) return;
+    faqInit = true;
+    initFaqAccordions();
+  };
+  window.addEventListener('scroll', armFaq, { once: true, passive: true });
+  window.addEventListener('pointerdown', armFaq, { once: true, passive: true, capture: true });
+  window.addEventListener('keydown', armFaq, { once: true, passive: true, capture: true });
+</script>

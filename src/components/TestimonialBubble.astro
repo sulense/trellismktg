@@ -11,6 +11,8 @@ export interface Props {
   tone?: 'cream' | 'white' | 'ice' | 'translucent' | 'dark';
   metaTone?: 'dark-text' | 'light-text';
   layout?: 'row' | 'column';
+  metaAlign?: 'left' | 'right';
+  metaSize?: 'half' | 'compact';
   quoteFont?: 'lato-italic' | 'merriweather-light';
   class?: string;
 }
@@ -24,6 +26,8 @@ const {
   tone = 'translucent',
   metaTone,
   layout = 'row',
+  metaAlign = 'right',
+  metaSize = 'half',
   quoteFont = 'lato-italic',
   class: className = '',
 } = Astro.props;
@@ -31,8 +35,8 @@ const {
 const bubbleBgMap = {
   cream: '#FFFAED',
   white: '#FFFFFF',
-  ice: 'rgba(227, 249, 255, 0.94)',
-  translucent: 'rgba(255, 255, 255, 0.72)',
+  ice: 'rgba(227, 249, 255, 0.9)',
+  translucent: 'rgba(255, 255, 255, 0.5)',
   dark: 'rgba(15, 73, 88, 0.85)',
 };
 
@@ -40,22 +44,25 @@ const resolvedMetaTone = metaTone ?? (tone === 'dark' ? 'light-text' : 'dark-tex
 const quoteTextClass = tone === 'dark' ? 'text-cream' : 'text-primary';
 const nameTextClass = resolvedMetaTone === 'light-text' ? 'text-cream' : 'text-primary';
 const companyTextClass = resolvedMetaTone === 'light-text' ? 'text-cream-muted' : 'text-body';
+const hasShadow = tone !== 'translucent';
 ---
 
 <figure
   class:list={[
     'm-0',
     layout === 'row'
-      ? 'testimonial-bubble-row flex flex-col-reverse md:flex-row items-start md:items-center gap-5 md:gap-7'
-      : 'flex flex-col-reverse gap-5',
+      ? 'testimonial-bubble-row flex flex-col-reverse md:flex-row items-start md:items-center gap-[25px] md:gap-[30px]'
+      : 'flex flex-col-reverse gap-[25px]',
     className,
   ]}
   style={`--bubble-bg: ${bubbleBgMap[tone]};`}
 >
   <figcaption
     class:list={[
-      'flex items-center gap-3.5 shrink-0',
-      layout === 'row' ? 'md:flex-row-reverse md:text-right' : 'text-left',
+      'flex items-center gap-[15px] shrink-0',
+      layout === 'row' && metaAlign === 'right' ? 'md:flex-row-reverse md:text-right' : 'text-left',
+      layout === 'row' && metaSize === 'compact' ? 'md:w-[195px] desk:w-[215px]' : '',
+      layout === 'row' && metaSize === 'half' ? 'md:max-w-[195px]' : '',
     ]}
   >
     {image && (
@@ -70,14 +77,20 @@ const companyTextClass = resolvedMetaTone === 'light-text' ? 'text-cream-muted' 
         quality={82}
         loading="lazy"
         decoding="async"
-        class="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover shrink-0 shadow-sm"
+        class="w-[50px] h-[50px] desk:w-[64px] desk:h-[64px] rounded-full object-cover shrink-0"
       />
     )}
-    <div class="leading-tight">
-      <div class:list={['font-display text-[10px] font-bold uppercase tracking-[0.25em]', nameTextClass]}>
+    <div class:list={['leading-tight', layout === 'row' && metaSize === 'compact' && image ? 'max-w-[125px]' : '']}>
+      <div
+        class:list={[
+          'font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em]',
+          layout === 'row' && metaAlign === 'right' ? 'md:-mr-[0.25em]' : '',
+          nameTextClass,
+        ]}
+      >
         {name}
       </div>
-      <div class:list={['font-sans text-[13px] mt-1', companyTextClass]}>
+      <div class:list={['font-sans text-[12px] md:text-[13px] desk:text-[14px] leading-[1.2] mt-1', companyTextClass]}>
         {company}
       </div>
     </div>
@@ -85,7 +98,9 @@ const companyTextClass = resolvedMetaTone === 'light-text' ? 'text-cream-muted' 
 
   <blockquote
     class:list={[
-      'testimonial-bubble-quote m-0 shadow-[0_14px_40px_rgba(0,0,0,0.08)] flex-1',
+      'testimonial-bubble-quote m-0 flex-1',
+      hasShadow ? 'shadow-[0_12px_32px_rgba(0,29,37,0.1)]' : '',
+      tone === 'ice' ? 'backdrop-blur-[6px] max-md:!px-[20px] max-md:!py-[10px]' : '',
       quoteTextClass,
     ]}
     style={`background: ${bubbleBgMap[tone]};`}
@@ -94,8 +109,8 @@ const companyTextClass = resolvedMetaTone === 'light-text' ? 'text-cream-muted' 
       class:list={[
         'm-0',
         quoteFont === 'merriweather-light'
-          ? 'font-serif font-light text-lg md:text-[20px] leading-[1.45] tracking-[-0.02em]'
-          : 'font-sans font-bold italic text-[14px] md:text-[15px] leading-[1.6]',
+          ? 'font-serif font-light text-lg md:text-[20px] leading-[1.4] tracking-[-0.025em]'
+          : 'font-sans font-bold italic text-[13px] md:text-[14px] desk:text-[16px] leading-[1.4] md:leading-[1.6]',
       ]}
     >
       {quote}

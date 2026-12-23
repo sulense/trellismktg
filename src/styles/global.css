@@ -4,34 +4,20 @@
 @source "../pages";
 @source "../data";
 
-/* Self-hosted subsetted Latin WOFF2 fonts with metric-matched fallbacks for 0.000 CLS */
+/* Exact self-hosted live Google Fonts WOFF2s (Merriweather v33 variable with opsz, Lato v25, Josefin Sans v34) */
 @font-face {
   font-family: "Merriweather";
   font-style: normal;
-  font-weight: 300 400;
+  font-weight: 300 900;
   font-display: swap;
-  src: url("/fonts/merriweather-300.woff2") format("woff2");
+  src: url("/fonts/merriweather-var.woff2") format("woff2");
 }
 @font-face {
   font-family: "Merriweather";
   font-style: italic;
-  font-weight: 300 400;
+  font-weight: 300 900;
   font-display: swap;
-  src: url("/fonts/merriweather-300-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Merriweather";
-  font-style: normal;
-  font-weight: 500 600;
-  font-display: swap;
-  src: url("/fonts/merriweather-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Merriweather";
-  font-style: normal;
-  font-weight: 700 900;
-  font-display: swap;
-  src: url("/fonts/merriweather-700.woff2") format("woff2");
+  src: url("/fonts/merriweather-italic-var.woff2") format("woff2");
 }
 @font-face {
   font-family: "Merriweather Fallback";
@@ -55,6 +41,13 @@
   font-weight: 700;
   font-display: swap;
   src: url("/fonts/lato-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/lato-700-italic.woff2") format("woff2");
 }
 @font-face {
   font-family: "Lato Fallback";
@@ -82,15 +75,18 @@
 }
 
 @theme {
+  /* Exact Elementor laptop->desktop breakpoint (>1366px = 85.4375rem, ordered after xl) */
+  --breakpoint-desk: 85.4375rem;
+
   /* Exact Brand Palette from trellismktg.com Elementor Kit (post-485.css) */
   --color-primary: #003341;
   --color-primary-deep: #001D25;
   --color-primary-mid: #0F4958;
   --color-secondary: #227170;
-  --color-accent: #44B279;
-  --color-accent-heading: #26905A;
-  --color-accent-dark: #157045;
-  --color-badge-emerald: #1A7F50;
+  --color-accent: #44B179;
+  --color-accent-heading: #44B179;
+  --color-accent-dark: #44B179;
+  --color-badge-emerald: #44B179;
   --color-cream: #FFFAED;
   --color-cream-warm: #F9F3E2;
   --color-sand: #EAE3D2;
@@ -137,7 +133,6 @@
     background-color: var(--color-cream);
     color: var(--color-body);
     overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
@@ -208,6 +203,13 @@
     color: var(--color-accent);
   }
 
+  /* Exact original Trellis bright emerald (#44B179) requested for Proven Marketing Results */
+  .heading-accent-bright b,
+  .heading-accent-bright strong {
+    font-weight: inherit;
+    color: #44B179;
+  }
+
   .badge-emerald {
     background-color: var(--color-badge-emerald);
     color: #FFFFFF;
@@ -248,19 +250,28 @@
 
 /* Floating translucent pill header (#185c11c shrink-sticky-header) */
 .trellis-pill-nav {
+  --scale: 1;
   background-color: rgba(255, 250, 237, 0.95);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-radius: 100px;
   box-shadow: 0 25px 100px rgba(0, 0, 0, 0.15);
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 320ms ease,
-    background-color 320ms ease;
+  transform-origin: top center;
+  transition: transform 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .trellis-pill-nav {
+    --scale: 0.9;
+  }
 }
 
 .trellis-pill-nav.is-shrunk {
-  background-color: rgba(255, 250, 237, 0.95);
+  transform: scale(var(--scale, 1));
+  background-color: rgba(255, 251, 242, 0.75);
   box-shadow: 0 25px 100px rgba(0, 0, 0, 0.15);
 }
 
@@ -401,7 +412,7 @@
 /* Exact Testimonial Speech Bubbles (matches .testimonial-bubble in post-485.css) */
 .testimonial-bubble-quote {
   position: relative;
-  border-radius: 15px;
+  border-radius: 10px;
   padding: 15px 25px;
 }
 
@@ -413,16 +424,19 @@
   border-style: solid;
   /* Mobile & Column default: bottom-left tail */
   border-width: 15px 15px 0 0;
-  border-color: var(--bubble-bg, rgba(255, 255, 255, 0.85)) transparent transparent transparent;
+  border-color: var(--bubble-bg, rgba(255, 255, 255, 0.5)) transparent transparent transparent;
   bottom: -15px;
   left: 25px;
 }
 
 @media (min-width: 768px) {
+  .testimonial-bubble-row .testimonial-bubble-quote {
+    border-radius: 15px;
+  }
   .testimonial-bubble-row .testimonial-bubble-quote::before {
     /* Desktop row: left pointer tail */
     border-width: 0 15px 15px 0;
-    border-color: transparent var(--bubble-bg, rgba(255, 255, 255, 0.85)) transparent transparent;
+    border-color: transparent var(--bubble-bg, rgba(255, 255, 255, 0.5)) transparent transparent;
     bottom: auto;
     left: -15px;
     top: 50%;
@@ -434,20 +448,65 @@
 @media (min-width: 1024px) {
   .overlap-card {
     position: sticky;
-    min-height: 500px;
   }
   .overlap-card-1 {
-    top: 106px;
+    top: 120px;
     z-index: 1;
   }
   .overlap-card-2 {
-    top: 126px;
+    top: 130px;
     z-index: 2;
   }
   .overlap-card-3 {
-    top: 146px;
+    top: 140px;
     z-index: 3;
   }
+}
+
+@media (min-width: 85.4375rem) {
+  .overlap-card-1 {
+    top: 130px;
+  }
+  .overlap-card-2 {
+    top: 150px;
+  }
+  .overlap-card-3 {
+    top: 170px;
+  }
+}
+
+/* Smooth 60fps hover transition for the 3 Services cards (#eaf91de) */
+.service-card {
+  position: relative;
+  will-change: transform;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.14);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover {
+  transform: translate3d(0, -4px, 0) scale(1.045);
+  box-shadow: 0 28px 95px rgba(0, 0, 0, 0.24);
+}
+
+.service-card-wrap {
+  position: relative;
+}
+
+.service-card-wrap:hover {
+  z-index: 10;
+}
+
+/* Signature emerald hover glow for Resources blog bento cards (#8e4619f & #598ddf3) */
+.blog-card-glow {
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 300ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blog-card-glow:hover {
+  box-shadow: 0 5px 50px 5px rgba(68, 178, 121, 0.25);
+  z-index: 10;
 }
 
 /* Card photo hover fade matching opacity: 0.9 -> 1 over 1s */
@@ -518,45 +577,97 @@ a:hover > .footer-slide-link::after {
   transform: scaleY(0);
 }
 
-/* Hero gentle GPU glide (opacity stays 1 so LCP is instant!) */
-@keyframes heroGlideUp {
+/* Header subtle drop-in (GPU transform only so LCP/CLS stay 0) */
+@keyframes headerDropIn {
   from {
-    transform: translateY(10px);
+    transform: translate3d(0, -14px, 0);
   }
   to {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.header-drop {
+  animation: headerDropIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hero gentle GPU staggered glide (opacity stays 1 so LCP is instant!) */
+@keyframes heroGlideUp {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .hero-glide-1 {
-  animation: heroGlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroGlideUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .hero-glide-2 {
-  animation: heroGlideUp 440ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  animation: heroGlideUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
 }
 .hero-glide-3 {
-  animation: heroGlideUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  animation: heroGlideUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+.hero-glide-4 {
+  animation: heroGlideUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+.hero-glide-5 {
+  animation: heroGlideUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
 }
 
-/* Below-the-fold scroll reveals (added lazily ONLY to offscreen elements via async IO — 0 reflow, 0 GPU layer storm) */
+/* Below-the-fold scroll reveals matching Elementor fadeInUp / zoomIn / slideInRight / slideInLeft / slideInUp */
 [data-reveal] {
-  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+[data-reveal-delay="80"] { transition-delay: 80ms; }
+[data-reveal-delay="100"] { transition-delay: 100ms; }
+[data-reveal-delay="160"] { transition-delay: 160ms; }
+[data-reveal-delay="200"] { transition-delay: 200ms; }
+[data-reveal-delay="240"] { transition-delay: 240ms; }
+[data-reveal-delay="300"] { transition-delay: 300ms; }
 
 [data-reveal="up"].reveal-pending {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translate3d(0, 26px, 0);
+}
+
+[data-reveal="slide-up"].reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0);
 }
 
 [data-reveal="zoom"].reveal-pending {
   opacity: 0;
-  transform: scale(0.95);
+  transform: scale(0.93);
 }
 
 [data-reveal="left"].reveal-pending {
   opacity: 0;
-  transform: translateX(-22px);
+  transform: translate3d(-26px, 0, 0);
+}
+
+/* Elementor slideInRight (Web Design fans out left from behind SEO) / zoomIn on mobile */
+[data-reveal="slide-right"].reveal-pending {
+  opacity: 0;
+  transform: scale(0.94);
+}
+/* Elementor slideInLeft (Advertising fans out right from behind SEO, 504 badge slides in) / zoomIn on mobile */
+[data-reveal="slide-left"].reveal-pending {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+@media (min-width: 768px) {
+  [data-reveal="slide-right"].reveal-pending {
+    transform: translate3d(56px, 0, 0);
+  }
+  [data-reveal="slide-left"].reveal-pending {
+    transform: translate3d(-56px, 0, 0);
+  }
 }
 
 /* Performance: skip offscreen initial layout strictly on non-interactive pure-content subtrees */
@@ -606,9 +717,12 @@ a:hover > .footer-slide-link::after {
   html {
     scroll-behavior: auto;
   }
+  .header-drop,
   .hero-glide-1,
   .hero-glide-2,
   .hero-glide-3,
+  .hero-glide-4,
+  .hero-glide-5,
   .marquee-track {
     animation: none !important;
   }

@@ -16,12 +16,12 @@ const colTwo = [
 ];
 ---
 
-<!-- Exact footer (#4febac30): 0 50px outer padding + 10px nested containers -> content edge at 70px -->
-<footer class="bg-cream px-[20px] sm:px-[50px] py-[30px] sm:py-[50px]">
-  <div class="flex flex-col md:flex-row items-start justify-between">
-    <!-- Left (#105717f) -->
-    <div class="p-[10px] w-full md:flex-1 md:max-w-[792px]" data-reveal="up">
-      <div class="p-[10px] flex flex-col items-start">
+<!-- Exact boxed footer (#4febac30): centered 1240px desktop / 800px tablet / 400px mobile container, 60%/40% desktop split -->
+<footer class="bg-cream px-[20px] sm:px-[25px] desk:px-[50px] py-[25px] desk:py-[50px] mb-[25px]">
+  <div class="max-w-[400px] md:max-w-[800px] lg:max-w-[1140px] desk:max-w-[1240px] mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-[20px] md:gap-0">
+    <!-- Left (#105717f: 60% desktop / 50% tablet) -->
+    <div class="p-[10px] w-full md:w-[50%] lg:w-[60%] flex flex-col items-center md:items-start text-center md:text-left" data-reveal="up">
+      <div class="p-[10px] flex flex-col items-center md:items-start">
         <a href="/" aria-label="Trellis Marketing — Home" class="inline-block">
           <img
             src="/brand/trellis.svg"
@@ -34,33 +34,33 @@ const colTwo = [
           />
         </a>
 
-        <p class="mt-[34px] font-display text-[12px] leading-none font-bold uppercase tracking-[0.25em] text-primary m-0">
+        <p class="mt-[34px] font-display text-[9px] md:text-[11px] desk:text-[12px] leading-none font-bold uppercase tracking-[0.25em] text-primary m-0">
           Marketing Agency Based In New Orleans
         </p>
 
-        <address class="not-italic mt-[26px] flex flex-col items-start gap-[15px]">
+        <address class="not-italic mt-[26px] flex flex-col items-center md:items-start gap-[15px]">
           <a
             href={SITE.address.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-serif text-[16px] leading-[1.2] font-normal text-secondary hover:text-primary no-underline transition-colors"
+            class="font-serif text-[16px] leading-[1.2] font-normal text-primary hover:text-secondary no-underline transition-colors"
           >
             {SITE.address.full}
           </a>
           <a
             href={SITE.phoneHref}
-            class="font-serif text-[16px] leading-[1.2] font-normal text-secondary hover:text-primary no-underline transition-colors"
+            class="font-serif text-[16px] leading-[1.2] font-normal text-primary hover:text-secondary no-underline transition-colors"
           >
             {SITE.phone}
           </a>
         </address>
 
-        <a href="#start" class="mt-[31px] btn-trellis btn-trellis-primary !text-[12px]">
+        <a href="#start" class="mt-[31px] btn-trellis btn-trellis-primary !text-[10px] md:!text-[12px]">
           Contact Us
         </a>
       </div>
 
-      <div class="px-[10px] pt-[35px] pb-[10px] flex flex-wrap items-center gap-x-[10px] gap-y-1 text-[14px] leading-[1.4] text-body">
+      <div class="px-[10px] pt-[35px] pb-[10px] flex flex-wrap items-center justify-center md:justify-start gap-x-[10px] gap-y-1 text-[14px] leading-[1.4] text-body">
         <span>© {year}. All rights reserved.</span>
         <a href="/privacy-policy/" class="text-body underline underline-offset-2 hover:text-secondary transition-colors">
           Privacy Policy
@@ -68,15 +68,15 @@ const colTwo = [
       </div>
     </div>
 
-    <!-- Right (#3d4a746) -->
-    <div class="p-[10px] w-full md:w-[528px] shrink-0" data-reveal="up">
+    <!-- Right (#3d4a746: 40% desktop / 50% tablet) -->
+    <div class="p-[10px] w-full md:w-[50%] lg:w-[40%] shrink-0" data-reveal="up">
       <div class="p-[10px] flex justify-between">
         <ul class="m-0 p-[10px] list-none w-1/2">
           {colOne.map((link, i) => (
             <li class:list={[i < colOne.length - 1 ? 'pb-[20px]' : '']}>
               <a
                 href={link.href}
-                class="font-sans text-[16px] leading-[1.2] text-secondary hover:text-primary no-underline transition-colors"
+                class="font-sans text-[16px] leading-[1.2] text-primary hover:text-secondary no-underline transition-colors"
               >
                 <span class="footer-slide-link">{link.label}</span>
               </a>
@@ -89,7 +89,7 @@ const colTwo = [
             <li class:list={[i < colTwo.length - 1 ? 'pb-[20px]' : '']}>
               <a
                 href={link.href}
-                class="font-sans text-[16px] leading-[1.2] text-secondary hover:text-primary no-underline transition-colors"
+                class="font-sans text-[16px] leading-[1.2] text-primary hover:text-secondary no-underline transition-colors"
               >
                 <span class="footer-slide-link">{link.label}</span>
               </a>
@@ -98,14 +98,14 @@ const colTwo = [
         </ul>
       </div>
 
-      <div class="p-[20px] flex items-center justify-start md:justify-end gap-[15px]">
+      <div class="p-[20px] flex items-center justify-center md:justify-end gap-[14px]">
         {SITE.socials.map((s) => (
           <a
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Trellis Marketing on ${s.name}`}
-            class="w-[25px] h-[25px] rounded-full bg-sand text-secondary hover:bg-secondary hover:text-cream flex items-center justify-center transition-colors duration-200"
+            class="w-[28px] h-[28px] rounded-full bg-sand text-primary hover:bg-secondary hover:text-cream flex items-center justify-center transition-colors duration-200"
           >
             {s.icon === 'facebook' && (
               <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">

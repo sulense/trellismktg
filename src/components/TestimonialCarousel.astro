@@ -16,94 +16,113 @@ const {
   testimonials = CLIENT_PERSPECTIVES,
   id = 'testimonials',
 } = Astro.props;
+
+// Seamless loop clones (3 before + 6 after) so 1240px boxed stage overflows cleanly across 1440px–2560px screens with 0 CLS
+const leadClones = testimonials.slice(-3);
+const tailClones = testimonials.slice(0, 6);
+const slides = [
+  ...leadClones.map((item, idx) => ({ item, isClone: true, realIndex: testimonials.length - 3 + idx })),
+  ...testimonials.map((item, idx) => ({ item, isClone: false, realIndex: idx })),
+  ...tailClones.map((item, idx) => ({ item, isClone: true, realIndex: idx })),
+];
 ---
 
-<!-- Exact warm sand sunlit window-shadow framed 25px card (#adb7ee9 -> #86bc332) -->
+<!-- Exact warm sand sunlit window-shadow framed 25px card (#adb7ee9 -> #86bc332 -> #6e9e568 -> #c9087dd) -->
 <section id={id} class="framed-outer">
-  <div class="framed-inner bg-sand text-primary py-24 md:py-32">
+  <div class="framed-inner bg-sand text-primary py-[50px] md:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px]">
     <picture>
       <source media="(max-width: 768px)" srcset="/media/hero/sand-window-mobile.webp" type="image/webp" />
       <img
         src="/media/hero/sand-window-desktop.webp"
-        width="1440"
-        height="900"
+        width="1500"
+        height="1000"
         alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
         data-parallax
-        class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        class="absolute inset-x-0 -top-[60px] w-full h-[calc(100%+120px)] object-cover object-center -z-10 pointer-events-none select-none"
       />
     </picture>
 
-    <div class="container-trellis">
-      <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16 cv-auto" data-reveal="up">
-        <LeafKicker text={kicker} align="center" showLeaf={false} />
-        <h2 class="mt-4 text-primary heading-accent" set:html={headingHtml} />
-      </div>
+    <div class="text-center max-w-2xl mx-auto mb-[30px] md:mb-[50px] cv-auto" data-reveal="up">
+      <LeafKicker text={kicker} align="center" showLeaf={false} />
+      <h2
+        class="mt-3 text-primary heading-accent-bright text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2]"
+        set:html={headingHtml}
+      />
     </div>
 
-    <!-- Edge-to-edge bleeding carousel track matching live_home_08 & 09 -->
+    <!-- Exact live #6e9e568 boxed 1240px stage with overflow:visible -> 295px portrait bubbles (6 visible on 1920px, 4 + peeks on 1440px) -->
     <div
-      data-carousel-track
-      class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-8 pt-2 px-6 sm:px-12 lg:px-16 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      data-carousel-stage
+      data-count={testimonials.length}
+      class="perspectives-stage max-w-[400px] sm:max-w-[600px] lg:max-w-[1100px] desk:max-w-[1240px] mx-auto select-none cursor-grab active:cursor-grabbing"
       role="region"
+      aria-roledescription="carousel"
       aria-label="Client testimonials"
       tabindex="0"
     >
-      {testimonials.map((item) => (
-        <article class="cv-auto snap-start shrink-0 w-[85vw] sm:w-[320px] lg:w-[295px] xl:w-[320px] flex flex-col justify-start" data-reveal="zoom">
-          <figure class="m-0 flex flex-col justify-between gap-6" style="--bubble-bg: #FFFFFF;">
-            <!-- Pure white speech bubble with crisp bottom-left tail (no stars, matching live site!) -->
-            <blockquote class="testimonial-bubble-quote m-0 bg-white text-primary shadow-[0_14px_34px_rgba(0,0,0,0.09)] !p-7">
-              <p class="m-0 font-serif font-light text-[16px] md:text-[17px] leading-[1.5] tracking-[-0.02em] text-primary">
-                “{item.quote}”
-              </p>
-            </blockquote>
+      <div data-carousel-track class="perspectives-track flex items-start pb-[25px] pt-2">
+        {slides.map(({ item, isClone }) => (
+          <article
+            class="perspectives-slide shrink-0"
+            aria-hidden={isClone ? 'true' : undefined}
+            data-reveal={!isClone ? 'zoom' : undefined}
+          >
+            <figure class="m-0 flex flex-col justify-between gap-[25px]" style="--bubble-bg: #FFFFFF;">
+              <!-- Exact pure white bubble (#c9087dd): 30px padding, Merriweather 20px light 1.4em, 0 15px 50px rgba(0,0,0,0.25) shadow -->
+              <blockquote class="testimonial-bubble-quote m-0 bg-white text-primary !rounded-[15px] !p-[25px] md:!p-[30px] shadow-[0_15px_50px_rgba(0,0,0,0.25)]">
+                <p class="m-0 font-serif font-light text-[18px] desk:text-[20px] leading-[1.4] tracking-[-0.025em] text-primary">
+                  “{item.quote}”
+                </p>
+              </blockquote>
 
-            <!-- Circular avatar + uppercase Name + Company directly under bubble tail -->
-            <figcaption class="flex items-center gap-3.5 pl-3">
-              <Image
-                src={item.image}
-                alt={item.imageAlt}
-                width={60}
-                height={60}
-                widths={[60, 120]}
-                sizes="60px"
-                format="webp"
-                quality={82}
-                loading="lazy"
-                decoding="async"
-                class="w-14 h-14 rounded-full object-cover shrink-0 shadow-sm ring-2 ring-white"
-              />
-              <div class="leading-tight">
-                <div class="font-display text-[10px] font-bold uppercase tracking-[0.25em] text-primary">
-                  {item.name}
+              <!-- Circular 64px avatar + Josefin Sans 12px Name + Lato 14px Company directly under tail -->
+              <figcaption class="flex items-center gap-[15px] pl-1">
+                <Image
+                  src={item.image}
+                  alt={isClone ? '' : item.imageAlt}
+                  width={64}
+                  height={64}
+                  widths={[64, 128]}
+                  sizes="64px"
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-[50px] h-[50px] desk:w-[64px] desk:h-[64px] rounded-full object-cover shrink-0 shadow-sm pointer-events-none"
+                />
+                <div class="leading-tight">
+                  <div class="font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-primary">
+                    {item.name}
+                  </div>
+                  <div class="font-sans text-[12px] lg:text-[13px] desk:text-[14px] leading-[1.5] text-body mt-0.5">
+                    {item.company}
+                  </div>
                 </div>
-                <div class="font-sans text-[13px] text-body mt-1">
-                  {item.company}
-                </div>
-              </div>
-            </figcaption>
-          </figure>
-        </article>
-      ))}
+              </figcaption>
+            </figure>
+          </article>
+        ))}
+      </div>
     </div>
 
-    <!-- Centered Minimal Pagination Dots (with accessible 28x44px hit targets) -->
-    <div class="mt-4 flex items-center justify-center" data-carousel-dots>
+    <!-- Centered Minimal Pagination Dots (25px top spacing + accessible 28x44px hit targets) -->
+    <div class="mt-[10px] flex items-center justify-center" data-carousel-dots>
       {testimonials.map((_, i) => (
         <button
           type="button"
           data-dot-index={i}
           aria-label={`View testimonial ${i + 1}`}
+          aria-current={i === 0 ? 'true' : undefined}
           class="w-7 h-11 flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer group"
         >
           <span
             data-dot-pill
             class:list={[
-              'block h-2 rounded-full transition-all duration-200',
-              i === 0 ? 'bg-primary w-2.5' : 'bg-primary/25 w-2 group-hover:bg-secondary',
+              'block h-[7px] rounded-full transition-all duration-300',
+              i === 0 ? 'bg-primary w-[7px] scale-110' : 'bg-primary/25 w-[7px] group-hover:bg-primary/60',
             ]}
           />
         </button>
@@ -112,59 +131,209 @@ const {
   </div>
 </section>
 
+<style>
+  .perspectives-stage {
+    --slides: 1;
+    --gap: 20px;
+    --idx: 3;
+    --drag-x: 0px;
+    overflow: visible;
+    touch-action: pan-y;
+  }
+
+  @media (min-width: 1025px) {
+    .perspectives-stage {
+      --slides: 3;
+    }
+  }
+
+  @media (min-width: 85.4375rem) {
+    .perspectives-stage {
+      --slides: 4;
+    }
+  }
+
+  .perspectives-track {
+    width: 100%;
+    gap: var(--gap);
+    transform: translate3d(
+      calc(var(--idx) * -1 * (100% + var(--gap)) / var(--slides) + var(--drag-x)),
+      0,
+      0
+    );
+    transition: transform 500ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
+  }
+
+  .perspectives-track.is-instant,
+  .perspectives-track.is-dragging {
+    transition: none !important;
+  }
+
+  .perspectives-slide {
+    flex: 0 0 calc((100% - (var(--slides) - 1) * var(--gap)) / var(--slides));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .perspectives-track {
+      transition: none !important;
+    }
+  }
+</style>
+
 <script>
   const initCarousels = () => {
-    document.querySelectorAll<HTMLElement>('[data-carousel-track]').forEach((track) => {
-      const section = track.closest('section');
+    document.querySelectorAll<HTMLElement>('[data-carousel-stage]').forEach((stage) => {
+      if (stage.dataset.bound === 'true') return;
+      stage.dataset.bound = 'true';
+
+      const track = stage.querySelector<HTMLElement>('[data-carousel-track]');
+      const section = stage.closest('section');
       const dots = Array.from(section?.querySelectorAll<HTMLButtonElement>('[data-dot-index]') || []);
-      const cards = Array.from(track.querySelectorAll<HTMLElement>('article'));
-      if (!cards.length) return;
+      const count = Number(stage.dataset.count || 7);
+      if (!track || count < 2) return;
 
-      const step = () => (cards[0]?.getBoundingClientRect().width || 320) + 24;
+      const LEAD = 3;
+      let idx = LEAD; // Start at real slide 0 (3 lead clones + 6 tail clones cover 1440px–2560px seamlessly)
+      let hovered = false;
+      let dragging = false;
+      let inView = false;
+      let timer: number | null = null;
+      let dragRaf = 0;
+      let startX = 0;
+      let currentDx = 0;
 
-      const updateDots = () => {
-        const idx = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / step())));
+      const realIdx = (n: number) => ((n - LEAD) % count + count) % count;
+
+      const updateDots = (active: number) => {
         dots.forEach((d, i) => {
           const pill = d.querySelector<HTMLElement>('[data-dot-pill]');
+          const isCurrent = i === active;
+          if (isCurrent) d.setAttribute('aria-current', 'true');
+          else d.removeAttribute('aria-current');
           if (!pill) return;
-          pill.classList.toggle('bg-primary', i === idx);
-          pill.classList.toggle('w-2.5', i === idx);
-          pill.classList.toggle('bg-primary/25', i !== idx);
-          pill.classList.toggle('w-2', i !== idx);
+          pill.classList.toggle('bg-primary', isCurrent);
+          pill.classList.toggle('scale-110', isCurrent);
+          pill.classList.toggle('bg-primary/25', !isCurrent);
         });
       };
 
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => track.scrollTo({ left: i * step(), behavior: 'smooth' }));
+      const normalizeLoop = () => {
+        if (idx >= LEAD + count) {
+          goTo(idx - count, true);
+        } else if (idx < LEAD) {
+          goTo(idx + count, true);
+        }
+      };
+
+      const goTo = (nextIdx: number, instant = false) => {
+        idx = nextIdx;
+        track.querySelectorAll('.reveal-pending').forEach((el) => el.classList.remove('reveal-pending'));
+        track.classList.remove('is-dragging');
+        track.classList.toggle('is-instant', instant);
+        stage.style.setProperty('--drag-x', '0px');
+        stage.style.setProperty('--idx', String(idx));
+        updateDots(realIdx(idx));
+        if (instant) {
+          void track.offsetHeight;
+          track.classList.remove('is-instant');
+        }
+      };
+
+      track.addEventListener('transitionend', (e) => {
+        if (e.propertyName !== 'transform') return;
+        normalizeLoop();
       });
 
-      track.addEventListener('scroll', updateDots, { passive: true });
-
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let hovered = false;
-        let inView = false;
-        track.addEventListener('mouseenter', () => (hovered = true));
-        track.addEventListener('mouseleave', () => (hovered = false));
-
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              inView = Boolean(entries[0]?.isIntersecting);
-            },
-            { threshold: 0.2 }
-          );
-          io.observe(track);
-        }
-
-        setInterval(() => {
-          if (!inView || hovered) return;
-          if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 20) {
-            track.scrollTo({ left: 0, behavior: 'smooth' });
-          } else {
-            track.scrollBy({ left: step(), behavior: 'smooth' });
-          }
+      const resetAutoplay = () => {
+        if (timer) window.clearInterval(timer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // Exact live Elementor Swiper pacing: 8000ms autoplay_speed, 500ms slide speed, pauses on hover/drag
+        timer = window.setInterval(() => {
+          if (!inView || hovered || dragging) return;
+          goTo(idx + 1);
         }, 8000);
+      };
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          goTo(LEAD + i);
+          resetAutoplay();
+        });
+      });
+
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          goTo(idx + 1);
+          resetAutoplay();
+        } else if (e.key === 'ArrowLeft') {
+          goTo(idx - 1);
+          resetAutoplay();
+        }
+      });
+
+      // Live cursor & touch drag-to-swipe (1-to-1 card tracking under cursor + smooth snap on release)
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        normalizeLoop();
+        dragging = true;
+        startX = e.clientX;
+        currentDx = 0;
+        track.classList.add('is-dragging');
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentDx = e.clientX - startX;
+        if (!dragRaf) {
+          dragRaf = requestAnimationFrame(() => {
+            dragRaf = 0;
+            if (dragging) stage.style.setProperty('--drag-x', `${currentDx}px`);
+          });
+        }
+      });
+
+      const finishDrag = (e: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        if (dragRaf) {
+          cancelAnimationFrame(dragRaf);
+          dragRaf = 0;
+        }
+        if (stage.hasPointerCapture(e.pointerId)) {
+          stage.releasePointerCapture(e.pointerId);
+        }
+        const firstSlide = track.querySelector<HTMLElement>('.perspectives-slide');
+        const stepPx = (firstSlide?.offsetWidth || 295) + 20;
+        const dx = e.clientX - startX;
+        let deltaSlides = 0;
+        if (Math.abs(dx) >= 40) {
+          deltaSlides = Math.max(-2, Math.min(2, Math.round(-dx / stepPx) || (dx < 0 ? 1 : -1)));
+        }
+        goTo(idx + deltaSlides);
+        resetAutoplay();
+      };
+
+      stage.addEventListener('pointerup', finishDrag);
+      stage.addEventListener('pointercancel', finishDrag);
+
+      stage.addEventListener('mouseenter', () => (hovered = true));
+      stage.addEventListener('mouseleave', () => (hovered = false));
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            inView = Boolean(entries[0]?.isIntersecting);
+          },
+          { threshold: 0.1 }
+        );
+        io.observe(stage);
+      } else {
+        inView = true;
       }
+
+      resetAutoplay();
     });
   };
 
@@ -175,6 +344,6 @@ const {
     initCarousels();
   };
   window.addEventListener('scroll', armCarousels, { once: true, passive: true });
-  window.addEventListener('pointerdown', armCarousels, { once: true, passive: true });
-  window.addEventListener('keydown', armCarousels, { once: true, passive: true });
+  window.addEventListener('pointerdown', armCarousels, { once: true, passive: true, capture: true });
+  window.addEventListener('keydown', armCarousels, { once: true, passive: true, capture: true });
 </script>

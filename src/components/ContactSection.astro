@@ -1,4 +1,4 @@
-﻿---
+---
 export interface Props {
   kicker?: string;
   heading?: string;
@@ -11,7 +11,7 @@ export interface Props {
 const {
   heading = 'Start the conversation',
   headingHtml,
-  subtext = "Just share a few details and we'll be in touch within 1â€“2 days to schedule a quick chat, learn about your business, and gather what we need to build a proposalâ€”typically within 10 days.",
+  subtext = "Just share a few details and we’ll be in touch within 1–2 days to schedule a quick chat, learn about your business, and gather what we need to build a proposal—typically within 10 days.",
   buttonText = 'Start The Conversation',
   id = 'start',
 } = Astro.props;
@@ -20,29 +20,29 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 const formUid = `trellis-form-${id}`;
 ---
 
-<!-- Exact centered forest-teal vine archway framed card (#0b7df5d -> #e1edcb1) -->
+<!-- Exact centered forest-teal vine archway framed card (#0b7df5d -> #e1edcb1: sharp 1800px overlay + 0.5 mix-blend-overlay on desktop) -->
 <section id={id} class="framed-outer scroll-mt-24">
-  <div class="framed-inner bg-primary text-cream py-24 md:py-[150px] px-5 md:px-[50px]">
+  <div class="framed-inner bg-primary text-cream py-[50px] pb-[25px] md:py-[100px] desk:py-[150px] px-5 md:px-[50px]" data-reveal="zoom">
     <picture>
       <source media="(max-width: 768px)" srcset="/media/hero/contact-bg-mobile.webp" type="image/webp" />
       <img
-        src="/media/hero/contact-bg-desktop.webp"
-        width="1440"
-        height="850"
+        src="/media/hero/contact-overlay-desktop.webp"
+        width="1800"
+        height="1198"
         alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        class="absolute inset-0 w-full h-full object-cover object-center md:opacity-50 md:mix-blend-overlay -z-10 pointer-events-none select-none"
       />
     </picture>
 
     <div class="max-w-[800px] mx-auto px-[10px] pt-[10px] text-center">
-      <div class="cv-auto" data-reveal="up">
+      <div class="cv-auto">
         {headingHtml ? (
-          <h2 class="text-cream text-4xl sm:text-5xl md:text-[60px] leading-[1.1] heading-accent-dark" set:html={headingHtml} />
+          <h2 class="text-cream text-4xl sm:text-5xl md:text-[60px] leading-[1.1] heading-accent-dark" data-reveal="up" set:html={headingHtml} />
         ) : (
-          <h2 class="text-cream text-4xl sm:text-5xl md:text-[60px] leading-[1.1] heading-accent-dark">
+          <h2 class="text-cream text-4xl sm:text-5xl md:text-[60px] leading-[1.1] heading-accent-dark" data-reveal="up">
             {heading === 'Start the conversation' ? (
               <Fragment><b>Start</b> the conversation</Fragment>
             ) : (
@@ -51,7 +51,7 @@ const formUid = `trellis-form-${id}`;
           </h2>
         )}
 
-        <p class="mt-[25px] text-cream text-base md:text-[18px] leading-[1.8] m-0">
+        <p class="mt-[25px] text-cream text-base md:text-[18px] leading-[1.8] m-0" data-reveal="up" data-reveal-delay="100">
           {subtext}
         </p>
       </div>
@@ -63,6 +63,7 @@ const formUid = `trellis-form-${id}`;
         data-endpoint={formEndpoint}
         novalidate
         data-reveal="up"
+        data-reveal-delay="200"
         class="mt-[40px] max-w-[500px] mx-auto text-left space-y-[10px]"
       >
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
@@ -153,7 +154,7 @@ const formUid = `trellis-form-${id}`;
         const data = new FormData(form);
 
         if (String(data.get('company_website') || '').trim() !== '') {
-          showStatus("Thanks! We've received your message and will reply within 1â€“2 business days.", true);
+          showStatus("Thanks! We've received your message and will reply within 1–2 business days.", true);
           form.reset();
           return;
         }
@@ -186,7 +187,7 @@ const formUid = `trellis-form-${id}`;
             });
             if (!res.ok) throw new Error('Submission error');
           }
-          showStatus("Thank you! We've got your note and will follow up within 1â€“2 business days to schedule a quick chat.", true);
+          showStatus("Thank you! We've got your note and will follow up within 1–2 business days to schedule a quick chat.", true);
           form.reset();
         } catch {
           showStatus('Something went wrong sending your message. Please call us directly at (504) 217-7001.', false);

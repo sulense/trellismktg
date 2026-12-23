@@ -1,4 +1,4 @@
-﻿---
+---
 import '../styles/global.css';
 
 import Header from '../components/Header.astro';
@@ -69,11 +69,13 @@ const localBusinessSchema = {
     <!-- Page-specific LCP preloads first -->
     <slot name="head" />
 
-    <!-- Preload critical subsetted self-hosted WOFF2 fonts -->
-    <link rel="preload" href="/fonts/merriweather-600.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Preload critical self-hosted live WOFF2 fonts -->
+    <link rel="preload" href="/fonts/merriweather-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/josefin-sans-700.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Favicons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -145,7 +147,7 @@ const localBusinessSchema = {
           els.forEach((el) => io.observe(el));
         }
 
-        // Subtle GPU background parallax (scroll-triggered only â€” zero initial load work)
+        // Subtle GPU background parallax (scroll-triggered only — zero initial load work)
         const parallaxImgs = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
         if (parallaxImgs.length) {
           let ticking = false;
@@ -157,10 +159,11 @@ const localBusinessSchema = {
               const r = rects[i];
               if (!r || r.bottom < -100 || r.top > vh + 100) return;
               const progress = (vh - r.top) / (vh + r.height);
-              const shift = (progress - 0.5) * -44;
-              img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.08)`;
+              const shift = Math.max(-52, Math.min(52, (progress - 0.5) * -96));
+              img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
             });
           };
+          update();
           window.addEventListener(
             'scroll',
             () => {
