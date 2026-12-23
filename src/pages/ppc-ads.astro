@@ -19,32 +19,38 @@ import iconChart from '../assets/trellis/bar-chart.png';
 const processSteps = [
   {
     title: 'Strategy',
-    body: 'We start by understanding your business, goals, audience, and competition to build a campaign strategy designed around measurable growth.',
+    bodyHtml:
+      'We start by understanding your business, goals, audience, and competition to build <strong class="text-accent font-bold">a campaign strategy designed around measurable growth</strong>.',
     icon: iconPlan,
   },
   {
     title: 'Creative & Copy',
-    body: 'From ad visuals to messaging, we create content designed to grab attention, communicate clearly, and drive action.',
+    bodyHtml:
+      'From ad visuals to messaging, we create content designed to <strong class="text-accent font-bold">grab attention, communicate clearly, and drive action</strong>.',
     icon: iconPuzzle,
   },
   {
     title: 'Campaign Setup',
-    body: 'We properly structure campaigns, audiences, tracking, and conversions to give your ads the strongest foundation possible.',
+    bodyHtml:
+      'We properly structure campaigns, audiences, tracking, and conversions to give your ads the <strong class="text-accent font-bold">strongest foundation possible</strong>.',
     icon: iconCampaign,
   },
   {
     title: 'Launch',
-    body: 'Once everything is ready, we launch campaigns carefully and begin monitoring early performance and engagement data.',
+    bodyHtml:
+      'Once everything is ready, we launch campaigns carefully and begin <strong class="text-accent font-bold">monitoring early performance and engagement data</strong>.',
     icon: iconLaunch,
   },
   {
     title: 'Management & Optimization',
-    body: 'We continuously test, refine, and optimize campaigns to improve lead quality, reduce wasted spend, and maximize ROI over time.',
+    bodyHtml:
+      'We continuously test, refine, and optimize campaigns to improve lead quality, reduce wasted spend, and <strong class="text-accent font-bold">maximize ROI over time</strong>.',
     icon: iconDeliverable,
   },
   {
     title: 'Reporting',
-    body: 'You receive clear, transparent reporting focused on the metrics that actually matter — leads, performance, and return on investment.',
+    bodyHtml:
+      'You receive <strong class="text-accent font-bold">clear, transparent reporting focused on the metrics that actually matter</strong> — leads, performance, and return on investment.',
     icon: iconChart,
   },
 ];
@@ -53,17 +59,17 @@ const ppcFaqs: FaqItem[] = [
   {
     question: 'How exactly do Google Ads work?',
     answer:
-      'When it comes to Google Ads, you choose the keywords you want to show for, and then – unlike with SEO – you start paying, and you start showing up right away for your desired keywords. Also unlike SEO, you pay every time someone clicks. Prices can range from $1 to $15, depending on your industry. They provide an effective way to drive traffic and leads quickly, and to show up for keywords that might be too competitive to rank for organically.',
+      'When it comes to Google Ads, you choose the keywords you want to show for, and then – unlike with SEO – you start paying, and you start showing up right away for your desired keywords. Also unlike SEO, you pay every time someone clicks. Prices can range from $1 to $15, depending on your industry. Less overall clicks go to Google Ads, but nonetheless, they provide an effective way to drive traffic and leads quickly, and to show up for keywords that might be too competitive to rank for organically.',
   },
   {
     question: 'How do Meta Ads (Facebook and Instagram) work?',
     answer:
-      "Like Google Ads, Meta Ads are PPC Ads (pay-per-click or per impression). Instead of choosing keywords to target, you choose audiences based on demographics, interests, and even whether they've visited your site. You can run video ads, image ads, carousel ads – there are a lot of options.",
+      'Like Google Ads, Meta Ads are PPC Ads (pay-per-click or per impression). Instead of choosing keywords to target, you choose audiences based on demographics, interests, and even whether they’ve visited your site. You can run video ads, image ads, carousel ads – there are a lot of options.',
   },
   {
     question: 'Do you handle the whole process?',
     answer:
-      "We handle strategy, creative (graphic design / video editing), copywriting, account setup, pixel / tag placement, management, and reporting. So for Google Ads – yes. For Meta Ads, the only thing we don't do in house is photography / videography. If you need raw photos or videos, we can help you coordinate a shoot and turn the footage into high-performing ad creative.",
+      'We handle strategy, creative (graphic design / video editing), copywriting, account setup, pixel / tag placement, management, and reporting. So for Google Ads – yes. For Meta Ads, the only thing we don’t do in house is photography / videography. So if you need some photos or videos to work with, we can help you find someone to get raw footage, and then we can edit and turn it into an awesome advertising visual.',
   },
   {
     question: 'How do you manage and optimize over time?',
@@ -73,7 +79,7 @@ const ppcFaqs: FaqItem[] = [
   {
     question: 'Can you report on our ROI?',
     answer:
-      "If you're willing to work with us to implement lead tracking, then yes! We certainly prefer this, so that you can know for sure whether campaigns are working, or whether your ad spend might be better off somewhere else.",
+      'If you’re willing to work with us to implement lead tracking, then yes! We certainly prefer this, so that you can know for sure whether they’re working, or whether your ad spend might be better off somewhere else.',
   },
 ];
 ---
@@ -85,42 +91,56 @@ const ppcFaqs: FaqItem[] = [
   <Fragment slot="head">
     <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/ppc-hero-mobile.webp" fetchpriority="high" />
     <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/ppc-hero-desktop.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" href="/media/hero/about-lattice-overlay-desktop.avif" fetchpriority="high" />
   </Fragment>
 
-  <!-- Exact Dark Geometric Lattice Hero -->
+  <!-- Exact Dark Geometric Lattice Hero (#ed2fd54 -> #cfe5b99 -> #585ef0d: sharp lattice overlay, transparent floating PPC graphic) -->
   <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+    <div
+      class="framed-inner text-cream min-h-[calc(100svh-30px)] flex items-center pt-[100px] pb-[25px] px-[25px] md:pt-[150px] md:pb-[25px] desk:pb-[50px] desk:px-[50px]"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
       <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
         <img
-          src="/media/hero/hero-lattice-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/about-lattice-overlay-desktop.avif"
+          width="1600"
+          height="1066"
           alt=""
           aria-hidden="true"
           loading="eager"
+          fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay -z-10 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="container-trellis">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6 hero-glide-1">
-            <LeafKicker text="Google & Meta Ads Management In New Orleans" tone="dark" showLeaf={false} />
-            <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[54px] leading-[1.1]">
+      <div class="w-full max-w-[400px] md:max-w-[700px] lg:max-w-[1140px] desk:max-w-[1340px] mx-auto">
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-[25px] lg:gap-[45px]">
+          <div class="w-full lg:w-[47%] flex flex-col items-start md:items-center lg:items-start text-left md:text-center lg:text-left relative z-10">
+            <p class="hero-glide-1 font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream max-w-[225px] md:max-w-[250px] lg:max-w-none m-0">
+              Google &amp; Meta Ads Management In New Orleans
+            </p>
+            <h1 class="hero-glide-2 mt-[14px] text-cream heading-accent-dark text-[32px] md:text-[36px] lg:text-[42px] desk:text-[52px] leading-[1.1] tracking-[-0.025em] max-w-[350px] md:max-w-[500px] lg:max-w-none">
               Digital Advertising <b>Managed the Right Way</b>
             </h1>
-            <p class="text-cream-muted text-base md:text-[17px] leading-[1.8] m-0">
+            <p class="hero-glide-3 mt-[18px] mb-[30px] text-cream font-sans text-[15px] lg:text-[16px] desk:text-[17px] leading-[1.8] max-w-[400px] lg:max-w-[540px]">
               From strategy and creative to optimization and reporting, we handle the full advertising process for your business. Our goal is simple: drive the most valuable actions possible while making every dollar work harder.
             </p>
-            <div class="pt-3">
-              <Button href="#start" variant="light">Start the Conversation</Button>
+            <div class="hero-glide-4">
+              <Button
+                href="#start"
+                variant="light"
+                class="!text-primary-deep !text-[10px] md:!text-[11px] desk:!text-[12px]"
+              >
+                Start the Conversation
+              </Button>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <picture>
+          <!-- Transparent Floating Google & Meta Ads UI Graphic (#b5971aa — zero dark box behind alpha PNG) -->
+          <div class="w-full lg:w-[50%] flex justify-center lg:justify-end hero-glide-1">
+            <picture class="w-full max-w-[640px] block">
               <source media="(max-width: 768px)" srcset="/media/hero/ppc-hero-mobile.webp" type="image/webp" />
               <img
                 src="/media/hero/ppc-hero-desktop.webp"
@@ -130,7 +150,7 @@ const ppcFaqs: FaqItem[] = [
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
-                class="w-full h-auto rounded-[18px] shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+                class="w-full h-auto block select-none"
               />
             </picture>
           </div>
@@ -139,39 +159,47 @@ const ppcFaqs: FaqItem[] = [
     </div>
   </section>
 
-  <!-- Why Us -->
-  <section class="py-20 md:py-28 cv-auto-tall">
-    <div class="container-trellis">
-      <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="up">
+  <!-- Exact Campaign Performance Matters (#43f4fcd: 1140px boxed, 48px H2, 40px padded cards, 22px H3, 16px body, 700px Tiffany Hayers bubble) -->
+  <section class="py-[50px] lg:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px] cv-auto-tall">
+    <div class="w-full max-w-[320px] md:max-w-[800px] lg:max-w-[1140px] mx-auto">
+      <div class="max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[35px] md:mb-[50px]" data-reveal="up">
         <LeafKicker text="Campaign Performance Matters" align="center" showLeaf={false} />
-        <h2 class="mt-4 text-primary heading-accent">Why should you let us <b>manage your ads</b>?</h2>
+        <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+          Why should you let us <b>manage your ads</b>?
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7" data-reveal="up">
-        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-[15px] md:gap-[20px] desk:gap-[25px]" data-reveal="up">
+        <article class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[20px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]">
           <LeafKicker text="Creative + Technical" />
-          <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent"><b>Creative campaigns</b>. Backed by data.</h3>
-          <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">
+          <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0">
+            <b>Creative campaigns</b>. Backed by data.
+          </h3>
+          <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
             Successful advertising requires more than eye-catching visuals alone. We combine creative strategy with technical optimization to build campaigns that actually perform.
           </p>
         </article>
-        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+        <article class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[20px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]">
           <LeafKicker text="Relentlessly Optimized" />
-          <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent"><b>Test often</b>. Improve continuously.</h3>
-          <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">
+          <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0">
+            <b>Test often</b>. Improve continuously.
+          </h3>
+          <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
             We’re constantly refining campaigns based on real performance data — adjusting targeting, creative, copy, and bidding strategies to improve results over time.
           </p>
         </article>
-        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+        <article class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[20px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]">
           <LeafKicker text="Results You Can See" />
-          <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent"><b>Transparent reporting</b>. Real accountability.</h3>
-          <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">
+          <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0">
+            <b>Transparent reporting</b>. Real accountability.
+          </h3>
+          <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
             We believe you should know exactly how your campaigns are performing. That’s why we focus on conversion tracking, lead attribution, and reporting that actually makes sense.
           </p>
         </article>
       </div>
 
-      <div class="mt-14 max-w-[760px] mx-auto">
+      <div class="mt-[40px] md:mt-[55px] max-w-[600px] desk:max-w-[700px] mx-auto">
         <TestimonialBubble
           quote="To say that Trellis helped us level up our business in every sense would be an understatement."
           name="Tiffany Hayers"
@@ -179,96 +207,108 @@ const ppcFaqs: FaqItem[] = [
           image={tiffanyAvatar}
           imageAlt="Tiffany Hayers, Ophelia James"
           tone="white"
+          metaSize="compact"
         />
       </div>
     </div>
   </section>
 
-  <!-- Framed Diagonal Lattice 6-Step Advertising Process -->
-  <section class="framed-outer">
-    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
-      <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
+  <!-- Exact Boxed Rounded Brown Lattice 6-Step Advertising Process + 1000px Built For Conversion Banner (#4f341c4 -> #6d24905) -->
+  <section class="py-[25px] md:py-[50px] px-[10px] md:px-[15px] desk:px-[50px] cv-auto-tall">
+    <div class="w-full max-w-[400px] md:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1400px] mx-auto">
+      <div class="relative rounded-[15px] md:rounded-[25px] bg-[#EAE3D2] text-primary p-[20px] md:p-[30px] lg:p-[40px] desk:p-[50px] overflow-hidden isolate">
+        <!-- Exact subtle diagonal lattice overlay (#c3c0fb5) -->
         <img
-          src="/media/hero/lattice-bg-desktop.webp"
-          width="1200"
-          height="800"
+          src="/media/web-design/lattice-raw.webp"
+          width="1400"
+          height="933"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.07] -z-10 pointer-events-none select-none"
         />
-      </picture>
 
-      <div class="container-trellis max-w-[1160px]">
-        <div class="max-w-2xl mx-auto text-center mb-14 cv-auto" data-reveal="up">
+        <div class="max-w-[250px] md:max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[30px] md:mb-[45px] relative z-10 cv-auto" data-reveal="up">
           <LeafKicker text="A Proven Advertising Process" align="center" showLeaf={false} />
-          <h2 class="mt-4 text-primary heading-accent">How we <b>manage ad campaigns</b> from start to finish...</h2>
+          <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+            How we <b>manage ad campaigns</b> from start to finish...
+          </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 cv-auto-tall">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[15px] md:gap-[25px] relative z-10 cv-auto-tall">
           {processSteps.map((s) => (
-            <article class="rounded-[15px] bg-white overflow-hidden shadow-[0_14px_34px_rgba(0,51,65,0.08)] flex flex-col text-center">
-              <div aria-hidden="true" class="h-7 bg-sand/75 w-full"></div>
-              <div class="px-7 py-9 flex-1 flex flex-col items-center">
-                <div class="w-16 h-16 flex items-center justify-center mb-5">
-                  <Image
-                    src={s.icon}
-                    alt=""
-                    aria-hidden="true"
-                    width={64}
-                    height={64}
-                    widths={[64, 128]}
-                    sizes="64px"
-                    format="webp"
-                    loading="lazy"
-                    decoding="async"
-                    class="w-14 h-14 object-contain"
-                  />
-                </div>
-                <h3 class="text-xl text-primary">{s.title}</h3>
-                <p class="mt-3 text-body text-sm leading-[1.7] m-0">{s.body}</p>
+            <article class="relative rounded-[15px] bg-white overflow-hidden shadow-[0_25px_100px_rgba(0,0,0,0.25)] px-[25px] lg:px-[30px] pt-[65px] lg:pt-[75px] pb-[25px] lg:pb-[30px] flex flex-col items-center text-center transition-transform duration-300 ease-out hover:scale-[1.03]">
+              <!-- Exact #EAE3D2 top header strip (#a963b18: 45px height) -->
+              <div aria-hidden="true" class="absolute top-0 inset-x-0 h-[45px] bg-[#EAE3D2] rounded-t-[15px]"></div>
+              <div class="w-[64px] h-[64px] desk:w-[80px] desk:h-[80px] flex items-center justify-center mb-[12px]">
+                <Image
+                  src={s.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width={80}
+                  height={80}
+                  widths={[64, 80, 160]}
+                  sizes="(max-width: 1366px) 64px, 80px"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain"
+                />
               </div>
+              <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.2] tracking-[-0.025em] text-primary mb-[10px]">
+                {s.title}
+              </h3>
+              <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0" set:html={s.bodyHtml} />
             </article>
           ))}
         </div>
 
-        <!-- Centered Dark Lattice CTA Box -->
-        <div class="mt-16 max-w-[820px] mx-auto relative pb-6" data-reveal="up">
-          <div class="rounded-[20px] bg-primary text-cream px-8 sm:px-14 pt-12 pb-16 text-center relative overflow-hidden isolate shadow-[0_18px_46px_rgba(0,29,37,0.22)]">
+        <!-- Exact Centered 1000px Dark Built For Conversion CTA Box (#53a3861 -> #2ab7487 -> #8569da9) -->
+        <div class="mt-[35px] md:mt-[45px] mb-[26px] max-w-[600px] lg:max-w-[800px] desk:max-w-[1000px] mx-auto relative z-10" data-reveal="up">
+          <div
+            class="rounded-[25px] text-cream px-[30px] md:px-[50px] pt-[40px] md:pt-[50px] pb-[40px] md:pb-[56px] text-center relative overflow-hidden isolate shadow-[0_25px_100px_rgba(0,0,0,0.25)]"
+            style="background-image: linear-gradient(-125deg, #003341 0%, #001D25 100%);"
+          >
             <img
-              src="/media/hero/hero-lattice-desktop.webp"
-              width="1440"
-              height="900"
+              src="/media/web-design/strategy-bg.webp"
+              width="1000"
+              height="667"
               alt=""
               aria-hidden="true"
               loading="lazy"
               decoding="async"
-              class="absolute inset-0 w-full h-full object-cover opacity-55 -z-10 pointer-events-none select-none"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-10 mix-blend-overlay -z-10 pointer-events-none select-none"
             />
             <LeafKicker text="Built For Conversion" tone="dark" align="center" showLeaf={false} />
-            <h3 class="mt-3 text-2xl sm:text-3xl text-cream heading-accent-dark">Great campaigns start with <b>strategy</b>.</h3>
-            <p class="mt-4 text-cream-muted text-sm sm:text-base leading-[1.75] max-w-[600px] mx-auto m-0">
+            <h3 class="mt-3 text-cream heading-accent-dark text-[24px] md:text-[28px] desk:text-[36px] leading-[1.2] tracking-[-0.025em] font-serif font-semibold">
+              Great campaigns start with <b>strategy</b>.
+            </h3>
+            <p class="mt-[14px] mb-[10px] text-cream font-sans text-[14px] desk:text-[16px] leading-[1.6] max-w-[900px] mx-auto">
               Advertising isn’t just about getting clicks—it’s about targeting the right audience, engaging them with the right message, and driving profitable action. We manage campaigns with ROI and performance at the core, so they’re ready to scale alongside your business.
             </p>
           </div>
-          <div class="flex justify-center -mt-6 relative z-10">
-            <Button href="#start" variant="light">Let's Manage Your Ads</Button>
+          <div class="mt-[20px] md:mt-0 md:absolute md:inset-x-0 md:bottom-0 md:translate-y-1/2 flex justify-center z-20">
+            <Button
+              href="#start"
+              variant="light"
+              class="!text-primary-deep !text-[10px] lg:!text-[11px] desk:!text-[12px] !shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
+            >
+              Let's Manage Your Ads
+            </Button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="mt-6">
-    <TestimonialCarousel headingHtml="In <b>their</b> words..." />
-  </div>
+  <TestimonialCarousel headingHtml="In <b>their</b> words..." />
 
   <FaqAccordion
     kicker="FAQs before launching ads"
-    headingHtml="Common questions about <b>Google and Facebook ads</b>"
+    headingHtml="Common questions about <b>google and facebook ads</b>"
     items={ppcFaqs}
+    ctaButtonText="Contact Us"
   />
 
   <ContactSection

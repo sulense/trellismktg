@@ -83,31 +83,26 @@ const isActive = (href: string) => currentPath === href || (href !== '/' && curr
                   </svg>
                 </button>
 
-                <!-- White rounded 25px dropdown panel matching #eeae078 -->
+                <!-- Exact live white rounded 25px centered compact dropdown (#eeae078 -> #c957ad4 / #9b6aae7) -->
                 <div
                   id={`nav-panel-${idx}`}
                   data-dropdown-panel
                   hidden
-                  class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[320px] z-50"
+                  class="absolute left-1/2 -translate-x-1/2 top-full pt-[20px] w-max z-50"
                 >
-                  <div class="bg-white border border-sand-border/70 rounded-[25px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] p-5 space-y-1.5">
+                  <div class="bg-white rounded-[25px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] px-[30px] py-[20px] flex flex-col items-center gap-[15px]">
                     {item.children.map((sub) => (
                       <a
                         href={sub.href}
                         aria-current={isActive(sub.href) ? 'page' : undefined}
                         class:list={[
-                          'block rounded-[14px] px-4 py-3 no-underline transition-colors',
+                          'block text-center whitespace-nowrap font-display text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] no-underline transition-colors duration-300 -mr-[0.25em]',
                           isActive(sub.href)
-                            ? 'bg-cream-warm text-secondary'
-                            : 'hover:bg-cream text-primary',
+                            ? 'text-secondary'
+                            : 'text-primary hover:text-secondary',
                         ]}
                       >
-                        <div class="font-display text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                          {sub.label}
-                        </div>
-                        <div class="font-sans text-xs text-body mt-1 leading-snug">
-                          {sub.desc}
-                        </div>
+                        {sub.label}
                       </a>
                     ))}
                   </div>

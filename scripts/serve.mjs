@@ -24,6 +24,8 @@ const MIME = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ico': 'image/x-icon',
+  '.webm': 'video/webm',
+  '.mp4': 'video/mp4',
 };
 
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.svg']);
@@ -93,6 +95,21 @@ const server = http.createServer((req, res) => {
   }
 
   const ae = req.headers['accept-encoding'] || '';
+  if ((ext === '.mp4' || ext === '.webm') && req.headers.range) {
+    const stat = fs.statSync(filePath);
+    const total = stat.size;
+    const m = /bytes=(\d+)-(\d*)/.exec(req.headers.range);
+    const start = m ? Number(m[1]) : 0;
+    const end = m && m[2] ? Math.min(Number(m[2]), total - 1) : total - 1;
+    res.writeHead(206, {
+      ...headers,
+      'Accept-Ranges': 'bytes',
+      'Content-Range': `bytes ${start}-${end}/${total}`,
+      'Content-Length': end - start + 1,
+    });
+    fs.createReadStream(filePath, { start, end }).pipe(res);
+    return;
+  }
   const { encoding, body } = getCompressed(filePath, ext, ae);
   if (encoding !== 'raw') {
     headers['Content-Encoding'] = encoding;

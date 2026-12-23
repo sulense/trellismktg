@@ -37,12 +37,12 @@ const formUid = `trellis-form-${id}`;
       />
     </picture>
 
-    <div class="max-w-[800px] mx-auto px-[10px] pt-[10px] text-center">
+    <div class="max-w-[500px] lg:max-w-[700px] desk:max-w-[900px] mx-auto px-[10px] pt-[10px] text-center">
       <div class="cv-auto">
         {headingHtml ? (
-          <h2 class="text-cream text-4xl sm:text-5xl md:text-[60px] leading-[1.1] heading-accent-dark" data-reveal="up" set:html={headingHtml} />
+          <h2 class="text-cream text-[32px] md:text-[48px] desk:text-[60px] leading-[1.1] tracking-[-0.025em] heading-accent-dark" data-reveal="up" set:html={headingHtml} />
         ) : (
-          <h2 class="text-cream text-4xl sm:text-5xl md:text-[60px] leading-[1.1] heading-accent-dark" data-reveal="up">
+          <h2 class="text-cream text-[32px] md:text-[48px] desk:text-[60px] leading-[1.1] tracking-[-0.025em] heading-accent-dark" data-reveal="up">
             {heading === 'Start the conversation' ? (
               <Fragment><b>Start</b> the conversation</Fragment>
             ) : (
@@ -51,12 +51,12 @@ const formUid = `trellis-form-${id}`;
           </h2>
         )}
 
-        <p class="mt-[25px] text-cream text-base md:text-[18px] leading-[1.8] m-0" data-reveal="up" data-reveal-delay="100">
+        <p class="mt-[25px] max-w-[500px] lg:max-w-[600px] desk:max-w-[700px] mx-auto text-cream text-[15px] lg:text-[16px] desk:text-[18px] leading-[1.8] m-0" data-reveal="up" data-reveal-delay="100">
           {subtext}
         </p>
       </div>
 
-      <!-- Exact white borderless rounded 10px inputs with uppercase tracked Josefin Sans style (#ee06be7) -->
+      <!-- Exact white borderless rounded 10px inputs with soft muted placeholder shade matching live Elementor form -->
       <form
         id={formUid}
         data-trellis-form
@@ -75,7 +75,7 @@ const formUid = `trellis-form-${id}`;
               type="text"
               autocomplete="name"
               placeholder="Name"
-              class="w-full rounded-[10px] bg-white border-0 pt-[15px] pb-[12px] px-[20px] font-display text-[12px] leading-[24px] font-bold uppercase tracking-[0.25em] text-body placeholder:uppercase placeholder:text-body shadow-[0_15px_40px_rgba(0,0,0,0.14)] focus:outline-none focus:ring-2 focus:ring-accent"
+              class="w-full rounded-[10px] bg-white border-0 pt-[15px] pb-[12px] px-[20px] font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[2em] font-semibold uppercase tracking-[0.25em] text-primary placeholder:uppercase placeholder:text-[#003341]/45 shadow-[0_15px_50px_rgba(0,0,0,0.15)] focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
 
@@ -88,7 +88,7 @@ const formUid = `trellis-form-${id}`;
               required
               autocomplete="email"
               placeholder="Email"
-              class="w-full rounded-[10px] bg-white border-0 pt-[15px] pb-[12px] px-[20px] font-display text-[12px] leading-[24px] font-bold uppercase tracking-[0.25em] text-body placeholder:uppercase placeholder:text-body shadow-[0_15px_40px_rgba(0,0,0,0.14)] focus:outline-none focus:ring-2 focus:ring-accent"
+              class="w-full rounded-[10px] bg-white border-0 pt-[15px] pb-[12px] px-[20px] font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[2em] font-semibold uppercase tracking-[0.25em] text-primary placeholder:uppercase placeholder:text-[#003341]/45 shadow-[0_15px_50px_rgba(0,0,0,0.15)] focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
         </div>
@@ -100,7 +100,7 @@ const formUid = `trellis-form-${id}`;
             name="message"
             rows="4" style="height:123px"
             placeholder="Tell us just a little about what you're looking for..."
-            class="w-full rounded-[10px] bg-white border-0 pt-[15px] pb-[12px] px-[20px] font-display text-[12px] leading-[24px] font-bold uppercase tracking-[0.25em] text-body placeholder:uppercase placeholder:text-body shadow-[0_15px_40px_rgba(0,0,0,0.14)] focus:outline-none focus:ring-2 focus:ring-accent resize-y"
+            class="w-full rounded-[10px] bg-white border-0 pt-[15px] pb-[12px] px-[20px] font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[2em] font-semibold uppercase tracking-[0.25em] text-primary placeholder:uppercase placeholder:text-[#003341]/45 shadow-[0_15px_50px_rgba(0,0,0,0.15)] focus:outline-none focus:ring-2 focus:ring-accent resize-y"
           ></textarea>
         </div>
 

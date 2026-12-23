@@ -15,6 +15,7 @@ import jobscopeImg from '../assets/trellis/jobscope.png';
 import elkinsImg from '../assets/trellis/elkins.png';
 import clementsImg from '../assets/trellis/clements-img.jpg';
 import oasisImg from '../assets/trellis/oasis-img.jpg';
+import monitorTransparentImg from '../assets/trellis/monitor-transparent.png';
 import tiffanyAvatar from '../assets/trellis/348241583_682638550292987_3241115338718445709_n.jpg';
 import iconResponsive from '../assets/trellis/responsive.png';
 import iconSeo from '../assets/trellis/icon-seo.png';
@@ -26,7 +27,7 @@ import iconEasy from '../assets/trellis/party-popper.png';
 const webDesignPosts = (await getCollection('blog'))
   .filter((p) => p.data.categories.includes('Web Design') || p.data.category === 'Web Design')
   .sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime())
-  .slice(0, 3);
+  .slice(0, 5);
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
@@ -38,12 +39,12 @@ const formatDate = (iso: string) =>
 const thumbSrc = (img: string) => img.replace('/media/blog/', '/media/blog/thumbs/');
 
 const portfolio = [
-  { name: 'Vista Real Estate', location: 'Greenville, SC', href: 'https://vistagvl.com/', image: vistaImg },
-  { name: 'GBP Direct', location: 'Southern Louisiana', href: 'https://gbpdirect.com/', image: gbpImg },
-  { name: 'Jobscope', location: 'Greenville, SC', href: 'https://www.jobscope.com/', image: jobscopeImg },
-  { name: 'Elkins', location: 'New Orleans, LA', href: 'https://elkinsplc.com/', image: elkinsImg },
-  { name: "Clement's Kindness", location: 'Greenville, SC', href: 'https://www.clementskindness.org/', image: clementsImg },
-  { name: 'Oasis Pools and Spas', location: 'New Orleans, LA', href: 'https://www.oasispoolsandspas.com/', image: oasisImg },
+  { name: 'Vista Real Estate', location: 'Greenville, SC', href: 'https://vistagvl.com/', image: vistaImg, video: '/media/web-design/vista-real-state.webm' },
+  { name: 'GBP Direct', location: 'Southern Louisiana', href: 'https://gbpdirect.com/', image: gbpImg, video: '/media/web-design/gbp-direct.webm' },
+  { name: 'Jobscope', location: 'Greenville, SC', href: 'https://www.jobscope.com/', image: jobscopeImg, video: '/media/web-design/jobscope.webm' },
+  { name: 'Elkins', location: 'New Orleans, LA', href: 'https://elkinsplc.com/', image: elkinsImg, video: '/media/web-design/elkins.webm' },
+  { name: "Clement’s Kindness", location: 'Greenville, SC', href: 'https://www.clementskindness.org/', image: clementsImg, video: '/media/web-design/clements-kindness.webm' },
+  { name: 'Oasis Pools and Spas', location: 'New Orleans, LA', href: 'https://www.oasispoolsandspas.com/', image: oasisImg, video: '/media/web-design/oasis-pool-spas.webm' },
 ];
 
 const features = [
@@ -83,27 +84,27 @@ const webFaqs: FaqItem[] = [
   {
     question: 'Why use WordPress over a custom site?',
     answer:
-      "Websites designed and developed without using a CMS do have their perks. They're often simpler and not weighed down with excess files, which can mean they perform better and can be more secure. On the downside, they usually require more time and effort to build, making them more expensive, and updating content without a developer can be harder. We help small businesses choose the exact right architecture for their goals.",
+      "Websites designed and developed without using a CMS do have their perks. They’re often simpler and not weighed down with excess files, which can mean they perform better. They can also be more secure. But on the downside, they usually require more time and effort to build, which means they’re more expensive. Without a CMS, it can be difficult for clients to make changes on their own. And any solution you need would need to be developed manually, whereas WordPress has a huge library of plugins (tools) for just about any application or function you need on your site. We believe the pros of a CMS outweigh the potential cons.",
   },
   {
     question: 'Do you offer website maintenance or hosting?',
     answer:
-      "Yes, we offer a few different ongoing packages for hosting, maintenance, and support as needed. All of these offerings are month-to-month, and they're optional. If you want, we can hand the website over to you post-launch for you to manage.",
+      "Yes, we offer a few different ongoing packages for hosting, maintenance, and support as needed. All of these offerings are month-to-month, and they’re optional. If you want, we can hand the website over to you post-launch for you to manage.",
   },
   {
     question: 'Do you ever work with Squarespace or Wix?',
     answer:
-      'In certain scenarios, we will design a site on a platform like Squarespace or Wix. We also have experience with Webflow and modern static sites. It depends on your needs and plan for ongoing support.',
+      'In certain scenarios, we will design a site on a platform like Squarespace or Wix. We also have some experience with Webflow. It will just depend on your needs and plan for ongoing support.',
   },
   {
     question: 'Do you handle messaging and website copy?',
     answer:
-      "Yes! We pride ourselves on understanding your business well and helping you better connect with your audience. We start with a kickoff meeting where we dive into strategy, messaging, and your audience. That said, if you already have sound messaging or want to write all your own copy, that's fine, too.",
+      "Yes! We pride ourselves on understanding your business well and helping you better connect with your audience. We start with a kickoff meeting where we dive into strategy, messaging, and your audience. That said, if you already have sound messaging or want to write all your own copy, that’s fine, too.",
   },
   {
     question: 'Do you only work with businesses in New Orleans?',
     answer:
-      "Not at all! We love our city and surrounding area – and love working with local clients – but we also design and develop sites for clients all across the US (and have a couple clients in Europe as well). If you're outside of Southern Louisiana, we'll plan to have our meetings virtually.",
+      "Not at all! We love our city and surrounding area – and love working with local clients – but we also design and develop sites for clients all across the US (and have a couple clients in Europe as well). If you’re outside of Southern Louisiana, we’ll plan to have our meetings virtually.",
   },
 ];
 ---
@@ -113,119 +114,180 @@ const webFaqs: FaqItem[] = [
   description="We're proud to design beautiful and functional websites for small businesses in New Orleans and around the US."
 >
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/webdesign-monitor-mobile.webp" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/webdesign-monitor-desktop.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/about-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" href="/media/hero/about-lattice-overlay-desktop.avif" fetchpriority="high" />
   </Fragment>
 
-  <!-- Exact Dark Geometric Lattice Hero matching live_webdesign_00.jpg -->
+  <!-- Exact Dark Geometric Lattice Hero (#ed2fd54 -> #cfe5b99 -> #585ef0d: 1600px width, 3D live playing monitor TV) -->
   <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+    <div
+      class="framed-inner text-cream min-h-[calc(100svh-30px)] flex items-center pt-[100px] pb-[25px] px-[25px] md:pt-[150px] md:pb-[25px] desk:pb-[50px] desk:px-[50px]"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
       <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
         <img
-          src="/media/hero/hero-lattice-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/about-lattice-overlay-desktop.avif"
+          width="1600"
+          height="1066"
           alt=""
           aria-hidden="true"
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay -z-10 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="container-trellis">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6 hero-glide-1">
-            <LeafKicker text="Web Design & Development In New Orleans" tone="dark" showLeaf={false} />
-            <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[54px] leading-[1.1]">
+      <div class="w-full max-w-[400px] md:max-w-[700px] lg:max-w-[1140px] desk:max-w-[1340px] mx-auto">
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-[25px] lg:gap-[45px]">
+          <div class="w-full lg:w-[47%] flex flex-col items-start md:items-center lg:items-start text-left md:text-center lg:text-left relative z-10">
+            <p class="hero-glide-1 font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream max-w-[225px] md:max-w-[250px] lg:max-w-none m-0">
+              Web Design &amp; Development In New Orleans
+            </p>
+            <h1 class="hero-glide-2 mt-[14px] text-cream heading-accent-dark text-[32px] md:text-[36px] lg:text-[42px] desk:text-[52px] leading-[1.1] tracking-[-0.025em] max-w-[350px] md:max-w-[500px] lg:max-w-none">
               Beautiful, Fast Websites Built to <b>Win You More Business</b>
             </h1>
-            <p class="text-cream-muted text-base md:text-[17px] leading-[1.8] max-w-[500px] m-0">
+            <p class="hero-glide-3 mt-[18px] mb-[30px] text-cream font-sans text-[15px] lg:text-[16px] desk:text-[17px] leading-[1.8] max-w-[400px] lg:max-w-[520px]">
               We design and develop affordable websites for small and growing businesses in New Orleans, Louisiana and around the country.
             </p>
-            <div class="pt-3">
-              <Button href="#start" variant="light">Start the Conversation</Button>
+            <div class="hero-glide-4">
+              <Button
+                href="#start"
+                variant="light"
+                class="!text-primary-deep !text-[10px] md:!text-[11px] desk:!text-[12px]"
+              >
+                Start the Conversation
+              </Button>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <picture>
-              <source media="(max-width: 768px)" srcset="/media/hero/webdesign-monitor-mobile.webp" type="image/webp" />
-              <img
-                src="/media/hero/webdesign-monitor-desktop.webp"
-                width="920"
-                height="726"
-                alt="Desktop display showcasing Trellis Marketing custom website design for Vista Real Estate"
+          <!-- Exact Live 3D Perspective Monitor (#304df06) sized proportionally to original hero -->
+          <div class="w-full lg:w-[50%] flex justify-center lg:justify-end hero-glide-1">
+            <div class="hero-monitor relative w-full max-w-[640px] aspect-[1677/1200]">
+              <!-- Live video screen strictly tucked inside measured monitor bezel opening (left 2.445%, top 3.25%, w 95.17%, h 77.17%) -->
+              <div class="absolute top-[3.0%] left-[2.2%] w-[95.6%] h-[77.8%] overflow-hidden bg-black rounded-[2px] shadow-[0_24px_60px_rgba(0,0,0,0.45)] lg:shadow-[0_0_250px_5px_#000000]">
+                <Picture
+                  src={vistaImg}
+                  formats={['webp']}
+                  widths={[480, 768, 1024]}
+                  sizes="(max-width: 1024px) 92vw, 760px"
+                  quality={80}
+                  alt="Vista Real Estate custom website designed by Trellis Marketing"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  class="w-full h-full object-cover object-top block"
+                />
+                <video
+                  data-hero-monitor-video
+                  data-src="/media/web-design/vista-real-state.webm"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-hidden="true"
+                  class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 pointer-events-none"
+                ></video>
+              </div>
+              <!-- Transparent Monitor Frame & Stand Overlay (#f57b5ad, exact 1677x1200 aspect) -->
+              <Picture
+                src={monitorTransparentImg}
+                formats={['webp']}
+                widths={[640, 1024]}
+                sizes="(max-width: 1024px) 92vw, 820px"
+                quality={85}
+                alt="Modern computer monitor displaying Trellis website design."
                 loading="eager"
                 fetchpriority="high"
                 decoding="async"
-                class="w-full h-auto block"
+                class="absolute inset-0 w-full h-full object-fill pointer-events-none select-none z-10"
               />
-            </picture>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Exact Sunlit Vertical-Tile Portfolio Grid matching live_webdesign_01 & 02 -->
-  <section class="framed-outer pt-0">
-    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
+  <!-- Exact Sunlit Vertical-Tile Portfolio Grid (#d7326ef -> #9a4fe61: hover-to-play videos, zero dark green shade) -->
+  <section class="framed-outer pt-0 cv-auto-tall">
+    <div class="framed-inner bg-sand text-primary py-[50px] px-0 md:py-[100px] md:px-[25px] desk:py-[150px] desk:px-[50px]">
       <picture>
         <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
         <img
           src="/media/hero/sand-tile-desktop.webp"
-          width="1440"
-          height="900"
+          width="1500"
+          height="1000"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
           data-parallax
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-x-0 -top-[60px] w-full h-[calc(100%+120px)] object-cover object-center -z-10 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="container-trellis">
-        <div class="max-w-2xl mx-auto text-center mb-14 cv-auto" data-reveal="up">
+      <div class="w-full max-w-[600px] md:max-w-[700px] lg:max-w-[1240px] desk:max-w-[1340px] mx-auto px-[25px] md:px-0">
+        <div class="max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[30px] md:mb-[50px] cv-auto" data-reveal="up">
           <LeafKicker text="High Quality Websites" align="center" showLeaf={false} />
-          <h2 class="mt-4 text-primary heading-accent">Some of our recent <b>web design work</b></h2>
+          <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2]">
+            Some of our recent <b>web design work</b>
+          </h2>
         </div>
 
-        <!-- Exact 3x2 Full-Bleed Dark-Overlay Website Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Exact 3x2 Interactive Hover-Play Website Showcase Cards (w-full min-w-0 aspect 1.8, crisp 25px gaps, zero overlap) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-[15px] md:gap-[25px] cv-auto-tall">
           {portfolio.map((item) => (
-            <article class="group relative rounded-[16px] overflow-hidden aspect-[16/11] bg-primary-deep shadow-[0_14px_34px_rgba(0,29,37,0.16)]">
+            <article
+              data-portfolio-card
+              data-reveal="zoom"
+              class="website-card group relative w-full min-w-0 rounded-[15px] overflow-hidden aspect-[1.8] bg-primary-deep shadow-[0_25px_100px_rgba(0,0,0,0.25)] flex flex-col justify-end gap-[10px]"
+            >
               <Picture
                 src={item.image}
                 formats={['webp']}
-                widths={[400, 700]}
-                sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 410px"
-                quality={74}
+                widths={[480, 768]}
+                sizes="(max-width: 1024px) 92vw, 430px"
+                quality={80}
                 alt={`${item.name} website design by Trellis Marketing`}
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                class="absolute inset-0 w-full h-full object-cover object-center"
               />
-              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/50 to-transparent pointer-events-none"></div>
-              <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col justify-end gap-3.5">
-                <div>
-                  <h3 class="text-xl text-white leading-tight">{item.name}</h3>
-                  <p class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-cream/85 mt-1 mb-0">
-                    {item.location}
-                  </p>
-                </div>
+              <video
+                data-hover-video
+                data-src={item.video}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 pointer-events-none"
+              ></video>
+
+              <!-- Exact live subtle bottom-left radial shadow (opacity 0.22 neutral black, NO green lowpart shade) -->
+              <div aria-hidden="true" class="website-card-vignette pointer-events-none"></div>
+
+              <div class="relative z-10 px-[20px] md:px-[25px] desk:px-[30px] flex flex-col gap-[5px]">
+                <h3 class="text-[22px] font-serif font-semibold text-cream leading-[1.2] tracking-[-0.025em] [text-shadow:0_2px_12px_rgba(0,0,0,0.55)]">
+                  {item.name}
+                </h3>
+                <p class="font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] m-0">
+                  {item.location}
+                </p>
+              </div>
+
+              <div class="relative z-10 px-[15px] pb-[15px]">
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View Live Site — ${item.name}`}
-                  class="flex items-center justify-between w-full min-h-[44px] rounded-[10px] bg-primary-deep/80 hover:bg-accent text-cream hover:text-primary-deep px-4 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.22em] no-underline transition-colors"
+                  class="flex items-center justify-between w-full rounded-[50px] bg-black/30 hover:bg-primary backdrop-blur-[10px] text-cream px-[25px] py-[13px] font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] no-underline transition-colors duration-300"
                 >
                   <span>View Live Site</span>
-                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6" /><path d="M10 14 21 3" />
                   </svg>
                 </a>
@@ -237,39 +299,47 @@ const webFaqs: FaqItem[] = [
     </div>
   </section>
 
-  <!-- Exact White 3-Column Why Us Section matching live_webdesign_02 & 03 -->
-  <section class="py-20 md:py-28 cv-auto-tall">
-    <div class="container-trellis">
-      <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="up">
+  <!-- Exact Design Choices Matter (#43f4fcd: 1140px boxed, 48px H2, 40px padded cards, 22px H3, 16px body, 700px Tiffany Hayers bubble) -->
+  <section class="py-[50px] lg:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px] cv-auto-tall">
+    <div class="w-full max-w-[320px] md:max-w-[800px] lg:max-w-[1140px] mx-auto">
+      <div class="max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[35px] md:mb-[50px]" data-reveal="up">
         <LeafKicker text="Design Choices Matter" align="center" showLeaf={false} />
-        <h2 class="mt-4 text-primary heading-accent">Why should you let us design <b>your website?</b></h2>
+        <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+          Why should you let us design <b>your website?</b>
+        </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7" data-reveal="up">
-        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-[15px] md:gap-[20px] desk:gap-[25px]" data-reveal="up">
+        <article class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[20px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]">
           <LeafKicker text="Fair & Transparent" />
-          <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent"><b>Freelance</b> pricing. <b>Agency-level</b> quality.</h3>
-          <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">
+          <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0">
+            <b>Freelance</b> pricing. <b>Agency-level</b> quality.
+          </h3>
+          <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
             You get straightforward pricing without bloated overhead—paired with the strategy, polish, and execution you’d expect from a larger agency.
           </p>
         </article>
-        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+        <article class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[20px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]">
           <LeafKicker text="The Experience" />
-          <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent">A simple, clear, and <b>enjoyable</b> process.</h3>
-          <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">
+          <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0">
+            A simple, clear, and <b>enjoyable</b> process.
+          </h3>
+          <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
             We keep things clear and collaborative from start to finish, so you always know what’s happening, what’s next, and why it matters.
           </p>
         </article>
-        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+        <article class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[20px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]">
           <LeafKicker text="Built To Perform" />
-          <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent">Functional sites, <b>optimized for search.</b></h3>
-          <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">
+          <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0">
+            Functional sites, <b>optimized for search.</b>
+          </h3>
+          <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
             Your website is designed to work hard behind the scenes—with clean structure, SEO best practices, and performance in mind from day one.
           </p>
         </article>
       </div>
 
-      <div class="mt-14 max-w-[760px] mx-auto">
+      <div class="mt-[40px] md:mt-[55px] max-w-[600px] desk:max-w-[700px] mx-auto">
         <TestimonialBubble
           quote="To say that Trellis helped us level up our business in every sense would be an understatement."
           name="Tiffany Hayers"
@@ -277,83 +347,95 @@ const webFaqs: FaqItem[] = [
           image={tiffanyAvatar}
           imageAlt="Tiffany Hayers, Ophelia James"
           tone="white"
+          metaSize="compact"
         />
       </div>
     </div>
   </section>
 
-  <!-- Exact Diagonal Lattice Framed 6 Website Qualities + Overlapping CTA Banner matching live_webdesign_03 & 04 -->
-  <section class="framed-outer">
-    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
-      <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
+  <!-- Exact Boxed Rounded Brown Lattice Section (#4f341c4 -> #6d24905: 1400px boxed, 6 wide cards + 1000px dark Built With Intention banner) -->
+  <section class="py-[25px] md:py-[50px] px-[10px] md:px-[15px] desk:px-[50px] cv-auto-tall">
+    <div class="w-full max-w-[400px] md:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1400px] mx-auto">
+      <div class="relative rounded-[15px] md:rounded-[25px] bg-[#EAE3D2] text-primary p-[20px] md:p-[30px] lg:p-[40px] desk:p-[50px] overflow-hidden isolate">
+        <!-- Subtle diagonal lattice overlay matching #c3c0fb5 (opacity 0.05 over #EAE3D2) -->
         <img
-          src="/media/hero/lattice-bg-desktop.webp"
-          width="1200"
-          height="800"
+          src="/media/web-design/lattice-raw.webp"
+          width="1400"
+          height="933"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.07] -z-10 pointer-events-none select-none"
         />
-      </picture>
 
-      <div class="container-trellis max-w-[1160px]">
-        <div class="max-w-2xl mx-auto text-center mb-14 cv-auto" data-reveal="up">
+        <div class="max-w-[250px] md:max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[30px] md:mb-[45px] relative z-10 cv-auto" data-reveal="up">
           <LeafKicker text="Built To Work On Every Device" align="center" showLeaf={false} />
-          <h2 class="mt-4 text-primary heading-accent">We <b>develop websites</b> that are...</h2>
+          <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+            We <b>develop websites</b> that are...
+          </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 cv-auto-tall">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[15px] md:gap-[25px] relative z-10 cv-auto-tall">
           {features.map((f) => (
-            <article class="rounded-[15px] bg-white overflow-hidden shadow-[0_14px_34px_rgba(0,51,65,0.08)] flex flex-col text-center">
-              <!-- Signature warm #EAE3D2 top header strip matching live_webdesign_04.jpg -->
-              <div aria-hidden="true" class="h-7 bg-sand/75 w-full"></div>
-              <div class="px-7 py-9 flex-1 flex flex-col items-center">
-                <div class="w-16 h-16 flex items-center justify-center mb-5">
-                  <Image
-                    src={f.icon}
-                    alt=""
-                    aria-hidden="true"
-                    width={64}
-                    height={64}
-                    widths={[64, 128]}
-                    sizes="64px"
-                    format="webp"
-                    loading="lazy"
-                    decoding="async"
-                    class="w-14 h-14 object-contain"
-                  />
-                </div>
-                <h3 class="text-xl text-primary">{f.title}</h3>
-                <p class="mt-3 text-body text-sm leading-[1.7] m-0" set:html={f.bodyHtml} />
+            <article class="relative rounded-[15px] bg-white overflow-hidden shadow-[0_25px_100px_rgba(0,0,0,0.25)] px-[25px] lg:px-[30px] pt-[65px] lg:pt-[75px] pb-[25px] lg:pb-[30px] flex flex-col items-center text-center transition-transform duration-300 ease-out hover:scale-[1.03]">
+              <!-- Exact #EAE3D2 top header strip (#a963b18: 45px height) -->
+              <div aria-hidden="true" class="absolute top-0 inset-x-0 h-[45px] bg-[#EAE3D2] rounded-t-[15px]"></div>
+              <div class="w-[64px] h-[64px] desk:w-[80px] desk:h-[80px] flex items-center justify-center mb-[12px]">
+                <Image
+                  src={f.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width={80}
+                  height={80}
+                  widths={[64, 80, 160]}
+                  sizes="(max-width: 1366px) 64px, 80px"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-contain"
+                />
               </div>
+              <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.2] tracking-[-0.025em] text-primary mb-[10px]">
+                {f.title}
+              </h3>
+              <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0" set:html={f.bodyHtml} />
             </article>
           ))}
         </div>
 
-        <!-- Centered Dark Lattice CTA Box with overlapping cream button matching live_webdesign_04.jpg -->
-        <div class="mt-16 max-w-[820px] mx-auto relative pb-6" data-reveal="up">
-          <div class="rounded-[20px] bg-primary text-cream px-8 sm:px-14 pt-12 pb-16 text-center relative overflow-hidden isolate shadow-[0_18px_46px_rgba(0,29,37,0.22)]">
+        <!-- Exact Centered 1000px Dark Built With Intention CTA Box (#53a3861 -> #2ab7487 -> #8569da9) -->
+        <div class="mt-[35px] md:mt-[45px] mb-[26px] max-w-[600px] lg:max-w-[800px] desk:max-w-[1000px] mx-auto relative z-10" data-reveal="up">
+          <div
+            class="rounded-[25px] text-cream px-[30px] md:px-[50px] pt-[40px] md:pt-[50px] pb-[40px] md:pb-[56px] text-center relative overflow-hidden isolate shadow-[0_25px_100px_rgba(0,0,0,0.25)]"
+            style="background-image: linear-gradient(-125deg, #003341 0%, #001D25 100%);"
+          >
             <img
-              src="/media/hero/hero-lattice-desktop.webp"
-              width="1440"
-              height="900"
+              src="/media/web-design/strategy-bg.webp"
+              width="1000"
+              height="667"
               alt=""
               aria-hidden="true"
               loading="lazy"
               decoding="async"
-              class="absolute inset-0 w-full h-full object-cover opacity-55 -z-10 pointer-events-none select-none"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-10 mix-blend-overlay -z-10 pointer-events-none select-none"
             />
             <LeafKicker text="Built With Intention" tone="dark" align="center" showLeaf={false} />
-            <h3 class="mt-3 text-2xl sm:text-3xl text-cream heading-accent-dark">Great websites start with <b>strategy.</b></h3>
-            <p class="mt-4 text-cream-muted text-sm sm:text-base leading-[1.75] max-w-[600px] mx-auto m-0">
+            <h3 class="mt-3 text-cream heading-accent-dark text-[24px] md:text-[28px] desk:text-[36px] leading-[1.2] tracking-[-0.025em] font-serif font-semibold">
+              Great websites start with <b>strategy.</b>
+            </h3>
+            <p class="mt-[14px] mb-[10px] text-cream font-sans text-[14px] desk:text-[16px] leading-[1.6] max-w-[900px] mx-auto">
               Design isn’t just how a site looks—it’s how it’s structured, how it guides users, and how it supports everything that comes next. We design websites with <strong class="text-cream font-bold">clarity and performance at the core</strong>, so they’re ready to grow alongside your business.
             </p>
           </div>
-          <div class="flex justify-center -mt-6 relative z-10">
-            <Button href="#start" variant="light">Let's Design Your Website</Button>
+          <div class="mt-[20px] md:mt-0 md:absolute md:inset-x-0 md:bottom-0 md:translate-y-1/2 flex justify-center z-20">
+            <Button
+              href="#start"
+              variant="light"
+              class="!text-primary-deep !text-[10px] lg:!text-[11px] desk:!text-[12px] !shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
+            >
+              Let's Design Your Website
+            </Button>
           </div>
         </div>
       </div>
@@ -362,24 +444,90 @@ const webFaqs: FaqItem[] = [
 
   <TestimonialCarousel headingHtml="In <b>their</b> words... about <b>their website</b>" />
 
-  <!-- Web Design Insights -->
+  <!-- Exact 5-Col Asymmetric Bento Resources Section (#e1b8237 -> #777cdd4: Featured Dark Frosted Card + 4 White Cards) -->
   {webDesignPosts.length > 0 && (
-    <section class="py-20 md:py-24">
-      <div class="container-trellis">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-reveal="up">
-          <div>
-            <LeafKicker text="Resources" showLeaf={false} />
-            <h2 class="mt-4 text-primary heading-accent">Web design insights worth <b>sharing</b></h2>
-          </div>
-          <Button href="/blog/" variant="primary">Explore The Blog</Button>
+    <section class="py-[50px] lg:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]">
+      <div class="max-w-[400px] sm:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1400px] mx-auto">
+        <div class="max-w-[250px] md:max-w-none mx-auto text-center mb-[25px] md:mb-[50px] cv-auto" data-reveal="up">
+          <LeafKicker text="Resources" align="center" showLeaf={false} />
+          <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2]">
+            Web design insights worth <b>sharing</b>
+          </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {webDesignPosts.map((post) => (
-            <article class="group rounded-[15px] bg-white overflow-hidden flex flex-col justify-between shadow-[0_12px_30px_rgba(0,51,65,0.07)]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 desk:grid-cols-5 gap-[15px] auto-rows-fr">
+          {webDesignPosts[0] && (
+            <article
+              class="group relative isolate lg:col-span-2 desk:col-span-3 md:row-span-2 rounded-[15px] bg-primary text-cream overflow-hidden flex flex-col blog-card-glow"
+              data-reveal="zoom"
+            >
+              {webDesignPosts[0].data.featuredImage && (
+                <>
+                  <img
+                    src={thumbSrc(webDesignPosts[0].data.featuredImage)}
+                    alt=""
+                    aria-hidden="true"
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 w-full h-full object-cover object-bottom -z-20 pointer-events-none select-none"
+                  />
+                  <div aria-hidden="true" class="absolute inset-0 bg-[#001D25]/80 -z-10 pointer-events-none"></div>
+
+                  <div class="relative shrink-0">
+                    <a href={`/${webDesignPosts[0].id}/`} class="block h-[240px] sm:h-[300px] overflow-hidden bg-primary-deep">
+                      <img
+                        src={thumbSrc(webDesignPosts[0].data.featuredImage)}
+                        alt={webDesignPosts[0].data.featuredImageAlt || webDesignPosts[0].data.title}
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </a>
+                    <span class="badge-emerald absolute bottom-0 left-[25px] translate-y-1/2 font-display text-[9px] sm:text-[10px] leading-[1.4] font-bold uppercase tracking-[0.25em] px-[15px] pt-[5px] pb-[3px] rounded-[25px] text-cream z-10">
+                      {webDesignPosts[0].data.category}
+                    </span>
+                  </div>
+                </>
+              )}
+              <div class="backdrop-blur-[10px] px-[25px] sm:px-[50px] py-[30px] sm:py-[40px] flex-1 flex flex-col justify-evenly gap-[10px] shadow-[0_-5px_100px_rgba(0,29,37,0.28)]">
+                <div class="space-y-[10px]">
+                  <time datetime={webDesignPosts[0].data.pubDate} class="block mt-[10px] font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream-muted">
+                    {formatDate(webDesignPosts[0].data.pubDate)}
+                  </time>
+                  <h3 class="text-[22px] desk:text-[28px] text-cream leading-[1.2] tracking-[-0.025em]">
+                    <a href={`/${webDesignPosts[0].id}/`} class="text-cream hover:text-accent no-underline transition-colors">
+                      {webDesignPosts[0].data.title}
+                    </a>
+                  </h3>
+                  <p class="text-cream font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
+                    Videos are everywhere. TikTok and Reels are dominating social media. And for a good reason. Videos grab attention, tell a
+                  </p>
+                </div>
+                <div class="mt-[5px]">
+                  <a
+                    href={`/${webDesignPosts[0].id}/`}
+                    class="inline-flex items-center gap-[5px] py-1 font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent hover:text-cream no-underline transition-colors"
+                  >
+                    read more<span class="sr-only">: {webDesignPosts[0].data.title}</span> <span aria-hidden="true">»</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          )}
+
+          {webDesignPosts.slice(1, 5).map((post, idx) => (
+            <article
+              class="group relative lg:col-span-1 rounded-[15px] bg-white overflow-hidden flex flex-col blog-card-glow"
+              data-reveal="zoom"
+              data-reveal-delay={idx === 0 ? '80' : idx === 1 ? '160' : idx === 2 ? '240' : '300'}
+            >
               {post.data.featuredImage && (
-                <div class="relative">
-                  <a href={`/${post.id}/`} class="block aspect-[16/10] overflow-hidden bg-sand">
+                <div class="relative shrink-0">
+                  <a href={`/${post.id}/`} class="block h-[130px] md:h-[100px] overflow-hidden bg-sand">
                     <img
                       src={thumbSrc(post.data.featuredImage)}
                       alt={post.data.featuredImageAlt || post.data.title}
@@ -387,34 +535,46 @@ const webFaqs: FaqItem[] = [
                       height="400"
                       loading="lazy"
                       decoding="async"
-                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                   </a>
-                  <span class="badge-emerald absolute bottom-0 left-5 translate-y-1/2 font-display text-[10px] font-bold uppercase tracking-[0.2em] px-3.5 py-1 rounded-full">
-                    {post.data.category}
+                  <span class="badge-emerald absolute bottom-0 left-[25px] translate-y-1/2 font-display text-[9px] sm:text-[10px] leading-[1.4] font-bold uppercase tracking-[0.25em] px-[15px] pt-[5px] pb-[3px] rounded-[25px] text-cream z-10">
+                    {post.data.categories.length > 1 ? post.data.categories.join(', ') : post.data.category}
                   </span>
                 </div>
               )}
-              <div class="p-6 pt-8 flex-1 flex flex-col justify-between">
-                <div>
-                  <time datetime={post.data.pubDate} class="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-body">
-                    {formatDate(post.data.pubDate)}
-                  </time>
-                  <h3 class="mt-2 text-lg text-primary leading-snug">
-                    <a href={`/${post.id}/`} class="text-primary hover:text-secondary no-underline">
-                      {post.data.title}
-                    </a>
-                  </h3>
+              <div class="p-[25px] flex-1 flex flex-col justify-start gap-[10px]">
+                <time datetime={post.data.pubDate} class="block mt-[10px] font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-body">
+                  {formatDate(post.data.pubDate)}
+                </time>
+                <h3 class="text-[16px] desk:text-[18px] text-primary leading-[1.2] tracking-[-0.025em]">
+                  <a href={`/${post.id}/`} class="text-primary hover:text-secondary no-underline transition-colors">
+                    {post.data.title}
+                  </a>
+                </h3>
+                <div class="mt-[5px]">
+                  <a
+                    href={`/${post.id}/`}
+                    class="inline-flex items-center gap-[5px] py-1 font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent hover:text-primary no-underline transition-colors"
+                  >
+                    read more<span class="sr-only">: {post.data.title}</span> <span aria-hidden="true">»</span>
+                  </a>
                 </div>
-                <a
-                  href={`/${post.id}/`}
-                  class="mt-3 inline-flex items-center gap-1 min-h-[44px] py-2 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-accent-dark hover:text-primary no-underline"
-                >
-                  read more<span class="sr-only">: {post.data.title}</span> <span aria-hidden="true">»</span>
-                </a>
               </div>
             </article>
           ))}
+        </div>
+
+        <!-- Centered Bottom Blog Prompt (#c3c48ee + #0f56fc6) -->
+        <div class="mt-[50px] text-center flex flex-col items-center gap-[25px]" data-reveal="up">
+          <p class="m-0 font-sans text-[16px] desk:text-[18px] leading-[1.6] text-primary">
+            <strong class="font-bold text-accent">Go even deeper</strong> with practical insights on web design.
+          </p>
+          <div>
+            <Button href="/blog/" variant="primary" class="!text-[11px] md:!text-[12px] desk:!text-[14px]">
+              Explore The Blog
+            </Button>
+          </div>
         </div>
       </div>
     </section>
@@ -424,6 +584,7 @@ const webFaqs: FaqItem[] = [
     kicker="FAQs before building a website"
     headingHtml="Common web design <b>questions</b>"
     items={webFaqs}
+    ctaButtonText="Contact Us"
   />
 
   <ContactSection
@@ -431,3 +592,107 @@ const webFaqs: FaqItem[] = [
     subtext="Share a few details about your website goals and we’ll follow up within 1–2 days to schedule a quick chat, explore your needs, and outline next steps."
   />
 </BaseLayout>
+
+<style>
+  @media (min-width: 1025px) {
+    .hero-monitor {
+      transform: perspective(1200px) rotateY(-10deg);
+    }
+  }
+
+  .website-card-vignette {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 0, 0, 1) 0%,
+      rgba(0, 0, 0, 0.85) 20%,
+      rgba(0, 0, 0, 0.5) 30%,
+      rgba(0, 0, 0, 0) 50%
+    );
+    transform: translate(-50%, 50%);
+    opacity: 0.22;
+    z-index: 1;
+  }
+</style>
+
+<script>
+  const initWebDesignVideos = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Live playing hero TV/monitor video (autoplays on desktop right after paint; starts on first interaction on mobile for 100 Mobile Perf)
+    const heroVideo = document.querySelector<HTMLVideoElement>('[data-hero-monitor-video]');
+    if (heroVideo && !reduced) {
+      const startHeroVideo = () => {
+        if (heroVideo.dataset.loaded === 'true') return;
+        heroVideo.dataset.loaded = 'true';
+        const src = heroVideo.dataset.src;
+        if (!src) return;
+        heroVideo.src = src;
+        heroVideo.addEventListener(
+          'canplay',
+          () => {
+            heroVideo.classList.remove('opacity-0');
+            heroVideo.classList.add('opacity-100');
+          },
+          { once: true }
+        );
+        heroVideo.play().catch(() => {});
+      };
+      if (window.matchMedia('(min-width: 769px)').matches) {
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(startHeroVideo, { timeout: 600 });
+        } else {
+          setTimeout(startHeroVideo, 200);
+        }
+      } else {
+        window.addEventListener('scroll', startHeroVideo, { once: true, passive: true });
+        window.addEventListener('pointerdown', startHeroVideo, { once: true, passive: true });
+      }
+    }
+
+    // 2. Portfolio cards: smoothly auto-play walkthrough video on cursor hover, pause & fade out on leave
+    document.querySelectorAll<HTMLElement>('[data-portfolio-card]').forEach((card) => {
+      const video = card.querySelector<HTMLVideoElement>('[data-hover-video]');
+      if (!video || card.dataset.videoBound === 'true') return;
+      card.dataset.videoBound = 'true';
+
+      const playOnHover = () => {
+        if (reduced) return;
+        if (!video.getAttribute('src') && video.dataset.src) {
+          video.src = video.dataset.src;
+        }
+        video.classList.remove('opacity-0');
+        video.classList.add('opacity-100');
+        video.play().catch(() => {});
+      };
+
+      const pauseOnLeave = () => {
+        video.classList.remove('opacity-100');
+        video.classList.add('opacity-0');
+        video.pause();
+      };
+
+      card.addEventListener('mouseenter', playOnHover);
+      card.addEventListener('mouseleave', pauseOnLeave);
+      card.addEventListener('focusin', playOnHover);
+      card.addEventListener('focusout', pauseOnLeave);
+    });
+  };
+
+  if (window.matchMedia('(min-width: 769px)').matches) {
+    initWebDesignVideos();
+  } else {
+    let wdInit = false;
+    const armWd = () => {
+      if (wdInit) return;
+      wdInit = true;
+      initWebDesignVideos();
+    };
+    window.addEventListener('scroll', armWd, { once: true, passive: true });
+    window.addEventListener('pointerdown', armWd, { once: true, passive: true });
+  }
+</script>

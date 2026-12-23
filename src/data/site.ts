@@ -89,7 +89,15 @@ export interface ClientTestimonial {
 export const CLIENT_PERSPECTIVES: ClientTestimonial[] = [
   {
     quote:
-      "I hired Trellis for SEO, and they got my site ranked nationwide for some valuable keywords. I am beyond pleased with the results and consider them an extension of my team. If you're considering Trellis and have any questions, ask for my contact info and I'll be happy to talk.",
+      'I have worked with Brooks for over two years... He first started by designing a website for my company from the ground up. He has a unique blend of skill from tasteful website design to data-driven SEO excellence.',
+    name: 'Ed St. Amand',
+    company: 'Good Shepherd Properties',
+    image: edImg,
+    imageAlt: 'Ed St. Amand, Good Shepherd Properties',
+  },
+  {
+    quote:
+      "I hired Brooks for SEO, and he got my site ranked nationwide for some valuable keywords.I am beyond pleased with the results and consider Brooks an extension of my team. If you're considering Brooks and have any questions, ask him for my contact info and I'll be happy to talk.",
     name: 'Harris Gubin',
     company: 'Franchise Coach Online',
     image: harrisImg,
@@ -97,7 +105,7 @@ export const CLIENT_PERSPECTIVES: ClientTestimonial[] = [
   },
   {
     quote:
-      'After working with the Trellis team over the past year, I can confidently say that Brooks and his firm have exceeded all of my expectations with the creation and redesign of our websites. I highly recommend his company.',
+      'After working with Brooks over the past year I can confidently say that he and his firm have exceeded all of my expectations with the creation and redesign of our websites. I highly recommend his company.',
     name: 'Randy Durbin',
     company: 'GBP Direct',
     image: randyImg,
@@ -105,7 +113,7 @@ export const CLIENT_PERSPECTIVES: ClientTestimonial[] = [
   },
   {
     quote:
-      "I can't say enough good things about Trellis Marketing and the work they did on my business website. They were professional, prompt, and responsive, which in the website world is so hard to find.",
+      "I can't say enough good things about Brooks Manley and the work he did on my business website. Brooks was professional, prompt and responsive, which in the website world is so hard to find.",
     name: 'Logan Greenberg',
     company: 'Sunrise Law',
     image: loganImg,
@@ -113,7 +121,7 @@ export const CLIENT_PERSPECTIVES: ClientTestimonial[] = [
   },
   {
     quote:
-      'Trellis exceeded all of my expectations. My rankings consistently improved and moved into the top 3 and have remained there. This has resulted in a significant increase in direct bookings on my website.',
+      'Brooks exceeded all of my expectations. My rankings consistently improved and moved into the top 3 and have remained there. This has resulting in an significant increase in direct booking on my website.',
     name: 'Gary Mendoza',
     company: '504 Real Estate Media',
     image: garyImg,
@@ -121,7 +129,7 @@ export const CLIENT_PERSPECTIVES: ClientTestimonial[] = [
   },
   {
     quote:
-      "Trellis has been an integral part of our website's (and business') growth. They clearly have a deep understanding of digital marketing... They are extremely responsive and have demonstrated excellent transparency and communication.",
+      "Brooks has been an integral part of our website's (and business') growth. He clearly has a deep understanding of digital marketing... he is extremely responsive and has demonstrated excellent transparency and communication.",
     name: 'Nick Devita',
     company: 'Boathouse Ventures',
     image: nickImg,
@@ -129,19 +137,11 @@ export const CLIENT_PERSPECTIVES: ClientTestimonial[] = [
   },
   {
     quote:
-      'Creating a website with Trellis was seamless. Their expertise and communication remove all confusion surrounding website creation and marketing. I told them what I had in mind and they delivered 110%.',
+      'Creating a website with Brooks was seamless. His expertise and communication remove all confusion surrounding website creation and marketing. I told him what I had in mind and he delivered 110%.',
     name: 'Laura',
     company: 'Lark Design',
     image: lauraImg,
     imageAlt: 'Laura, Lark Design',
-  },
-  {
-    quote:
-      'I have worked with Brooks and the Trellis team for over two years... They first started by designing a website for my company from the ground up. They have a unique blend of skill from tasteful website design to data-driven SEO excellence.',
-    name: 'Ed St. Amand',
-    company: 'Good Shepherd Properties',
-    image: edImg,
-    imageAlt: 'Ed St. Amand, Good Shepherd Properties',
   },
 ];
 

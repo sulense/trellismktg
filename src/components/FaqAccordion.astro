@@ -1,5 +1,6 @@
 ---
 import LeafKicker from './LeafKicker.astro';
+import Button from './Button.astro';
 import JsonLd from './JsonLd.astro';
 
 export interface FaqItem {
@@ -15,6 +16,7 @@ export interface Props {
   items: FaqItem[];
   ctaText?: string;
   ctaHref?: string;
+  ctaButtonText?: string;
   emitSchema?: boolean;
   id?: string;
 }
@@ -26,6 +28,7 @@ const {
   items,
   ctaText = 'Still have questions? Get in touch.',
   ctaHref = '#start',
+  ctaButtonText = '',
   emitSchema = true,
   id,
 } = Astro.props;
@@ -51,7 +54,7 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
 <section id={id} class="py-[75px] md:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]">
   {emitSchema && <JsonLd data={faqSchema} />}
   <div class="max-w-[400px] sm:max-w-[600px] lg:max-w-[700px] desk:max-w-[800px] mx-auto">
-    <div class="text-center max-w-[650px] mx-auto mb-[25px] md:mb-[35px] cv-auto" data-reveal="up">
+    <div class="text-center max-w-[350px] md:max-w-[650px] lg:max-w-none mx-auto mb-[25px] md:mb-[35px] cv-auto" data-reveal="up">
       {kicker && <LeafKicker text={kicker} align="center" showLeaf={false} />}
       {headingHtml ? (
         <h2
@@ -101,7 +104,7 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
                 </svg>
               </span>
             </summary>
-            <div data-faq-content class="px-[20px] md:px-[25px] pb-[20px] md:pb-[25px] pt-0 text-body font-sans text-[14px] desk:text-[16px] leading-[1.6]">
+            <div data-faq-content class="px-[20px] md:px-[25px] pb-[20px] md:pb-[25px] pt-0 text-primary font-sans text-[14px] desk:text-[16px] leading-[1.6]">
               {item.answerHtml ? (
                 <p class="m-0" set:html={item.answerHtml} />
               ) : (
@@ -113,17 +116,24 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
       </div>
     </div>
 
-    <div class="mt-[25px] text-center" data-reveal="up" data-reveal-delay="100">
-      <p class="m-0 text-primary font-sans text-[16px] desk:text-[18px] leading-[1.8]">
+    <div class="mt-[25px] text-center flex flex-col items-center gap-[18px]" data-reveal="up" data-reveal-delay="100">
+      <p class="m-0 text-primary font-sans text-[16px] desk:text-[18px] leading-[1.6]">
         {hasSplitCta ? (
           <Fragment>
             <strong class="font-bold text-accent-dark">{ctaLead}?</strong>{' '}
-            <a href={ctaHref} class="text-secondary hover:text-primary no-underline transition-colors">{ctaRest.trim()}</a>
+            <a href={ctaHref} class="text-primary hover:text-secondary no-underline transition-colors">{ctaRest.trim()}</a>
           </Fragment>
         ) : (
           <a href={ctaHref} class="font-bold text-secondary hover:text-primary no-underline">{ctaText}</a>
         )}
       </p>
+      {ctaButtonText && (
+        <div>
+          <Button href={ctaHref} variant="primary" class="!text-[11px] md:!text-[12px] desk:!text-[13px]">
+            {ctaButtonText}
+          </Button>
+        </div>
+      )}
     </div>
   </div>
 </section>
