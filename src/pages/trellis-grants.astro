@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeafKicker from '../components/LeafKicker.astro';
+import FaqAccordion, { type FaqItem } from '../components/FaqAccordion.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+const included = [
+  'WordPress-designed website (strategy, design, & development)',
+  'Responsive design with a strong SEO foundation',
+  'Training session upon launch',
+  'Guidance and recommendations for content and long-term updates',
+];
+
+const timeline = [
+  'Applications open <strong>March 16 and close April 30</strong>',
+  'Selected applicants will be interviewed in <strong>May</strong>',
+  'Final recipient announced by <strong>end of May</strong>',
+  'Design and development: <strong>June–August</strong>',
+];
+
+const eligibilityLeft = [
+  'Be a registered 501(c)(3) nonprofit',
+  'Operate in and primarily serve New Orleans or the Northshore',
+  'Be willing to commit to 6 months of a website service plan post-launch (hosting, maintenance, & support)',
+];
+
+const eligibilityRight = [
+  'Have been operating for at least 2 years',
+  'Have an established mission, vision, and strategic direction',
+  'Be able and willing to offer some level of in-kind sponsorship / marketing opportunities',
+];
+
+const grantFaqs: FaqItem[] = [
+  {
+    question: 'Does this grant include other marketing services?',
+    answer:
+      'This grant includes website design and development only. Ongoing marketing services (SEO campaigns, content creation, social media management, etc.) are not included.',
+  },
+  {
+    question: 'Will you guys write all the content?',
+    answer:
+      'We will do a good bit of copywriting and copy editing, but we will rely on you to provide raw content (either through existing materials, notes in a Word/Google document, or through conversation).',
+  },
+  {
+    question: 'Does this include a photoshoot?',
+    answer:
+      "Photos can often make or break a website. This grant does not include a photoshoot. If you don't have some decent photography, we can definitely work to coordinate a shoot, but it will likely mean some costs.",
+  },
+  {
+    question: 'Are there any costs associated or is it entirely free?',
+    answer:
+      'This grant covers all costs associated with a basic website. Unique features or technical requirements could incur costs. We do ask that you commit to at least six months of a service plan (hosting, maintenance, and support – you can expect to pay around $125/mo). After those six months, you can continue or we can hand things off to you.',
+  },
+  {
+    question: 'What qualifies as the "Greater New Orleans" area?',
+    answer:
+      "This includes Orleans Parish, St. Bernard Parish, Jefferson Parish, Saint Charles Parish, and St. Tammany Parish. If you're located outside these areas, but are active within this area, we'll certainly make an exception.",
+  },
+];
+---
+
+<BaseLayout
+  title="Trellis Grants - The Trellis Website Grant for New Orleans Nonprofits"
+  description="The Trellis Website Grant awards one Greater New Orleans 501(c)(3) nonprofit a professionally designed website at no cost to amplify their mission."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-lattice-desktop.webp" fetchpriority="high" />
+    <link rel="preload" href="/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin />
+  </Fragment>
+
+  <!-- Exact Centered Dark Geometric Lattice Framed Hero matching live_grants_00.jpg -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream pt-36 sm:pt-44 pb-16 md:pb-24 px-5 sm:px-12 text-center">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis max-w-4xl space-y-6 hero-glide-1">
+        <LeafKicker text="The Trellis Website Grant" tone="dark" align="center" showLeaf={false} />
+        <h1 class="text-cream heading-accent-dark text-[30px] sm:text-5xl lg:text-[56px] leading-[1.12]">
+          <b class="block">Strengthening Local Nonprofits</b>
+          <span>through Web Design</span>
+        </h1>
+        <p class="text-cream text-base md:text-[18px] leading-[1.8] max-w-[660px] mx-auto m-0">
+          <strong class="font-bold">We’re awarding one Greater New Orleans nonprofit a professionally designed website</strong> – built at no cost – to help amplify their mission and better serve our community. Learn more about what’s included and eligibility requirements:
+        </p>
+        <p class="text-cream text-base md:text-[18px] font-bold leading-[1.6] max-w-[600px] mx-auto pt-2 m-0">
+          We’ve closed applications for 2026, but will reopen them in early 2027!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exact 2-Column Editorial Lists on Cream matching live_grants_00.jpg -->
+  <section class="py-16 md:py-22">
+    <div class="container-trellis max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+      <div data-reveal="up">
+        <h2 class="text-primary text-3xl sm:text-[38px]">What’s Included:</h2>
+        <ul class="mt-6 space-y-3 pl-5 list-disc text-body text-[16px] leading-[1.75]">
+          {included.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal="up">
+        <h2 class="text-primary text-3xl sm:text-[38px]">How It Works:</h2>
+        <ul class="mt-6 space-y-3 pl-5 list-disc text-body text-[16px] leading-[1.75]">
+          {timeline.map((item) => (
+            <li set:html={item} />
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exact Full-Width Sunlit Tile Sand Eligibility Banner matching live_grants_01.jpg -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-sand text-primary py-14 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/sand-tile-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="max-w-[1160px] mx-auto" data-reveal="up">
+        <h2 class="text-primary text-3xl sm:text-[40px] mb-8">Eligibility Requirements:</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-5">
+          <ul class="m-0 p-0 list-none space-y-5">
+            {eligibilityLeft.map((item) => (
+              <li class="flex items-start gap-3.5 text-primary text-[16px] leading-[1.65]">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6766" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-1">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <ul class="m-0 p-0 list-none space-y-5">
+            {eligibilityRight.map((item) => (
+              <li class="flex items-start gap-3.5 text-primary text-[16px] leading-[1.65]">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6766" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-1">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqAccordion
+    kicker=""
+    headingHtml="Frequently Asked <b>Questions</b>"
+    items={grantFaqs}
+  />
+
+  <ContactSection
+    headingHtml="Submit An <b>Application</b>"
+    subtext="We’ve closed applications for 2026, but will reopen them in early 2027! Leave your organization's info here and we'll let you know as soon as the 2027 application window opens."
+    buttonText="Join 2027 Waitlist"
+  />
+</BaseLayout>

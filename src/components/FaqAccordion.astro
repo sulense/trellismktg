@@ -1,0 +1,124 @@
+---
+import LeafKicker from './LeafKicker.astro';
+import JsonLd from './JsonLd.astro';
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+  answerHtml?: string;
+}
+
+export interface Props {
+  kicker?: string;
+  heading?: string;
+  headingHtml?: string;
+  items: FaqItem[];
+  ctaText?: string;
+  ctaHref?: string;
+  emitSchema?: boolean;
+  id?: string;
+}
+
+const {
+  kicker = 'FAQs Before working with us',
+  heading = 'A few common questions',
+  headingHtml,
+  items,
+  ctaText = 'Still have questions? Get in touch.',
+  ctaHref = '#start',
+  emitSchema = true,
+  id,
+} = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const hasSplitCta = ctaText.includes('?');
+const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
+---
+
+<!-- Exact centered FAQ section (#fe70b12 -> #77ac17c #EAE3D2 lattice tray + white 15px cards) -->
+<section id={id} class="py-20 md:py-[150px] px-5 md:px-[50px]">
+  {emitSchema && <JsonLd data={faqSchema} />}
+  <div class="max-w-[800px] mx-auto">
+    <div class="text-center max-w-[650px] mx-auto mb-[29px] cv-auto" data-reveal="up">
+      {kicker && <LeafKicker text={kicker} align="center" showLeaf={false} />}
+      {headingHtml ? (
+        <h2 class:list={[kicker ? 'mt-4' : '', 'text-primary heading-accent']} set:html={headingHtml} />
+      ) : (
+        <h2 class:list={[kicker ? 'mt-4' : '', 'text-primary heading-accent']}>{heading}</h2>
+      )}
+    </div>
+
+    <!-- #EAE3D2 rounded 20px lattice tray (#77ac17c) -->
+    <div class="relative rounded-[20px] bg-sand p-[10px] overflow-hidden isolate" data-reveal="up">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/lattice-bg-desktop.webp"
+          width="1200"
+          height="800"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="space-y-[10px]">
+        {items.map((item, idx) => (
+          <details
+            class="faq-item group rounded-[15px] bg-white"
+            open={idx === 0}
+          >
+            <summary class="flex items-center justify-between gap-4 p-[25px] text-left focus-visible:outline-accent">
+              <h3 class="text-[17px] md:text-[18px] font-serif text-primary group-open:text-accent-dark group-hover:text-accent-dark transition-colors leading-[1.2] tracking-normal">
+                {item.question}
+              </h3>
+              <span
+                aria-hidden="true"
+                class="shrink-0 w-6 h-6 text-primary/70 group-open:text-accent-dark flex items-center justify-center transition-colors"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M2 7h10" />
+                  <path d="M7 2v10" class="faq-plus-v origin-center transition-transform duration-250" />
+                </svg>
+              </span>
+            </summary>
+            <div class="px-[25px] pb-[25px] pt-0 text-primary text-[16px] leading-[1.6]">
+              {item.answerHtml ? (
+                <p class="m-0" set:html={item.answerHtml} />
+              ) : (
+                <p class="m-0">{item.answer}</p>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-[21px] text-center" data-reveal="up">
+      <p class="m-0 text-primary text-[18px] leading-[1.8]">
+        {hasSplitCta ? (
+          <Fragment>
+            <strong class="font-bold text-accent-dark">{ctaLead}?</strong>{' '}
+            <a href={ctaHref} class="text-secondary hover:text-primary no-underline transition-colors">{ctaRest.trim()}</a>
+          </Fragment>
+        ) : (
+          <a href={ctaHref} class="font-bold text-secondary hover:text-primary no-underline">{ctaText}</a>
+        )}
+      </p>
+    </div>
+  </div>
+</section>

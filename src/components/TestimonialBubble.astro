@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface Props {
+  quote: string;
+  name: string;
+  company: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  tone?: 'cream' | 'white' | 'ice' | 'translucent' | 'dark';
+  metaTone?: 'dark-text' | 'light-text';
+  layout?: 'row' | 'column';
+  quoteFont?: 'lato-italic' | 'merriweather-light';
+  class?: string;
+}
+
+const {
+  quote,
+  name,
+  company,
+  image,
+  imageAlt,
+  tone = 'translucent',
+  metaTone,
+  layout = 'row',
+  quoteFont = 'lato-italic',
+  class: className = '',
+} = Astro.props;
+
+const bubbleBgMap = {
+  cream: '#FFFAED',
+  white: '#FFFFFF',
+  ice: 'rgba(227, 249, 255, 0.94)',
+  translucent: 'rgba(255, 255, 255, 0.72)',
+  dark: 'rgba(15, 73, 88, 0.85)',
+};
+
+const resolvedMetaTone = metaTone ?? (tone === 'dark' ? 'light-text' : 'dark-text');
+const quoteTextClass = tone === 'dark' ? 'text-cream' : 'text-primary';
+const nameTextClass = resolvedMetaTone === 'light-text' ? 'text-cream' : 'text-primary';
+const companyTextClass = resolvedMetaTone === 'light-text' ? 'text-cream-muted' : 'text-body';
+---
+
+<figure
+  class:list={[
+    'm-0',
+    layout === 'row'
+      ? 'testimonial-bubble-row flex flex-col-reverse md:flex-row items-start md:items-center gap-5 md:gap-7'
+      : 'flex flex-col-reverse gap-5',
+    className,
+  ]}
+  style={`--bubble-bg: ${bubbleBgMap[tone]};`}
+>
+  <figcaption
+    class:list={[
+      'flex items-center gap-3.5 shrink-0',
+      layout === 'row' ? 'md:flex-row-reverse md:text-right' : 'text-left',
+    ]}
+  >
+    {image && (
+      <Image
+        src={image}
+        alt={imageAlt || `${name}, ${company}`}
+        width={64}
+        height={64}
+        widths={[64, 128]}
+        sizes="64px"
+        format="webp"
+        quality={82}
+        loading="lazy"
+        decoding="async"
+        class="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover shrink-0 shadow-sm"
+      />
+    )}
+    <div class="leading-tight">
+      <div class:list={['font-display text-[10px] font-bold uppercase tracking-[0.25em]', nameTextClass]}>
+        {name}
+      </div>
+      <div class:list={['font-sans text-[13px] mt-1', companyTextClass]}>
+        {company}
+      </div>
+    </div>
+  </figcaption>
+
+  <blockquote
+    class:list={[
+      'testimonial-bubble-quote m-0 shadow-[0_14px_40px_rgba(0,0,0,0.08)] flex-1',
+      quoteTextClass,
+    ]}
+    style={`background: ${bubbleBgMap[tone]};`}
+  >
+    <p
+      class:list={[
+        'm-0',
+        quoteFont === 'merriweather-light'
+          ? 'font-serif font-light text-lg md:text-[20px] leading-[1.45] tracking-[-0.02em]'
+          : 'font-sans font-bold italic text-[14px] md:text-[15px] leading-[1.6]',
+      ]}
+    >
+      {quote}
+    </p>
+  </blockquote>
+</figure>

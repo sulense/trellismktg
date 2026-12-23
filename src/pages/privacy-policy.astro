@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeafKicker from '../components/LeafKicker.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy - Trellis Marketing"
+  description="Privacy Policy for Trellis Marketing (trellismktg.com), explaining how we handle contact form inquiries and protect visitor privacy."
+>
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream pt-32 sm:pt-36 pb-14 md:pb-20">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+      <div class="container-trellis max-w-3xl">
+        <LeafKicker text="Legal" tone="dark" />
+        <h1 class="mt-4 hero-glide-1 text-cream heading-accent-dark">Privacy <b>Policy</b></h1>
+        <p class="mt-4 hero-glide-2 text-cream-muted text-sm m-0">
+          Last updated: December 2026
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20">
+    <div class="container-trellis max-w-3xl prose-trellis">
+      <p>
+        Trellis Marketing (“Trellis”, “we”, “us”, or “our”) respects your privacy and is committed to protecting the personal information you choose to share with us through <strong>trellismktg.com</strong>.
+      </p>
+
+      <h2>Information We Collect</h2>
+      <p>
+        When you submit a contact inquiry or grant waitlist request on our website, we collect the information you voluntarily provide—such as your name, email address, and project details—so our team can respond to your request.
+      </p>
+
+      <h2>How We Use Your Information</h2>
+      <ul>
+        <li>To respond to inquiries, schedule discovery calls, and prepare customized marketing proposals.</li>
+        <li>To communicate updates related to your project or the Trellis Website Grant when requested.</li>
+        <li>We never sell, rent, or trade your personal contact information to third parties.</li>
+      </ul>
+
+      <h2>Cookies &amp; Third-Party Services</h2>
+      <p>
+        This website is designed to be lightweight and privacy-respecting. It does not set intrusive third-party advertising cookies by default. External links (such as social media profiles or client websites) are governed by their respective privacy policies.
+      </p>
+
+      <h2>Your Rights &amp; Contact</h2>
+      <p>
+        You may request access to, correction of, or deletion of any contact information you have submitted to us at any time by calling <a href={SITE.phoneHref}>{SITE.phone}</a> or writing to us at {SITE.address.full}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

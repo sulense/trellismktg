@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+import aboutHeroImg from '../assets/trellis/Copy-of-TrellisMarketing-27-1024x683.jpg';
+import brooksImg from '../assets/trellis/Copy-of-TrellisMarketing-30-e1772491203654-801x1024.jpg';
+import paigeImg from '../assets/trellis/TrellisMarketing-32.jpg';
+
+const team = [
+  {
+    name: 'Brooks Manley',
+    role: 'Owner',
+    image: brooksImg,
+    alt: 'Brooks Manley, Owner of Trellis Marketing',
+  },
+  {
+    name: 'Paige Bowman',
+    role: 'Operations & Client Success',
+    image: paigeImg,
+    alt: 'Paige Bowman, Operations and Client Success at Trellis Marketing',
+  },
+];
+---
+
+<BaseLayout
+  title="About Trellis Marketing - A Digital Marketing Agency in New Orleans"
+  description="Meet the team behind Trellis Marketing in New Orleans. Like a trellis provides structure for a plant to climb, we build the marketing foundation that helps small businesses grow."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-lattice-desktop.webp" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Exact Dark Geometric Lattice Hero matching live_about_00.jpg -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6 hero-glide-1">
+            <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[54px] leading-[1.1]">
+              Helping Our Clients and Community <b class="block sm:inline">Grow</b>
+            </h1>
+            <p class="text-cream-muted text-base md:text-[17px] leading-[1.8] max-w-[520px] m-0">
+              We believe growth happens best when it has the right support. <strong class="text-cream font-bold">Like a trellis provides structure for a plant to climb, we build the marketing foundation that helps businesses grow with confidence.</strong> We’re committed to helping our clients – and our community – <span class="text-accent font-bold">flourish.</span>
+            </p>
+            <div class="pt-3">
+              <Button href="#start" variant="light">
+                Want to Work with Us?
+              </Button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-[15px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+              <Picture
+                src={aboutHeroImg}
+                formats={['webp']}
+                widths={[480, 768, 1024]}
+                sizes="(max-width: 1024px) 92vw, 600px"
+                quality={75}
+                alt="Trellis Marketing team members Brooks Manley and Paige Bowman in New Orleans"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exact Warm Sand Sunlit Vertical Tile "Our Team" Section matching live_about_01.jpg -->
+  <section class="framed-outer pt-0">
+    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/sand-tile-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          data-parallax
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis max-w-[1000px]">
+        <div class="text-center mb-12 md:mb-14 cv-auto" data-reveal="up">
+          <h2 class="text-primary text-3xl sm:text-4xl lg:text-[46px]">Our Team</h2>
+        </div>
+
+        <!-- 2 Tall Full-Bleed Sharp-Cornered Portraits with Bottom-Left Name/Role Overlay -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 cv-auto-tall">
+          {team.map((member) => (
+            <figure class="group relative m-0 aspect-[4/5] overflow-hidden bg-primary-deep shadow-[0_14px_34px_rgba(0,0,0,0.1)]" data-reveal="up">
+              <Picture
+                src={member.image}
+                formats={['webp']}
+                widths={[400, 640, 801]}
+                sizes="(max-width: 768px) 92vw, 450px"
+                quality={78}
+                alt={member.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-top trellis-photo-hover"
+              />
+              <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-primary-deep/85 via-primary-deep/35 to-transparent pointer-events-none"></div>
+              <figcaption class="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white">
+                <div class="font-display text-xl sm:text-2xl font-bold uppercase tracking-[0.06em] text-white">
+                  {member.name}
+                </div>
+                <div class="font-sans text-sm sm:text-base text-cream/90 mt-1">
+                  {member.role}
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <ContactSection
+    headingHtml="Let's talk about <b>your marketing.</b>"
+    subtext="Share a few details about your website and marketing goals and we’ll follow up within 1–2 days to schedule a quick chat, explore your needs, and outline next steps."
+  />
+</BaseLayout>

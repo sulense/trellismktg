@@ -1,0 +1,184 @@
+﻿---
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../data/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonical,
+  ogImage = '/favicon-192x192.png',
+  ogType = 'website',
+  noindex = false,
+  schemas = [],
+} = Astro.props;
+
+const canonicalUrl = canonical || new URL(Astro.url.pathname, SITE.url).href;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).href;
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'ProfessionalService'],
+  '@id': `${SITE.url}/#localbusiness`,
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  description: SITE.description,
+  image: `${SITE.url}/brand/trellis.svg`,
+  logo: `${SITE.url}/brand/trellis.svg`,
+  telephone: SITE.phone,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.city,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
+  sameAs: SITE.socials.map((s) => s.href),
+  areaServed: SITE.areaServed.map((area) => ({ '@type': 'Place', name: area })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Page-specific LCP preloads first -->
+    <slot name="head" />
+
+    <!-- Preload critical subsetted self-hosted WOFF2 fonts -->
+    <link rel="preload" href="/fonts/merriweather-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#003341" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.shortName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <JsonLd data={[localBusinessSchema, ...schemas]} />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:rounded-full focus:bg-primary focus:text-cream focus:font-display focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:shadow-lg"
+    >
+      Skip to content
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      let motionArmed = false;
+      const initMotion = () => {
+        if (motionArmed) return;
+        motionArmed = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        // Zero-reflow below-the-fold scroll reveals using async IntersectionObserver geometry
+        const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (els.length && 'IntersectionObserver' in window) {
+          const seen = new WeakSet<Element>();
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const target = entry.target as HTMLElement;
+                if (!seen.has(target)) {
+                  seen.add(target);
+                  if (!entry.isIntersecting && entry.boundingClientRect.top > 0) {
+                    target.classList.add('reveal-pending');
+                  } else {
+                    io.unobserve(target);
+                  }
+                  return;
+                }
+                if (entry.isIntersecting) {
+                  target.classList.remove('reveal-pending');
+                  io.unobserve(target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -30px 0px', threshold: 0.05 }
+          );
+          els.forEach((el) => io.observe(el));
+        }
+
+        // Subtle GPU background parallax (scroll-triggered only â€” zero initial load work)
+        const parallaxImgs = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+        if (parallaxImgs.length) {
+          let ticking = false;
+          const update = () => {
+            ticking = false;
+            const vh = window.innerHeight || 900;
+            const rects = parallaxImgs.map((img) => img.parentElement?.getBoundingClientRect() || null);
+            parallaxImgs.forEach((img, i) => {
+              const r = rects[i];
+              if (!r || r.bottom < -100 || r.top > vh + 100) return;
+              const progress = (vh - r.top) / (vh + r.height);
+              const shift = (progress - 0.5) * -44;
+              img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.08)`;
+            });
+          };
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+              }
+            },
+            { passive: true }
+          );
+        }
+      };
+
+      // Arm scroll-reveal & parallax on first user interaction so initial paint has 0ms main-thread overhead
+      const armOnInteract = () => initMotion();
+      window.addEventListener('scroll', armOnInteract, { once: true, passive: true });
+      window.addEventListener('wheel', armOnInteract, { once: true, passive: true });
+      window.addEventListener('touchstart', armOnInteract, { once: true, passive: true });
+    </script>
+  </body>
+</html>

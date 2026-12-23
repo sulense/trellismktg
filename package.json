@@ -1,0 +1,23 @@
+{
+  "name": "trellis-marketing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --port 3000",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 3000",
+    "start": "node scripts/serve.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource/josefin-sans": "^5.2.5",
+    "@fontsource/lato": "^5.2.5",
+    "@fontsource/merriweather": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.7.0",
+    "sharp": "^0.34.1",
+    "tailwindcss": "^4.1.0"
+  }
+}

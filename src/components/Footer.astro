@@ -1,0 +1,137 @@
+---
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const colOne = [
+  { label: 'Home', href: '/' },
+  { label: 'SEO', href: '/seo/' },
+  { label: 'Web Design', href: '/web-design/' },
+  { label: 'PPC Ads', href: '/ppc-ads/' },
+];
+
+const colTwo = [
+  { label: 'About Us', href: '/about/' },
+  { label: 'Blog', href: '/blog/' },
+];
+---
+
+<!-- Exact footer (#4febac30): 0 50px outer padding + 10px nested containers -> content edge at 70px -->
+<footer class="bg-cream px-[20px] sm:px-[50px] py-[30px] sm:py-[50px]">
+  <div class="flex flex-col md:flex-row items-start justify-between">
+    <!-- Left (#105717f) -->
+    <div class="p-[10px] w-full md:flex-1 md:max-w-[792px]" data-reveal="up">
+      <div class="p-[10px] flex flex-col items-start">
+        <a href="/" aria-label="Trellis Marketing — Home" class="inline-block">
+          <img
+            src="/brand/trellis.svg"
+            alt="Trellis Marketing"
+            width="175"
+            height="37"
+            loading="lazy"
+            decoding="async"
+            class="w-[175px] h-[37px] object-contain block"
+          />
+        </a>
+
+        <p class="mt-[34px] font-display text-[12px] leading-none font-bold uppercase tracking-[0.25em] text-primary m-0">
+          Marketing Agency Based In New Orleans
+        </p>
+
+        <address class="not-italic mt-[26px] flex flex-col items-start gap-[15px]">
+          <a
+            href={SITE.address.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-serif text-[16px] leading-[1.2] font-normal text-secondary hover:text-primary no-underline transition-colors"
+          >
+            {SITE.address.full}
+          </a>
+          <a
+            href={SITE.phoneHref}
+            class="font-serif text-[16px] leading-[1.2] font-normal text-secondary hover:text-primary no-underline transition-colors"
+          >
+            {SITE.phone}
+          </a>
+        </address>
+
+        <a href="#start" class="mt-[31px] btn-trellis btn-trellis-primary !text-[12px]">
+          Contact Us
+        </a>
+      </div>
+
+      <div class="px-[10px] pt-[35px] pb-[10px] flex flex-wrap items-center gap-x-[10px] gap-y-1 text-[14px] leading-[1.4] text-body">
+        <span>© {year}. All rights reserved.</span>
+        <a href="/privacy-policy/" class="text-body underline underline-offset-2 hover:text-secondary transition-colors">
+          Privacy Policy
+        </a>
+      </div>
+    </div>
+
+    <!-- Right (#3d4a746) -->
+    <div class="p-[10px] w-full md:w-[528px] shrink-0" data-reveal="up">
+      <div class="p-[10px] flex justify-between">
+        <ul class="m-0 p-[10px] list-none w-1/2">
+          {colOne.map((link, i) => (
+            <li class:list={[i < colOne.length - 1 ? 'pb-[20px]' : '']}>
+              <a
+                href={link.href}
+                class="font-sans text-[16px] leading-[1.2] text-secondary hover:text-primary no-underline transition-colors"
+              >
+                <span class="footer-slide-link">{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <ul class="m-0 p-[10px] list-none w-1/2 text-right">
+          {colTwo.map((link, i) => (
+            <li class:list={[i < colTwo.length - 1 ? 'pb-[20px]' : '']}>
+              <a
+                href={link.href}
+                class="font-sans text-[16px] leading-[1.2] text-secondary hover:text-primary no-underline transition-colors"
+              >
+                <span class="footer-slide-link">{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="p-[20px] flex items-center justify-start md:justify-end gap-[15px]">
+        {SITE.socials.map((s) => (
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Trellis Marketing on ${s.name}`}
+            class="w-[25px] h-[25px] rounded-full bg-sand text-secondary hover:bg-secondary hover:text-cream flex items-center justify-center transition-colors duration-200"
+          >
+            {s.icon === 'facebook' && (
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+              </svg>
+            )}
+            {s.icon === 'youtube' && (
+              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3.01 3.01 0 0 0 2.12 2.13c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.01 3.01 0 0 0 2.12-2.13c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+              </svg>
+            )}
+            {s.icon === 'linkedin' && (
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+              </svg>
+            )}
+            {s.icon === 'instagram' && (
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            )}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

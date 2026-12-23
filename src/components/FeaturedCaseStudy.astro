@@ -1,0 +1,169 @@
+---
+import { Image, Picture } from 'astro:assets';
+import LeafKicker from './LeafKicker.astro';
+import Button from './Button.astro';
+import logo504 from '../assets/trellis/504RealEstateMedia-MainLogo-300x63.webp';
+import quote504Img from '../assets/trellis/case-study-504-media-quote.png';
+import garyAvatar from '../assets/trellis/quote-06.png';
+import map504Img from '../assets/trellis/case-study-504-media.png';
+
+export interface Props {
+  kicker?: string;
+  headingHtml?: string;
+}
+
+const {
+  kicker = 'Proven Marketing Results',
+  headingHtml = 'We’ve helped 50+ businesses <b>rank higher on Google.</b>',
+} = Astro.props;
+---
+
+<!-- Exact warm sand sunlit vertical-tile framed card (#1cab86d -> #1c531b9: 0 50px padding, 160px vertical rhythm) -->
+<section class="framed-outer">
+  <div class="framed-inner bg-sand text-primary py-20 lg:pt-[160px] lg:pb-[136px] px-5 lg:px-[50px]">
+    <picture>
+      <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
+      <img
+        src="/media/hero/sand-tile-desktop.webp"
+        width="1440"
+        height="900"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        data-parallax
+        class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+      />
+    </picture>
+
+    <div class="max-w-[1290px] mx-auto">
+      <!-- Centered header (#e9237d0): kicker 12px + 48px heading in 700px column -->
+      <div class="text-center mb-10 lg:mb-[70px] cv-auto" data-reveal="up">
+        <LeafKicker text={kicker} align="center" showLeaf={false} />
+        <h2 class="mt-[20px] max-w-[700px] mx-auto text-primary heading-accent text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.2]" set:html={headingHtml} />
+      </div>
+
+      <!-- Case Study Card (#d8d5a69): cream, radius 20, 460px tall, floating logo badge (#3f697c1) -->
+      <div class="relative" data-reveal="zoom">
+        <div class="mb-4 lg:mb-0 lg:absolute lg:-left-[20px] lg:top-[40px] z-20 flex justify-center lg:block">
+          <div class="inline-flex items-center justify-center bg-white rounded-[15px] p-[15px] w-[175px] h-[80px] shadow-[0_25px_100px_rgba(0,0,0,0.15)]">
+            <Image
+              src={logo504}
+              alt="504 Real Estate Media logo"
+              width={145}
+              height={30}
+              widths={[145, 290]}
+              sizes="145px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="w-[145px] h-[50px] object-contain"
+            />
+          </div>
+        </div>
+
+        <div class="rounded-[20px] bg-cream p-[10px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] flex flex-col lg:flex-row lg:h-[460px]">
+          <!-- Left map visual: 10px pad -> #EAE3D2 radius-10 frame with 10px inset (#5f5a4a8 -> #9351991) -->
+          <div class="p-[10px] lg:w-[762px] shrink-0 cv-auto">
+            <div class="rounded-[10px] bg-sand p-[10px] h-full">
+              <Picture
+                src={map504Img}
+                formats={['webp']}
+                widths={[480, 768]}
+                sizes="(max-width: 1024px) 90vw, 722px"
+                quality={76}
+                alt="Local Google Map Pack ranking progression for 504 Real Estate Media across New Orleans"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover block trellis-photo-hover"
+              />
+            </div>
+          </div>
+
+          <!-- Right copy (#c398ff6): 40px padding, vertically centered -->
+          <div class="p-6 lg:p-[40px] flex-1 flex flex-col justify-center items-start">
+            <LeafKicker text="Case Study" />
+            <h3 class="mt-[19px] max-w-[428px] text-primary heading-accent text-[26px] sm:text-[30px] lg:text-[36px] leading-[1.2]">
+              From zero rankings to <b>#1 across the city</b>
+            </h3>
+            <p class="mt-[21px] max-w-[400px] text-body text-[16px] leading-[1.6] m-0">
+              We helped 504 Real Estate Media &amp; Photography go from ranking for nearly nothing, to ranking in the top 3 across the city – in the local map pack and standard organic rankings.
+            </p>
+            <div class="mt-[30px]">
+              <Button
+                href="/case-study/504-imaging-media-3/"
+                variant="primary"
+                class="!text-[12px]"
+                ariaLabel="View 504 Real Estate Media SEO case study"
+              >
+                <svg aria-hidden="true" width="12" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M8 13h8" /><path d="M8 17h6" />
+                </svg>
+                View Case Study
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlapping email screenshot speech bubble (#7f781b2) + Gary R. Mendoza (#40a56e2) -->
+        <div class="relative z-10 mt-6 lg:-mt-[69px] lg:ml-[65px] max-w-[645px]" data-reveal="up">
+          <figure class="m-0" style="--bubble-bg: #FFFFFF;">
+            <div class="relative bg-white rounded-[15px] p-[15px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] speech-tail-br">
+              <Picture
+                src={quote504Img}
+                formats={['webp']}
+                widths={[615, 742]}
+                sizes="(max-width: 1024px) 92vw, 615px"
+                quality={80}
+                alt="Email from Gary Mendoza: Really appreciate your work, paying major dividends. Have a couple more companies I formed that I'd like to talk about after the new year."
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
+            <figcaption class="mt-[20px] p-[10px] flex items-center justify-end gap-[12px] text-right">
+              <div class="leading-tight">
+                <div class="font-display text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-primary">
+                  Gary R. Mendoza
+                </div>
+                <div class="font-sans text-[14px] text-body mt-1">
+                  504 Imaging &amp; Media
+                </div>
+              </div>
+              <Image
+                src={garyAvatar}
+                alt="Gary R. Mendoza, 504 Imaging & Media"
+                width={64}
+                height={64}
+                widths={[64, 128]}
+                sizes="64px"
+                format="webp"
+                quality={82}
+                loading="lazy"
+                decoding="async"
+                class="w-16 h-16 rounded-full object-cover shrink-0"
+              />
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Bottom-right downward speech tail pointing at Gary's avatar */
+  .speech-tail-br::after {
+    content: '';
+    position: absolute;
+    right: 32px;
+    bottom: -15px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 15px 15px 0 0;
+    border-color: #ffffff transparent transparent transparent;
+  }
+</style>

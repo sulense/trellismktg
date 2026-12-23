@@ -1,0 +1,71 @@
+---
+import { TRUST_LOGOS } from '../data/site';
+
+export interface Props {
+  headingHtml?: string;
+}
+
+const { headingHtml = "We're <b>trusted</b> by 50+ brands." } = Astro.props;
+---
+
+<!-- Exact centered Trusted by 50+ brands section (#94eef8d) -->
+<section class="py-20 md:py-28 cv-auto">
+  <div class="container-trellis max-w-[1000px]">
+    <div class="text-center mb-10" data-reveal="up">
+      <h2 class="text-primary heading-accent" set:html={headingHtml} />
+    </div>
+
+    <div class="relative overflow-hidden py-4" data-marquee-wrap>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-cream to-transparent z-10"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-cream to-transparent z-10"></div>
+      <div class="marquee-track items-center gap-12 md:gap-16" data-marquee-track>
+        {[...TRUST_LOGOS, ...TRUST_LOGOS].map((logo, idx) => (
+          <img
+            src={logo.src}
+            alt={idx < TRUST_LOGOS.length ? logo.label : ''}
+            aria-hidden={idx >= TRUST_LOGOS.length ? 'true' : undefined}
+            width="148"
+            height="42"
+            loading="lazy"
+            decoding="async"
+            class="h-8 md:h-10 w-auto object-contain opacity-65 hover:opacity-100 transition-opacity shrink-0"
+          />
+        ))}
+      </div>
+    </div>
+
+    <!-- Centered 5/5 rating bar matching #1135517 -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 text-center" data-reveal="up">
+      <span class="font-serif font-semibold text-primary text-lg">5/5</span>
+      <div role="img" class="text-secondary text-lg tracking-[0.18em] leading-none select-none" aria-label="5 out of 5 stars">
+        ★★★★★
+      </div>
+      <span class="font-display text-[11px] font-bold uppercase tracking-[0.25em] text-body">
+        From 60+ reviews
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  let marqueeDone = false;
+  const initMarquee = () => {
+    if (marqueeDone) return;
+    marqueeDone = true;
+    const track = document.querySelector<HTMLElement>('[data-marquee-track]');
+    const wrap = document.querySelector<HTMLElement>('[data-marquee-wrap]');
+    if (!track || !wrap || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          track.classList.toggle('is-running', e.isIntersecting);
+        });
+      },
+      { rootMargin: '100px' }
+    );
+    io.observe(wrap);
+  };
+  window.addEventListener('scroll', initMarquee, { once: true, passive: true });
+  window.addEventListener('wheel', initMarquee, { once: true, passive: true });
+  window.addEventListener('touchstart', initMarquee, { once: true, passive: true });
+</script>

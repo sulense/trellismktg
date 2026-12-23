@@ -1,0 +1,279 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => currentPath === href || (href !== '/' && currentPath.startsWith(href));
+---
+
+<header class="fixed top-4 sm:top-7 lg:top-[40px] left-0 right-0 z-50 px-3 sm:px-5 pointer-events-none">
+  <div class="flex justify-center">
+    <nav
+      id="trellis-pill-nav"
+      aria-label="Primary navigation"
+      class="trellis-pill-nav pointer-events-auto w-full max-w-[400px] lg:w-auto lg:max-w-none h-[58px] sm:h-[64px] lg:h-[66px] px-2.5 sm:pl-7 sm:pr-2.5 lg:pl-[42px] lg:pr-[12px] flex items-center justify-between lg:justify-center gap-3 lg:gap-[50px]"
+    >
+      <!-- Mobile circular menu button (left side on mobile matching #c2ebf0d) -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+        class="lg:hidden header-scale-hover w-11 h-11 rounded-full bg-sand text-primary hover:text-secondary flex items-center justify-center border-0 cursor-pointer shrink-0"
+      >
+        <svg data-icon-open aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg data-icon-close aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" class="hidden">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Brand Logo (160px desktop matching #7bddd9a2) -->
+      <a
+        href="/"
+        aria-label="Trellis Marketing — Home"
+        class="shrink-0 inline-flex items-center focus-visible:outline-accent"
+      >
+        <img
+          src="/brand/trellis.svg"
+          alt="Trellis Marketing"
+          width="160"
+          height="34"
+          decoding="async"
+          class="w-[125px] h-[27px] sm:w-[155px] sm:h-[33px] lg:w-[160px] lg:h-[34px] object-contain"
+        />
+      </a>
+
+      <!-- Desktop Horizontal Menu -->
+      <ul class="hidden lg:flex items-center gap-0 m-0 p-0 list-none">
+        {NAV_ITEMS.map((item, idx) => (
+          <li class="relative" data-nav-dropdown={item.children ? 'true' : undefined}>
+            {'href' in item ? (
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'header-scale-hover font-display text-[13px] leading-[1.4] font-bold uppercase tracking-[0.25em] px-[16px] py-[8px] inline-flex items-center no-underline',
+                  isActive(item.href) ? 'text-secondary' : 'text-primary hover:text-secondary',
+                ]}
+              >
+                {item.label}
+              </a>
+            ) : (
+              <div>
+                <button
+                  type="button"
+                  data-dropdown-trigger
+                  aria-expanded="false"
+                  aria-controls={`nav-panel-${idx}`}
+                  class="header-scale-hover font-display text-[13px] leading-[1.4] font-bold uppercase tracking-[0.25em] px-[16px] py-[8px] inline-flex items-center gap-[6px] text-primary hover:text-secondary bg-transparent border-0 cursor-pointer"
+                >
+                  <span>{item.label}</span>
+                  <svg
+                    aria-hidden="true"
+                    data-dropdown-chevron
+                    width="7"
+                    height="5"
+                    viewBox="0 0 8 5"
+                    fill="currentColor"
+                    class="transition-transform duration-200 -mt-0.5"
+                  >
+                    <path d="M0 0h8L4 5z" />
+                  </svg>
+                </button>
+
+                <!-- White rounded 25px dropdown panel matching #eeae078 -->
+                <div
+                  id={`nav-panel-${idx}`}
+                  data-dropdown-panel
+                  hidden
+                  class="absolute left-1/2 -translate-x-1/2 top-full pt-4 w-[320px] z-50"
+                >
+                  <div class="bg-white border border-sand-border/70 rounded-[25px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] p-5 space-y-1.5">
+                    {item.children.map((sub) => (
+                      <a
+                        href={sub.href}
+                        aria-current={isActive(sub.href) ? 'page' : undefined}
+                        class:list={[
+                          'block rounded-[14px] px-4 py-3 no-underline transition-colors',
+                          isActive(sub.href)
+                            ? 'bg-cream-warm text-secondary'
+                            : 'hover:bg-cream text-primary',
+                        ]}
+                      >
+                        <div class="font-display text-xs font-bold uppercase tracking-[0.22em] text-primary">
+                          {sub.label}
+                        </div>
+                        <div class="font-sans text-xs text-body mt-1 leading-snug">
+                          {sub.desc}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <!-- Right Pill CTA ("Get Started" — #003341 hover #227170 scale 0.95) -->
+      <a
+        href="#start"
+        class="header-scale-hover inline-flex items-center justify-center rounded-full bg-primary hover:bg-secondary text-white hover:text-white font-display text-[10px] sm:text-[12px] lg:text-[13px] leading-[1.4] font-bold uppercase tracking-[0.25em] px-4 sm:px-6 lg:px-[30px] h-10 sm:h-11 lg:h-[46px] no-underline shrink-0 shadow-[0_25px_100px_rgba(0,0,0,0.25)]"
+      >
+        Get Started
+      </a>
+    </nav>
+  </div>
+
+  <!-- Mobile Popup Menu Drawer matching #1167 (#FFFAEDF2 rounded 25px) -->
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="lg:hidden pointer-events-auto max-w-[400px] mx-auto mt-3 bg-cream/98 border border-sand-border rounded-[25px] shadow-[0_25px_100px_rgba(0,0,0,0.2)] p-7"
+  >
+    <ul class="m-0 p-0 list-none space-y-3">
+      {NAV_ITEMS.map((item) => (
+        <li>
+          {'href' in item ? (
+            <a
+              href={item.href}
+              class="block font-display text-sm font-bold uppercase tracking-[0.22em] text-primary hover:text-secondary py-2 no-underline"
+            >
+              {item.label}
+            </a>
+          ) : (
+            <details class="group">
+              <summary class="flex items-center justify-between font-display text-sm font-bold uppercase tracking-[0.22em] text-primary py-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span>{item.label}</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-open:rotate-180">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <ul class="m-0 mt-1.5 pl-3.5 border-l-2 border-sand-border list-none space-y-1.5">
+                {item.children.map((sub) => (
+                  <li>
+                    <a
+                      href={sub.href}
+                      class="inline-flex items-center min-h-[38px] font-sans text-sm font-bold text-secondary hover:text-primary no-underline"
+                    >
+                      {sub.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-6 pt-5 border-t border-sand-border text-center space-y-3">
+      <a href="#start" data-mobile-close class="btn-trellis btn-trellis-primary w-full">
+        Contact Us
+      </a>
+      <p class="font-display text-[10px] font-bold uppercase tracking-[0.22em] text-primary/80 pt-2 m-0">
+        {SITE.tagline}
+      </p>
+      <p class="m-0 text-xs text-body">
+        <a href={SITE.phoneHref} class="inline-flex items-center min-h-[40px] font-bold text-secondary no-underline">
+          {SITE.phone}
+        </a>
+      </p>
+    </div>
+  </div>
+</header>
+
+<script>
+  const initNav = () => {
+    const pill = document.getElementById('trellis-pill-nav');
+    if (pill) {
+      let shrunk = false;
+      const onScroll = () => {
+        const next = window.scrollY > 60;
+        if (next !== shrunk) {
+          shrunk = next;
+          pill.classList.toggle('is-shrunk', next);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+    const closeAllDropdowns = (except?: HTMLElement) => {
+      dropdowns.forEach((dd) => {
+        if (dd === except) return;
+        const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+        const panel = dd.querySelector<HTMLElement>('[data-dropdown-panel]');
+        const chevron = dd.querySelector<SVGElement>('[data-dropdown-chevron]');
+        btn?.setAttribute('aria-expanded', 'false');
+        if (panel) panel.hidden = true;
+        chevron?.classList.remove('rotate-180');
+      });
+    };
+
+    dropdowns.forEach((dd) => {
+      const btn = dd.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+      const panel = dd.querySelector<HTMLElement>('[data-dropdown-panel]');
+      const chevron = dd.querySelector<SVGElement>('[data-dropdown-chevron]');
+      if (!btn || !panel) return;
+
+      const setOpen = (open: boolean) => {
+        if (open) closeAllDropdowns(dd);
+        btn.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        chevron?.classList.toggle('rotate-180', open);
+      };
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(panel.hidden);
+      });
+
+      dd.addEventListener('mouseenter', () => setOpen(true));
+      dd.addEventListener('mouseleave', () => setOpen(false));
+    });
+
+    document.addEventListener('click', () => closeAllDropdowns());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const toggle = document.getElementById('mobile-menu-toggle');
+        if (drawer && !drawer.hidden) {
+          drawer.hidden = true;
+          toggle?.setAttribute('aria-expanded', 'false');
+          toggle?.querySelector('[data-icon-open]')?.classList.remove('hidden');
+          toggle?.querySelector('[data-icon-close]')?.classList.add('hidden');
+        }
+      }
+    });
+
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    toggleBtn?.addEventListener('click', () => {
+      if (!mobileDrawer) return;
+      const opening = mobileDrawer.hidden;
+      mobileDrawer.hidden = !opening;
+      toggleBtn.setAttribute('aria-expanded', String(opening));
+      toggleBtn.querySelector('[data-icon-open]')?.classList.toggle('hidden', opening);
+      toggleBtn.querySelector('[data-icon-close]')?.classList.toggle('hidden', !opening);
+    });
+
+    mobileDrawer?.querySelectorAll('[data-mobile-close]').forEach((el) => {
+      el.addEventListener('click', () => {
+        mobileDrawer.hidden = true;
+        toggleBtn?.setAttribute('aria-expanded', 'false');
+        toggleBtn?.querySelector('[data-icon-open]')?.classList.remove('hidden');
+        toggleBtn?.querySelector('[data-icon-close]')?.classList.add('hidden');
+      });
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(initNav);
+  } else {
+    setTimeout(initNav, 1);
+  }
+</script>

@@ -1,0 +1,382 @@
+---
+import { Image, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeafKicker from '../components/LeafKicker.astro';
+import Button from '../components/Button.astro';
+import TestimonialBubble from '../components/TestimonialBubble.astro';
+import FeaturedCaseStudy from '../components/FeaturedCaseStudy.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import FaqAccordion, { type FaqItem } from '../components/FaqAccordion.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+import aryehAvatar from '../assets/trellis/Aryeh-Desk-Color-e1660856125522.jpeg';
+import harrisAvatar from '../assets/trellis/AboutMe_1200x800-1024x683-1-e1744836402914-150x150.jpg';
+import seoGraphic from '../assets/trellis/home-seo-graphic.v2.png';
+import aiSearchImg from '../assets/trellis/ai-search-img.png';
+import iconDiscovery from '../assets/trellis/icon-discovery.png';
+import iconCompetitor from '../assets/trellis/icon-competitor-analysis.png';
+import iconKeyword from '../assets/trellis/icon-keyword-research.png';
+import iconContent from '../assets/trellis/icon-content-optimization.png';
+import iconListings from '../assets/trellis/icon-listings.png';
+import iconLinks from '../assets/trellis/icon-link-building.png';
+import iconBlog from '../assets/trellis/icon-blog-content.png';
+import iconReporting from '../assets/trellis/icon-reporting.png';
+
+const pillars = [
+  {
+    kicker: 'Always Learning & Testing',
+    titleHtml: "We're Always <b>Learning &amp; Testing</b>",
+    body: 'Search is always changing. We continuously test new approaches and stay current with how Google and AI tools rank and recommend businesses.',
+  },
+  {
+    kicker: 'Focused On Results',
+    titleHtml: 'We Focus on <b>Results.</b>',
+    body: 'We focus heavily on rankings, while also tracking the metrics that matter to your business: traffic and leads.',
+  },
+  {
+    kicker: 'Proven Track Record',
+    titleHtml: 'We Have A <b>Proven Track Record.</b>',
+    body: 'You can see real examples of the results we’ve delivered in the case studies section below.',
+  },
+];
+
+const steps = [
+  {
+    step: 'Step 1',
+    title: 'Discovery + Strategy',
+    body: 'Everything starts with an audit. We don’t offer preset packages. Our strategies are based on what you need and nothing you don’t.',
+    icon: iconDiscovery,
+  },
+  {
+    step: 'Step 2',
+    title: 'Competitor Analysis',
+    body: 'Next, we evaluate your competition to understand what’s working, what’s missing, and where your brand can clearly stand apart.',
+    icon: iconCompetitor,
+  },
+  {
+    step: 'Step 3',
+    title: 'Topic + Keyword Research',
+    body: 'From there, we immerse ourselves in your service offerings to identify the right keywords—and the smartest way to target them.',
+    icon: iconKeyword,
+  },
+  {
+    step: 'Step 4',
+    title: 'Content Optimization',
+    body: 'We refine your existing content so it’s clearer, more useful, and easier for both users and search engines to understand.',
+    icon: iconContent,
+  },
+  {
+    step: 'Step 5',
+    title: 'Citations + GMB',
+    body: 'Citations and listings help build trust and credibility, while your Google Business Profile is a goldmine for search engine visibility.',
+    icon: iconListings,
+  },
+  {
+    step: 'Step 6',
+    title: 'Link Building',
+    body: 'We get to work building backlinks from local sources to establish local relevance and from authority sites to help establish expertise and trust.',
+    icon: iconLinks,
+  },
+  {
+    step: 'Step 7',
+    title: 'Blog Content',
+    body: 'Blog content can open the door to all kinds of SEO opportunities—all while building trust with customers and nurturing leads.',
+    icon: iconBlog,
+  },
+  {
+    step: 'Step 8',
+    title: 'SEO Reporting',
+    body: 'We offer monthly reporting and touchpoints where we focus on your rankings, traffic, and leads from search engines.',
+    icon: iconReporting,
+  },
+];
+
+const seoFaqs: FaqItem[] = [
+  {
+    question: 'How long does it take to see results from SEO?',
+    answer:
+      "SEO is a long-term investment, not an overnight switch. Most clients start seeing early improvements within 2–4 months, with more meaningful traction around 6–9 months. That said, we've seen clients rank on the first page within a couple of weeks. The timeline depends on your industry, competition, and the current state of your site, but our focus is always on building momentum that compounds over time.",
+  },
+  {
+    question: 'Do you handle link building?',
+    answer:
+      "Yes! We don't think you can run a successful SEO campaign these days without some level of backlink strategy. We typically utilize digital PR, blogger outreach, local campaigns, content that can serve as link magnets, and other avenues for earning quality links. You won't catch us buying spammy guest posts on random sites.",
+  },
+  {
+    question: 'Do you do GEO / AEO / AI Optimization?',
+    answer:
+      "We are currently doing our best to research, test, and stay in the know of what's working and not working when it comes to visibility on AI chatbots and platforms. There's not a whole lot anyone knows for certain yet, but there are definitely tactics we've seen working. Tracking visibility is tricky since chat replies are often personalized, so we use specialized software to monitor helpful signals.",
+  },
+  {
+    question: 'Do you help clients rank in the local map pack?',
+    answer:
+      "Yes! This is the bread and butter of local search. We do a lot of GBP optimization, citation work, and local link building to help you rank as best you can in the map pack. We don't do automated review generation, but we will partner with you to make sure you have the best system in place to acquire Google reviews from customers.",
+  },
+  {
+    question: 'How do you keep up with the ever changing Google algorithm?',
+    answer:
+      "Thankfully, Google announces major core updates in advance, which we are constantly looking out for. For smaller updates, we keep an eye on volatility and lean into the SEO community who dives into the weeds and impact alongside us. It's rare that core updates dramatically shift local search, but when they do, we're ready.",
+  },
+  {
+    question: 'Do you only work with businesses in New Orleans?',
+    answer:
+      'Most of our staff lives in the Mandeville or Covington area (we keep office space in New Orleans near Central City), and about half of our clients are local to Southern Louisiana. The other half are all across the country. Short answer: we work both locally and nationwide!',
+  },
+];
+---
+
+<BaseLayout
+  title="New Orleans SEO Services | Local SEO for Small Businesses | Trellis Marketing"
+  description="Full-scope New Orleans SEO services for small businesses: local Map Pack, technical SEO, content optimization, link building, and AI search visibility."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/seo-hero-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/seo-hero-desktop.webp" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Exact Dark Geometric Lattice Hero -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6 hero-glide-1">
+            <LeafKicker text="New Orleans SEO Services" tone="dark" showLeaf={false} />
+            <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[54px] leading-[1.1]">
+              <b>Local SEO</b> for Small Businesses in NOLA
+            </h1>
+            <p class="text-cream-muted text-base md:text-[17px] leading-[1.8] m-0">
+              From strategy and technical foundations to content, rankings, backlink building, and ongoing optimization, we handle the full scope of SEO for your business – whether you’re in the New Orleans area or elsewhere. We help you show up on Google, in the local Map Pack, and in AI search results, to help you generate the highest quality leads out there.
+            </p>
+            <div class="pt-3">
+              <Button href="#start" variant="light">Start the Conversation</Button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <picture>
+              <source media="(max-width: 768px)" srcset="/media/hero/seo-hero-mobile.webp" type="image/webp" />
+              <img
+                src="/media/hero/seo-hero-desktop.webp"
+                width="960"
+                height="717"
+                alt="New Orleans SEO campaign rankings and organic traffic dashboard graphic"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-auto rounded-[18px] shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+              />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Trellis for SEO -->
+  <section class="py-20 md:py-28 cv-auto-tall">
+    <div class="container-trellis">
+      <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="up">
+        <LeafKicker text="Search Still Matters" align="center" showLeaf={false} />
+        <h2 class="mt-4 text-primary heading-accent">Why should you let us <b>manage your SEO</b>?</h2>
+      </div>
+
+      <div class="mb-12 max-w-[780px] mx-auto">
+        <TestimonialBubble
+          quote="I hired Brooks and Trellis to get my new site ranked well. Everything he committed to happened, within a few months I found myself ranking on top of Google results."
+          name="Aryeh Weinstein"
+          company="Bar Mitzvah Prep"
+          image={aryehAvatar}
+          imageAlt="Aryeh Weinstein, Bar Mitzvah Prep"
+          tone="white"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {pillars.map((p) => (
+          <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+            <LeafKicker text={p.kicker} />
+            <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent" set:html={p.titleHtml} />
+            <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">{p.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 max-w-[780px] mx-auto">
+        <TestimonialBubble
+          quote="Trellis helped me get ranked nationwide for some really valuable keywords that helped me grow my business."
+          name="Harris Gubin"
+          company="Corner Booth Franchise Coaching"
+          image={harrisAvatar}
+          imageAlt="Harris Gubin, Corner Booth Franchise Coaching"
+          tone="white"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Framed Diagonal Lattice 8-Step SEO Process -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/lattice-bg-desktop.webp"
+          width="1200"
+          height="800"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+          <div class="lg:col-span-7 space-y-5" data-reveal="up">
+            <LeafKicker text="Our SEO Process" />
+            <h2 class="text-primary heading-accent">Search engine optimization that's <b>built to work</b></h2>
+            <p class="text-body text-[15px] leading-[1.75] m-0">
+              SEO isn’t a one-off task or a checklist, but an ongoing system. Our process is designed to create durable growth by grounding every decision in research, strategy, and real user intent. Each step builds on the last, ensuring your site earns visibility in search and converts that attention into meaningful action. Whether you want to rank in New Orleans, Metairie, somewhere else, or nationwide – our process works.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <Picture
+              src={seoGraphic}
+              formats={['webp']}
+              widths={[480, 768]}
+              sizes="(max-width: 1024px) 92vw, 480px"
+              quality={72}
+              alt="Trellis Marketing SEO growth strategy diagram"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto rounded-[16px]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 cv-auto-tall">
+          {steps.map((s) => (
+            <article class="rounded-[15px] bg-white overflow-hidden shadow-[0_14px_34px_rgba(0,51,65,0.08)] flex flex-col">
+              <div aria-hidden="true" class="h-6 bg-sand/75 w-full"></div>
+              <div class="p-6 flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <div class="w-12 h-12 flex items-center justify-center">
+                    <Image
+                      src={s.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      widths={[44, 88]}
+                      sizes="44px"
+                      format="webp"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-11 h-11 object-contain"
+                    />
+                  </div>
+                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-secondary">
+                    {s.step}
+                  </span>
+                </div>
+                <h3 class="text-lg md:text-xl text-primary">{s.title}</h3>
+                <p class="mt-3 text-sm text-body leading-[1.65] m-0">{s.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Centered Dark Lattice Beyond SEO Callout -->
+        <div class="mt-16 max-w-[860px] mx-auto relative pb-6" data-reveal="up">
+          <div class="rounded-[20px] bg-primary text-cream px-8 sm:px-14 pt-12 pb-16 text-center relative overflow-hidden isolate shadow-[0_18px_46px_rgba(0,29,37,0.22)]">
+            <img
+              src="/media/hero/hero-lattice-desktop.webp"
+              width="1440"
+              height="900"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 w-full h-full object-cover opacity-55 -z-10 pointer-events-none select-none"
+            />
+            <LeafKicker text="Beyond SEO" tone="dark" align="center" showLeaf={false} />
+            <h3 class="mt-3 text-2xl sm:text-3xl text-cream heading-accent-dark">Looking for more than <b>SEO</b>?</h3>
+            <p class="mt-4 text-cream-muted text-sm sm:text-base leading-[1.75] max-w-[600px] mx-auto m-0">
+              SEO works best when it’s part of a bigger system. That’s why we also design high-performing websites and run thoughtful ad campaigns so everything works together to attract, convert, and grow. If you need more than SEO rankings, we’ve got you covered.
+            </p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 -mt-6 relative z-10">
+            <Button href="/web-design/" variant="light">Web Design</Button>
+            <Button href="/ppc-ads/" variant="emerald">Advertising</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Search / GEO Section -->
+  <section class="py-20 md:py-28">
+    <div class="container-trellis">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5" data-reveal="up">
+          <LeafKicker text="Focused On Your Growth" />
+          <h2 class="text-primary heading-accent">Show Up Everywhere Your Customers Are <b>Searching</b></h2>
+          <p class="text-body leading-relaxed m-0">
+            People in Louisiana and across the nation are no longer only searching on Google. They’re also asking AI tools like ChatGPT, Claude, and Gemini for recommendations.
+          </p>
+          <p class="text-body leading-relaxed m-0">
+            Our focus is not just on traditional Google rankings anymore. We help you show up wherever your customers might search. We are still learning a lot about how to optimize for AI, but we’re committed to continued learning and always testing for our customers.
+          </p>
+          <div class="pt-2">
+            <Button href="#start" variant="primary">Start The Conversation</Button>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <Picture
+            src={aiSearchImg}
+            formats={['webp']}
+            widths={[480, 768]}
+            sizes="(max-width: 1024px) 92vw, 560px"
+            quality={72}
+            alt="AI search platforms including ChatGPT, Claude, and Gemini showing local business recommendations"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto rounded-[18px] shadow-[0_18px_46px_rgba(0,51,65,0.12)]"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FeaturedCaseStudy kicker="Proven SEO and Marketing Results" />
+
+  <div class="mt-6">
+    <TestimonialCarousel headingHtml="In <b>their</b> words..." />
+  </div>
+
+  <FaqAccordion
+    kicker="SEO FAQ"
+    headingHtml="Common questions about <b>SEO and local search</b>"
+    items={seoFaqs}
+  />
+
+  <ContactSection
+    headingHtml="Let's talk about <b>SEO</b>."
+    subtext="Share a few details about your SEO goals and we’ll follow up within 1–2 days to schedule a quick chat, explore your needs, and outline next steps."
+  />
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+export interface Props {
+  href?: string;
+  variant?: 'primary' | 'accent' | 'emerald' | 'sand' | 'light' | 'outline' | 'outline-light';
+  type?: 'button' | 'submit';
+  external?: boolean;
+  ariaLabel?: string;
+  id?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  external = false,
+  ariaLabel,
+  id,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  primary: 'btn-trellis-primary',
+  accent: 'btn-trellis-accent',
+  emerald: 'btn-trellis-emerald',
+  sand: 'btn-trellis-sand',
+  light: 'btn-trellis-light',
+  outline: 'btn-trellis-outline',
+  'outline-light': 'btn-trellis-outline-light',
+};
+
+const classes = ['btn-trellis', variantClasses[variant], className];
+---
+
+{href ? (
+  <a
+    id={id}
+    href={href}
+    class:list={classes}
+    aria-label={ariaLabel}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <button id={id} type={type} class:list={classes} aria-label={ariaLabel}>
+    <slot />
+  </button>
+)}

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeafKicker from '../components/LeafKicker.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Page Not Found - Trellis Marketing"
+  description="The page you're looking for could not be found on Trellis Marketing."
+  noindex={true}
+>
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream pt-36 sm:pt-40 pb-24 md:pb-32 text-center">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+      <div class="container-trellis max-w-2xl">
+        <LeafKicker text="Error 404" tone="dark" align="center" />
+        <h1 class="mt-4 hero-glide-1 text-cream heading-accent-dark">Page <b>not found</b></h1>
+        <p class="mt-5 hero-glide-2 text-cream-muted text-base md:text-lg leading-relaxed">
+          Sorry, we couldn’t find that page. Head back to our homepage or explore our SEO, Web Design, and PPC services.
+        </p>
+        <div class="mt-8 hero-glide-3 flex flex-wrap justify-center gap-4">
+          <Button href="/" variant="accent">Back to Home</Button>
+          <Button href="/blog/" variant="outline-light">Explore The Blog</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

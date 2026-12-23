@@ -1,0 +1,295 @@
+---
+import { Image, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeafKicker from '../components/LeafKicker.astro';
+import Button from '../components/Button.astro';
+import TestimonialBubble from '../components/TestimonialBubble.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import FaqAccordion, { type FaqItem } from '../components/FaqAccordion.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+import vistaImg from '../assets/trellis/vista-real-estate.png';
+import oasisImg from '../assets/trellis/oasis.png';
+import cobblestoneImg from '../assets/trellis/cobblesstonehomes.png';
+import tiffanyAvatar from '../assets/trellis/348241583_682638550292987_3241115338718445709_n.jpg';
+import iconResponsive from '../assets/trellis/responsive.png';
+import iconSeo from '../assets/trellis/icon-seo.png';
+import iconUx from '../assets/trellis/ux-interface.png';
+import iconStructure from '../assets/trellis/icon-content-optimization.png';
+import iconCompelling from '../assets/trellis/superhero.png';
+import iconEasy from '../assets/trellis/party-popper.png';
+
+const builderPortfolio = [
+  { name: 'Vista Real Estate', location: 'Greenville, SC', href: 'https://vistagvl.com/', image: vistaImg },
+  { name: 'Oasis Pools & Spas', location: 'New Orleans, LA', href: 'https://www.oasispoolsandspas.com/', image: oasisImg },
+  { name: 'Cobblestone Homes', location: 'Upstate, SC', href: 'https://cobblestonehomes.co/', image: cobblestoneImg },
+];
+
+const features = [
+  { title: 'Responsive / Mobile Friendly', body: 'Your site looks and works beautifully on phones, tablets, and desktops—so visitors get a seamless experience no matter how they arrive.', icon: iconResponsive },
+  { title: 'Optimized for Search Engines', body: 'Built with clean code, smart structure, and SEO best practices so search engines can understand your site and the right people can find it.', icon: iconSeo },
+  { title: 'Focused on User Experience', body: 'Every interaction is intentional—clear navigation, thoughtful layouts, and intuitive flows that help users find what they need without friction.', icon: iconUx },
+  { title: 'Well-Strategized & Structured', body: 'Pages are planned with purpose, using a clear hierarchy and logical structure that supports your goals and makes your content easy to follow.', icon: iconStructure },
+  { title: 'Compelling', body: 'Strong visuals and purposeful messaging work together to tell your story, hold attention, and encourage visitors to take meaningful action.', icon: iconCompelling },
+  { title: 'Easy to Edit', body: 'You stay in control with a flexible setup that makes updating content simple—no technical headaches or developer dependency required.', icon: iconEasy },
+];
+
+const faqs: FaqItem[] = [
+  { question: 'Why use WordPress over a custom site?', answer: 'Websites without a CMS have speed and security benefits, while CMS platforms make ongoing updates simple. We help home builders choose the right approach for their portfolio and lead pipeline.' },
+  { question: 'Do you offer website maintenance or hosting?', answer: 'Yes, we offer month-to-month hosting, maintenance, and support packages—completely optional.' },
+  { question: 'Do you handle messaging and website copy?', answer: 'Yes! We begin with a strategy kickoff focused on your buyers, craftsmanship, and market so your website copy converts.' },
+  { question: 'Do you only work with businesses in New Orleans?', answer: 'Not at all! We work with custom home builders across New Orleans, Louisiana, South Carolina, and nationwide.' },
+];
+
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+
+<BaseLayout
+  title="Web Design and Digital Marketing for Home Builders | Trellis"
+  description="High-performance websites and local SEO built specifically for custom home builders to showcase craftsmanship, capture exclusive leads, and dominate search."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-lattice-desktop.webp" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Exact Dark Geometric Lattice Hero with Audit Form -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6 hero-glide-1">
+            <LeafKicker text="Web Design & Digital Marketing for Home Builders" tone="dark" showLeaf={false} />
+            <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[52px] leading-[1.1]">
+              Does Your Website Match the <b>Quality of Your Homes?</b>
+            </h1>
+            <p class="text-cream-muted text-base md:text-[17px] leading-[1.8] m-0">
+              In the competitive home building industry, a beautiful website is just as important as a project blueprint. At Trellis, we craft high-performance, visually compelling websites tailored specifically for builders to showcase your work, capture high-value leads, and dominate local search results.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <form
+              data-trellis-form
+              data-endpoint={formEndpoint}
+              novalidate
+              class="bg-cream text-primary rounded-[20px] p-7 md:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+            >
+              <h2 class="text-xl md:text-2xl text-primary mb-5">Claim Your Free Website &amp; SEO Audit!</h2>
+              <div class="space-y-4">
+                <div>
+                  <label for="hb-name" class="block font-display text-[11px] font-bold uppercase tracking-[0.22em] text-primary mb-1.5">Name</label>
+                  <input id="hb-name" name="name" type="text" placeholder="Your name" class="w-full rounded-[10px] bg-white border border-sand-border px-4 py-3 text-sm text-primary" />
+                </div>
+                <div>
+                  <label for="hb-email" class="block font-display text-[11px] font-bold uppercase tracking-[0.22em] text-primary mb-1.5">Email *</label>
+                  <input id="hb-email" name="email" type="email" required placeholder="you@builder.com" class="w-full rounded-[10px] bg-white border border-sand-border px-4 py-3 text-sm text-primary" />
+                </div>
+                <div>
+                  <label for="hb-msg" class="block font-display text-[11px] font-bold uppercase tracking-[0.22em] text-primary mb-1.5">Website / Notes</label>
+                  <textarea id="hb-msg" name="message" rows="3" placeholder="Share your website URL and goals..." class="w-full rounded-[10px] bg-white border border-sand-border px-4 py-3 text-sm text-primary"></textarea>
+                </div>
+                <div class="sr-only" aria-hidden="true">
+                  <label for="hb-hp">Leave empty</label>
+                  <input id="hb-hp" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+                <button type="submit" class="btn-trellis btn-trellis-emerald w-full">
+                  <span data-submit-label>Claim Free Audit</span>
+                </button>
+                <div data-form-status role="status" aria-live="polite" class="hidden rounded-[12px] px-4 py-3 text-sm font-bold"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sunlit Vertical-Tile Full-Bleed Overlay Portfolio -->
+  <section class="framed-outer pt-0">
+    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/sand-tile-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          data-parallax
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis">
+        <div class="max-w-2xl mx-auto text-center mb-14 cv-auto" data-reveal="up">
+          <LeafKicker text="High Quality Websites" align="center" showLeaf={false} />
+          <h2 class="mt-4 text-primary heading-accent">Some of our recent <b>web design work</b></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {builderPortfolio.map((item) => (
+            <article class="group relative rounded-[16px] overflow-hidden aspect-[16/11] bg-primary-deep shadow-[0_14px_34px_rgba(0,29,37,0.16)]">
+              <Picture
+                src={item.image}
+                formats={['webp']}
+                widths={[400, 700]}
+                sizes="(max-width: 768px) 92vw, 410px"
+                quality={74}
+                alt={`${item.name} website showcase`}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              />
+              <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/50 to-transparent pointer-events-none"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col justify-end gap-3.5">
+                <div>
+                  <h3 class="text-xl text-white leading-tight">{item.name}</h3>
+                  <p class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-cream/85 mt-1 mb-0">{item.location}</p>
+                </div>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View live site for ${item.name}`}
+                  class="flex items-center justify-between w-full min-h-[44px] rounded-[10px] bg-primary-deep/80 hover:bg-accent text-cream hover:text-primary-deep px-4 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.22em] no-underline transition-colors"
+                >
+                  <span>View Live Site</span>
+                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6" /><path d="M10 14 21 3" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Invest -->
+  <section class="py-20 md:py-28 cv-auto-tall">
+    <div class="container-trellis">
+      <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="up">
+        <LeafKicker text="Your Website Matters" align="center" showLeaf={false} />
+        <h2 class="mt-4 text-primary heading-accent">Why should you invest in high quality <b>web design?</b></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7" data-reveal="up">
+        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+          <LeafKicker text="New Lead Generation" />
+          <h3 class="mt-4 text-xl text-primary heading-accent">Make a Good First <b>Impression</b></h3>
+          <p class="mt-3 text-body text-[15px] leading-[1.7] m-0">Your website is often the very first interaction a potential client has with your brand. A sleek, modern design immediately establishes authority, captures attention, and turns casual browsers into high-quality project inquiries.</p>
+        </article>
+        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+          <LeafKicker text="Validation for Prospects" />
+          <h3 class="mt-4 text-xl text-primary heading-accent"><b>Instill Confidence</b> in Leads</h3>
+          <p class="mt-3 text-body text-[15px] leading-[1.7] m-0">Home buying and building are massive emotional and financial investments. A professional website serves as your digital proof, showcasing certifications, process transparency, and clear trust signals that make clients feel secure choosing you.</p>
+        </article>
+        <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+          <LeafKicker text="A Virtual Salesperson" />
+          <h3 class="mt-4 text-xl text-primary heading-accent">Show Off Your <b>Work in Style</b></h3>
+          <p class="mt-3 text-body text-[15px] leading-[1.7] m-0">Your site works for you 24/7. By beautifully displaying high-resolution galleries, floor plans, and walk-throughs, it actively sells your craftsmanship and pre-qualifies buyers before they ever pick up the phone.</p>
+        </article>
+      </div>
+      <div class="mt-14 max-w-[760px] mx-auto">
+        <TestimonialBubble
+          quote="To say that Trellis helped us level up our business in every sense would be an understatement."
+          name="Tiffany Hayers"
+          company="Ophelia James"
+          image={tiffanyAvatar}
+          imageAlt="Tiffany Hayers, Ophelia James"
+          tone="white"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagonal Lattice 6 Qualities + Home Builder SEO Banner -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/lattice-bg-desktop.webp"
+          width="1200"
+          height="800"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis max-w-[1160px]">
+        <div class="max-w-2xl mx-auto text-center mb-14 cv-auto" data-reveal="up">
+          <LeafKicker text="Built To Work On Every Device" align="center" showLeaf={false} />
+          <h2 class="mt-4 text-primary heading-accent">We <b>develop websites</b> that are...</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 cv-auto-tall">
+          {features.map((f) => (
+            <article class="rounded-[15px] bg-white overflow-hidden shadow-[0_14px_34px_rgba(0,51,65,0.08)] flex flex-col text-center">
+              <div aria-hidden="true" class="h-7 bg-sand/75 w-full"></div>
+              <div class="px-7 py-9 flex-1 flex flex-col items-center">
+                <div class="w-16 h-16 flex items-center justify-center mb-5">
+                  <Image src={f.icon} alt="" aria-hidden="true" width={64} height={64} widths={[64, 128]} sizes="64px" format="webp" loading="lazy" decoding="async" class="w-14 h-14 object-contain" />
+                </div>
+                <h3 class="text-xl text-primary">{f.title}</h3>
+                <p class="mt-3 text-body text-sm leading-[1.7] m-0">{f.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-16 max-w-[820px] mx-auto relative pb-6" data-reveal="up">
+          <div class="rounded-[20px] bg-primary text-cream px-8 sm:px-14 pt-12 pb-16 text-center relative overflow-hidden isolate shadow-[0_18px_46px_rgba(0,29,37,0.22)]">
+            <img
+              src="/media/hero/hero-lattice-desktop.webp"
+              width="1440"
+              height="900"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 w-full h-full object-cover opacity-55 -z-10 pointer-events-none select-none"
+            />
+            <LeafKicker text="SEO for Home Builders" tone="dark" align="center" showLeaf={false} />
+            <h3 class="mt-3 text-2xl sm:text-3xl text-cream heading-accent-dark">Need to Drive Traffic to <b>Your Site?</b></h3>
+            <p class="mt-4 text-cream-muted text-sm sm:text-base leading-[1.75] max-w-[600px] mx-auto m-0">
+              A beautiful website only works if your ideal clients can actually find it. Home builder SEO ensures your business ranks at the top of Google when local families search for custom builders, renovations, or contracting services in your area. You can also check out{' '}
+              <a href="https://homebuildernearyou.com" target="_blank" rel="noopener noreferrer" class="text-accent underline font-bold hover:text-cream">
+                Buildworthy
+              </a>
+              , our home builder directory where you can claim your profile and get a listing.
+            </p>
+          </div>
+          <div class="flex justify-center -mt-6 relative z-10">
+            <Button href="#start" variant="light">Let's Design Your Website</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TestimonialCarousel headingHtml="In <b>their</b> words... about <b>their website</b>" />
+  <FaqAccordion kicker="FAQs before building a website" headingHtml="Common web design <b>questions</b>" items={faqs} />
+  <ContactSection headingHtml="Let's talk about <b>your website.</b>" subtext="Share a few details about your website goals and we’ll follow up within 1–2 days to schedule a quick chat, explore your needs, and outline next steps." />
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactSection from '../../components/ContactSection.astro';
+
+import hero504Img from '../../assets/trellis/case-study-504-media.png';
+import map6mo from '../../assets/trellis/Screenshot-2025-10-03-at-2.50.04-PM-1.png';
+import map3mo from '../../assets/trellis/Screenshot-2025-10-03-at-2.50.14-PM-1.png';
+import mapNow from '../../assets/trellis/Screenshot-2025-10-03-at-2.51.19-PM-1.png';
+
+const steps = [
+  {
+    title: 'Google Business Profile (GBP) Optimization',
+    body: 'We began by fully optimizing the photographer’s Google Business Profile, ensuring every detail was accurate and locally relevant. This included refining business categories, adding compelling photos, updating service areas, and writing keyword-focused descriptions. We even helped him move locations to a more prominent spot and adjust his business name to better align with searches. A well-optimized GBP gave them immediate visibility and credibility in local search.',
+  },
+  {
+    title: 'Tier 1 and Tier 2 Citations',
+    body: 'To strengthen their local authority, we built both tier 1 citations (well-known directories like Yelp, YellowPages, and local chamber sites) and tier 2 citations on more industry-niche platforms. These reinforced consistent NAP (name, address, phone) data across the web, signaling trustworthiness to Google and improving local rankings.',
+  },
+  {
+    title: 'Site Structure Overhaul',
+    body: 'Based on our keyword research, we reworked the photographer’s site architecture. This meant reorganizing service pages, refining URL structures, and tightening internal linking. The result was a logical, keyword-rich structure that both improved user experience and made it easier for Google to crawl and rank the site.',
+  },
+  {
+    title: 'On-Page Optimization',
+    body: 'We optimized meta titles, descriptions, headings, and on-page copy to align with target keywords. We did a good bit of work adjusting the hierarchy of his headings on key pages, making sure his content flowed in a logical pattern. Internal linking strategies helped distribute authority across the site, while locally focused content improved relevance. These adjustments created a strong foundation that supported both local rankings and organic search visibility.',
+  },
+  {
+    title: 'Digital PR & Authority Building',
+    body: 'Finally, we launched a digital PR campaign to earn backlinks and mentions on reputable websites. We relied mostly on replying to publisher queries through platforms like HARO, Qwoted, and others. These high-quality signals improved the site’s authority in Google’s eyes. Combined with consistent local optimization, this boosted trust and helped propel the client into the top organic and map pack positions.',
+  },
+];
+---
+
+<BaseLayout
+  title="504 Real Estate Media & Photography SEO Case Study - Trellis Marketing"
+  description="How Trellis Marketing helped 504 Real Estate Media & Photography go from zero rankings to #1 across New Orleans in the Google Map Pack and organic search."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-lattice-desktop.webp" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Exact Dark Geometric Lattice 2-Col Hero matching live_504_00.jpg -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-lattice-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="container-trellis">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 hero-glide-1">
+            <h1 class="text-cream text-4xl sm:text-5xl lg:text-[54px] leading-[1.12]">
+              504 Real Estate Media &amp; Photography
+            </h1>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-[18px] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)] bg-white">
+              <Picture
+                src={hero504Img}
+                formats={['webp']}
+                widths={[480, 768]}
+                sizes="(max-width: 1024px) 92vw, 600px"
+                quality={76}
+                alt="Before and after New Orleans Google Map Pack rankings for 504 Real Estate Media"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exact Single-Column Vertical Progression matching live_504_01.jpg -->
+  <section class="py-16 md:py-24">
+    <div class="container-trellis max-w-[740px] space-y-14">
+      {[
+        { label: 'Rankings 6 Months Ago', img: map6mo, alt: 'New Orleans local search ranking grid showing weak visibility 6 months prior' },
+        { label: 'Rankings 3 Months Ago', img: map3mo, alt: 'New Orleans local search ranking grid showing improving mid-campaign positions 3 months prior' },
+        { label: 'Rankings Last Week', img: mapNow, alt: 'New Orleans local search ranking grid showing #1 to #3 dominance across the entire city' },
+      ].map((stage) => (
+        <figure class="m-0 space-y-5 text-center" data-reveal="up">
+          <figcaption class="font-sans text-lg sm:text-xl font-bold text-primary">
+            {stage.label}
+          </figcaption>
+          <div class="overflow-hidden border border-sand-border bg-white shadow-sm">
+            <Picture
+              src={stage.img}
+              formats={['webp']}
+              widths={[400, 633]}
+              sizes="(max-width: 768px) 92vw, 640px"
+              quality={78}
+              alt={stage.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </div>
+        </figure>
+      ))}
+
+      <!-- Clean Editorial Strategy Breakdown -->
+      <div class="pt-8 space-y-8" data-reveal="up">
+        <h2 class="text-primary heading-accent text-2xl sm:text-3xl">Here’s How <b>We Did It:</b></h2>
+
+        <div class="space-y-8">
+          {steps.map((s) => (
+            <article class="space-y-2.5">
+              <h3 class="text-xl text-primary">{s.title}</h3>
+              <p class="text-body text-[16px] leading-[1.8] m-0">{s.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <p class="pt-4 text-body text-[16px] leading-[1.8]">
+          Want to explore working with us? Fill out the form below and we’ll be in touch within 2 business days to schedule some time to chat. Cheers!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</BaseLayout>

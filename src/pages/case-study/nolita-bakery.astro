@@ -1,0 +1,211 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeafKicker from '../../components/LeafKicker.astro';
+import Button from '../../components/Button.astro';
+import ContactSection from '../../components/ContactSection.astro';
+
+import nolitaHero from '../../assets/trellis/nolita-img.jpg';
+import nolitaTraffic from '../../assets/trellis/nolita-bakery-traffic-1024x572.jpeg';
+
+const strategiesTop = [
+  {
+    titleHtml: '<b>Content &amp; on-page</b> depth',
+    body: 'Heavy focus on content and on-page optimization — building pages and copy that match how New Orleanians actually search for bakeries, cakes, and catering.',
+  },
+  {
+    titleHtml: 'Site coverage that earns <b>rankings</b>',
+    body: 'Expanded and refined site content so pastries, custom cakes, wedding cakes, catering, and the brand story each had a clear, optimized home.',
+  },
+  {
+    titleHtml: 'Press into <b>authority,</b>',
+    body: 'Built on Martha’s existing coverage to help earn and strengthen links from trusted local outlets including Nola.com, WGNO, and WWNO.',
+  },
+];
+
+const strategiesBottom = [
+  {
+    titleHtml: '<b>Local</b> commercial intent',
+    body: 'Targeted high-intent phrases that turn searchers into orders — not vanity rankings with no bakery case attached.',
+  },
+  {
+    titleHtml: 'Built to <b>keep growing</b>',
+    body: 'A content and SEO structure the team can keep feeding, so rankings and revenue compound instead of plateau. The goal wasn’t a short-term rank spike — it was durable visibility for a bakery that deserves to be found.',
+  },
+];
+---
+
+<BaseLayout
+  title="Nolita Bakery SEO Case Study - Trellis Marketing"
+  description="An SEO campaign that helped Mid-City's Nolita Bakery rank on page one for New Orleans bakery, wedding cakes, and dessert catering searches in 8 months."
+>
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-bg-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-bg-desktop.webp" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Exact Centered Dark Vine-Lattice Hero matching live_nolita_00.jpg -->
+  <section class="framed-outer">
+    <div class="framed-inner bg-primary-deep text-cream pt-36 sm:pt-44 pb-12 px-5 sm:px-12 flex flex-col justify-between min-h-[620px]">
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/hero-bg-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/hero-bg-desktop.webp"
+          width="1440"
+          height="900"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="hero-glide-1 my-auto py-8 max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+        <span class="font-display text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
+          SEO Case Study
+        </span>
+        <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[60px] leading-[1.1]">
+          Nolita <b>Bakery</b>
+        </h1>
+        <p class="font-sans text-cream text-base sm:text-[18px] leading-[1.8] max-w-[32em] mx-auto m-0">
+          An <span class="text-accent">SEO campaign</span> that helped a Mid-City bakery climb past decades-old competitors <span class="text-accent">— and fill the order books.</span>
+        </p>
+        <div class="pt-3">
+          <Button href="https://www.nolitanola.com/" external variant="emerald">
+            View Live Site
+          </Button>
+        </div>
+      </div>
+
+      <div class="w-full max-w-[1240px] mx-auto pt-8 flex items-center gap-4 sm:gap-6">
+        <span aria-hidden="true" class="flex-1 h-px bg-cream/20"></span>
+        <p class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.25em] text-cream text-center m-0 shrink-0">
+          Nolita Bakery • New Orleans, LA
+        </p>
+        <span aria-hidden="true" class="flex-1 h-px bg-cream/20"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Situation (Centered Editorial matching live_nolita_00 & 01) -->
+  <section class="py-16 md:py-24">
+    <div class="container-trellis max-w-[820px]">
+      <div class="text-center mb-8" data-reveal="up">
+        <LeafKicker text="The Situation" align="center" showLeaf={false} />
+        <h2 class="mt-4 text-primary heading-accent"><b>A bakery with heart</b> — and a market full of searchers</h2>
+      </div>
+      <div class="space-y-5 text-body text-[16px] leading-[1.8]" data-reveal="up">
+        <p class="m-0">
+          Martha Gilreath started Nolita Bakery as a pop-up in 2021. By 2024, the pastries, king cakes, and custom cakes had a following — and she was ready for the next step. Growth was real. Visibility in search still needed work.
+        </p>
+        <p class="m-0">
+          Nestled in Mid-City near Bayou St. John, Nolita is where New Orleans’ love for dessert shows up in butter, sugar, and Louisiana flavor: croissants, handcrafted cakes, wedding cakes, and event catering. Locals and visitors were already searching for bakeries, sweet treats, wedding cakes, and dessert catering. Capturing that demand with SEO was a no-brainer.
+        </p>
+        <p class="m-0">
+          The brand had the story, the product, and the press. What it needed was a search strategy strong enough to compete in one of the South’s hungriest food cities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Challenge (Full-bleed Warm Sand 2-Col Band matching live_nolita_01.jpg) -->
+  <section class="bg-sand py-20 md:py-24">
+    <div class="container-trellis">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-5" data-reveal="up">
+          <LeafKicker text="The Challenge" />
+          <h2 class="text-primary heading-accent">Decades-old bakeries. <b>Crowded SERPs.</b> No shortcuts.</h2>
+          <p class="text-body text-[15px] leading-[1.75] m-0">
+            Winning in New Orleans bakery search is not easy. The city is full of institutions that have owned local rankings for years — household names with deep history, dense citation profiles, and long-standing domain authority.
+          </p>
+          <p class="text-body text-[15px] leading-[1.75] m-0">
+            Nolita wasn’t starting from zero, but it also wasn’t going to out-spend or out-age those competitors overnight. Ranking for high-intent terms like bakery, wedding cakes, and dessert catering meant earning relevance the hard way: better content, tighter on-page SEO, and authoritative links that search engines (and customers) trust.
+          </p>
+          <p class="text-body text-[15px] leading-[1.75] m-0">
+            The opportunity was clear. So was the bar.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 cv-auto" data-reveal="zoom">
+          <div class="rounded-[18px] overflow-hidden shadow-[0_18px_46px_rgba(0,29,37,0.14)]">
+            <Picture
+              src={nolitaHero}
+              formats={['webp']}
+              widths={[480, 768, 1200]}
+              sizes="(max-width: 1024px) 92vw, 680px"
+              quality={76}
+              alt="Nolita Bakery in Mid-City New Orleans"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block trellis-photo-hover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Strategy (3 + 2 White Shadow Cards matching live_nolita_02.jpg) -->
+  <section class="py-20 md:py-28">
+    <div class="container-trellis max-w-[1140px]">
+      <div class="max-w-[820px] mx-auto text-center mb-14" data-reveal="up">
+        <LeafKicker text="Our Strategy" align="center" showLeaf={false} />
+        <h2 class="mt-4 text-primary heading-accent">Content-led <b>SEO</b> that compounds</h2>
+        <p class="mt-5 text-body text-[16px] leading-[1.75] text-left sm:text-center m-0">
+          <strong class="text-accent-dark font-bold">We ran a full SEO campaign</strong> — technical foundations, local signals, and ongoing optimization — with special emphasis on the levers most of Nolita’s competition underused.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 cv-auto-tall">
+        {strategiesTop.map((s) => (
+          <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.08)]" data-reveal="up">
+            <h3 class="text-xl text-primary heading-accent" set:html={s.titleHtml} />
+            <p class="mt-3.5 text-body text-sm md:text-[15px] leading-[1.7] m-0">{s.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-7 cv-auto-tall">
+        {strategiesBottom.map((s) => (
+          <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.08)]" data-reveal="up">
+            <h3 class="text-xl text-primary heading-accent" set:html={s.titleHtml} />
+            <p class="mt-3.5 text-body text-sm md:text-[15px] leading-[1.7] m-0">{s.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The Results (Warm Sand Band) -->
+  <section class="bg-sand py-20 md:py-24">
+    <div class="container-trellis max-w-[960px] space-y-6" data-reveal="up">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <LeafKicker text="The Results" align="center" showLeaf={false} />
+        <h2 class="text-primary heading-accent">First-page <b>rankings</b> in 8 months — and a <b>busier bakery</b></h2>
+        <p class="text-primary text-[16px] leading-[1.75] m-0">
+          Within eight months, Nolita ranked on the first page for competitive, high-intent searches including “new orleans bakery,” “wedding cakes new orleans,” and “dessert catering new orleans.” That visibility showed up where it matters most: Martha has solidified revenue, landed wholesale deals, and taken on more wedding cakes than any normal person probably should.
+        </p>
+      </div>
+      <div class="rounded-[16px] overflow-hidden bg-white p-3 shadow-[0_16px_42px_rgba(0,51,65,0.1)]">
+        <Picture
+          src={nolitaTraffic}
+          formats={['webp']}
+          widths={[480, 1024]}
+          sizes="(max-width: 960px) 92vw, 900px"
+          quality={78}
+          alt="Nolita Bakery organic search traffic growth chart over 8 months"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto block rounded-[10px]"
+        />
+      </div>
+    </div>
+  </section>
+
+  <ContactSection
+    headingHtml="Want <b>SEO</b> that fills more than vanity <b>metrics?</b>"
+    subtext="Want to explore working with us? Fill out the form below and we’ll be in touch within 2 business days to schedule some time to chat."
+  />
+</BaseLayout>

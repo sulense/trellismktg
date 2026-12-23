@@ -1,0 +1,732 @@
+@import "tailwindcss" source(none);
+@source "../components";
+@source "../layouts";
+@source "../pages";
+@source "../data";
+
+/* Self-hosted subsetted Latin WOFF2 fonts with metric-matched fallbacks for 0.000 CLS */
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+  src: url("/fonts/merriweather-300.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: italic;
+  font-weight: 300 400;
+  font-display: swap;
+  src: url("/fonts/merriweather-300-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url("/fonts/merriweather-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("/fonts/merriweather-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 109%;
+  ascent-override: 90%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/lato-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/lato-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 97%;
+  ascent-override: 98%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/josefin-sans-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Josefin Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue");
+  size-adjust: 96%;
+  ascent-override: 95%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  /* Exact Brand Palette from trellismktg.com Elementor Kit (post-485.css) */
+  --color-primary: #003341;
+  --color-primary-deep: #001D25;
+  --color-primary-mid: #0F4958;
+  --color-secondary: #227170;
+  --color-accent: #44B279;
+  --color-accent-heading: #26905A;
+  --color-accent-dark: #157045;
+  --color-badge-emerald: #1A7F50;
+  --color-cream: #FFFAED;
+  --color-cream-warm: #F9F3E2;
+  --color-sand: #EAE3D2;
+  --color-sand-border: #E2DAC5;
+  --color-gold: #FFE6A5;
+  --color-ice: #E6FAFF;
+  --color-bubble-ice: #E3F9FF;
+  --color-body: #003341CC;
+  --color-cream-muted: #FFFAEDCC;
+
+  /* Typography */
+  --font-serif: "Merriweather", "Merriweather Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Lato", "Lato Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Josefin Sans", "Josefin Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Radii & Shadows */
+  --radius-frame: 25px;
+  --radius-card: 20px;
+  --radius-input: 10px;
+  --radius-pill: 50px;
+  --shadow-btn: 0px 18px 42px 0px rgba(0, 0, 0, 0.2);
+  --shadow-input: 0px 15px 40px 0px rgba(0, 0, 0, 0.14);
+  --shadow-card: 0px 25px 80px 0px rgba(0, 0, 0, 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: clip;
+  }
+
+  @media (max-width: 1366px) {
+    html {
+      font-size: 16px;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-primary-deep);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--color-primary);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.35rem + 2.4vw, 3.33rem);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.05rem + 1.8vw, 2.67rem);
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1rem + 0.95vw, 2rem);
+    line-height: 1.2;
+  }
+
+  h4 {
+    font-size: clamp(1.125rem, 0.95rem + 0.55vw, 1.55rem);
+    line-height: 1.2;
+  }
+
+  a {
+    color: var(--color-secondary);
+    transition: color 250ms ease;
+  }
+
+  a:hover {
+    color: var(--color-primary);
+  }
+
+  /* Exact Trellis .elementor-heading-title b accent emphasis (vibrant emerald + WCAG AA calibrated!) */
+  .heading-accent b,
+  .heading-accent strong {
+    font-weight: inherit;
+    color: var(--color-accent-dark);
+  }
+
+  h1.heading-accent b,
+  h1.heading-accent strong,
+  h2.heading-accent b,
+  h2.heading-accent strong {
+    color: var(--color-accent-heading);
+  }
+
+  .heading-accent-dark b,
+  .heading-accent-dark strong {
+    font-weight: inherit;
+    color: var(--color-accent);
+  }
+
+  .badge-emerald {
+    background-color: var(--color-badge-emerald);
+    color: #FFFFFF;
+  }
+}
+
+/* Signature Trellis Container */
+.container-trellis {
+  width: 100%;
+  max-width: 1340px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.125rem);
+}
+
+/* Exact 15px desktop / 10px mobile outer cream frame */
+.framed-outer {
+  padding: 15px;
+}
+
+@media (max-width: 767px) {
+  .framed-outer {
+    padding: 10px;
+  }
+}
+
+.framed-inner {
+  position: relative;
+  border-radius: 25px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (max-width: 767px) {
+  .framed-inner {
+    border-radius: 15px;
+  }
+}
+
+/* Floating translucent pill header (#185c11c shrink-sticky-header) */
+.trellis-pill-nav {
+  background-color: rgba(255, 250, 237, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 100px;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.15);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
+    background-color 320ms ease;
+}
+
+.trellis-pill-nav.is-shrunk {
+  background-color: rgba(255, 250, 237, 0.95);
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.15);
+}
+
+/* Uppercase tracked Josefin Sans kicker */
+.kicker-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  line-height: 1.4;
+  font-size: 12px;
+}
+
+/* Exact Trellis Pill Buttons (.elementor-button) */
+.btn-trellis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  line-height: 1.4;
+  padding: 15px 30px;
+  border-radius: 50px;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.25);
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+@media (max-width: 767px) {
+  .btn-trellis {
+    font-size: 11px;
+    padding: 11px 22px;
+  }
+}
+
+.btn-trellis:hover {
+  transform: scale(1.05);
+}
+
+.btn-trellis:active {
+  transform: scale(0.95);
+  box-shadow: 0 10px 25px rgba(34, 113, 112, 0.32);
+}
+
+.btn-trellis-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-trellis-primary:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-cream);
+}
+
+.btn-trellis-accent {
+  background-color: var(--color-cream);
+  color: var(--color-primary-deep);
+}
+
+.btn-trellis-accent:hover {
+  background-color: var(--color-accent);
+  color: var(--color-primary-deep);
+}
+
+.btn-trellis-emerald {
+  background-color: var(--color-accent);
+  color: var(--color-primary-deep);
+}
+
+.btn-trellis-emerald:hover {
+  background-color: var(--color-cream);
+  color: var(--color-primary-deep);
+}
+
+.btn-trellis-sand {
+  background-color: var(--color-sand);
+  color: var(--color-primary);
+  box-shadow: 0 10px 28px rgba(0, 51, 65, 0.08);
+}
+
+.btn-trellis-sand:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-cream);
+}
+
+.btn-trellis-light {
+  background-color: var(--color-cream);
+  color: var(--color-primary);
+}
+
+.btn-trellis-light:hover {
+  background-color: var(--color-gold);
+  color: var(--color-primary-deep);
+}
+
+.btn-trellis-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  box-shadow: none;
+}
+
+.btn-trellis-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.btn-trellis-outline-light {
+  background-color: rgba(255, 250, 237, 0.1);
+  color: var(--color-cream);
+  border: 1.5px solid rgba(255, 250, 237, 0.45);
+  box-shadow: none;
+}
+
+.btn-trellis-outline-light:hover {
+  background-color: var(--color-cream);
+  color: var(--color-primary-deep);
+}
+
+/* Header pill button subtle inward scale matching #add1d9e & #c2ebf0d */
+.header-scale-hover {
+  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.header-scale-hover:hover {
+  transform: scale(0.95);
+}
+
+/* Exact Testimonial Speech Bubbles (matches .testimonial-bubble in post-485.css) */
+.testimonial-bubble-quote {
+  position: relative;
+  border-radius: 15px;
+  padding: 15px 25px;
+}
+
+.testimonial-bubble-quote::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  /* Mobile & Column default: bottom-left tail */
+  border-width: 15px 15px 0 0;
+  border-color: var(--bubble-bg, rgba(255, 255, 255, 0.85)) transparent transparent transparent;
+  bottom: -15px;
+  left: 25px;
+}
+
+@media (min-width: 768px) {
+  .testimonial-bubble-row .testimonial-bubble-quote::before {
+    /* Desktop row: left pointer tail */
+    border-width: 0 15px 15px 0;
+    border-color: transparent var(--bubble-bg, rgba(255, 255, 255, 0.85)) transparent transparent;
+    bottom: auto;
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* Exact Sticky Overlapping Card Stack (#5fcd462 .overlap-stack) */
+@media (min-width: 1024px) {
+  .overlap-card {
+    position: sticky;
+    min-height: 500px;
+  }
+  .overlap-card-1 {
+    top: 106px;
+    z-index: 1;
+  }
+  .overlap-card-2 {
+    top: 126px;
+    z-index: 2;
+  }
+  .overlap-card-3 {
+    top: 146px;
+    z-index: 3;
+  }
+}
+
+/* Card photo hover fade matching opacity: 0.9 -> 1 over 1s */
+.trellis-photo-hover {
+  opacity: 0.92;
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .trellis-photo-hover,
+.trellis-photo-hover:hover {
+  opacity: 1;
+  transform: scale(1.025);
+}
+
+/* Exact Footer portSliderLine sliding underline hover effect (#3d4a746) */
+@keyframes portSliderLine {
+  0% {
+    transform-origin: right;
+    transform: scaleX(1);
+  }
+  49% {
+    transform-origin: right;
+    transform: scaleX(0);
+  }
+  50% {
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  100% {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+}
+
+.footer-slide-link {
+  position: relative;
+  display: inline-block;
+}
+
+.footer-slide-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: rgba(0, 51, 65, 0.35);
+  transform-origin: left;
+  transition: background-color 250ms ease;
+}
+
+a:hover > .footer-slide-link::after {
+  background-color: var(--color-secondary);
+  animation: portSliderLine 0.45s cubic-bezier(0.15, 0.75, 0.5, 1) forwards;
+}
+
+/* Accessible FAQ Accordion (<details>) matching white 15px cards inside #EAE3D2 tray */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item[open] .faq-plus-v {
+  transform: scaleY(0);
+}
+
+/* Hero gentle GPU glide (opacity stays 1 so LCP is instant!) */
+@keyframes heroGlideUp {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-glide-1 {
+  animation: heroGlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-glide-2 {
+  animation: heroGlideUp 440ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+.hero-glide-3 {
+  animation: heroGlideUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+/* Below-the-fold scroll reveals (added lazily ONLY to offscreen elements via async IO — 0 reflow, 0 GPU layer storm) */
+[data-reveal] {
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal="up"].reveal-pending {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+[data-reveal="zoom"].reveal-pending {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+[data-reveal="left"].reveal-pending {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+/* Performance: skip offscreen initial layout strictly on non-interactive pure-content subtrees */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.cv-auto-tall {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+@media (max-width: 1023px) {
+  .cv-auto-mobile {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
+  }
+}
+
+/* Infinite smooth logo marquee */
+@keyframes trellis-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: trellis-marquee 38s linear infinite;
+  animation-play-state: paused;
+}
+
+.marquee-track.is-running {
+  animation-play-state: running;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-glide-1,
+  .hero-glide-2,
+  .hero-glide-3,
+  .marquee-track {
+    animation: none !important;
+  }
+  .marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+  [data-reveal].reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-trellis:hover,
+  .btn-trellis:active,
+  .header-scale-hover:hover {
+    transform: none;
+  }
+}
+
+/* Clean Blog / Case Study Prose Styling */
+.prose-trellis {
+  color: var(--color-body);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.prose-trellis > * + * {
+  margin-top: 1.35rem;
+}
+
+.prose-trellis h2 {
+  font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  color: var(--color-primary);
+}
+
+.prose-trellis h3 {
+  font-size: clamp(1.2rem, 1rem + 0.65vw, 1.55rem);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+  color: var(--color-primary);
+}
+
+.prose-trellis h4 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  color: var(--color-primary);
+}
+
+.prose-trellis ul,
+.prose-trellis ol {
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.prose-trellis ul {
+  list-style-type: disc;
+}
+
+.prose-trellis ol {
+  list-style-type: decimal;
+}
+
+.prose-trellis li::marker {
+  color: var(--color-secondary);
+}
+
+.prose-trellis a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+.prose-trellis a:hover {
+  color: var(--color-primary);
+}
+
+.prose-trellis blockquote {
+  border-left: 4px solid var(--color-secondary);
+  background: var(--color-cream-warm);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 15px 15px 0;
+  font-family: var(--font-serif);
+  color: var(--color-primary);
+}
+
+.prose-trellis img {
+  border-radius: 16px;
+  max-width: 100%;
+  height: auto;
+  margin-block: 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.prose-trellis strong {
+  color: var(--color-primary);
+}
+
+.prose-trellis table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.prose-trellis th,
+.prose-trellis td {
+  border: 1px solid var(--color-sand-border);
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.prose-trellis th {
+  background: var(--color-cream-warm);
+  color: var(--color-primary);
+  font-weight: 700;
+}
