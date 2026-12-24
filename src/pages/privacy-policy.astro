@@ -9,21 +9,24 @@ import { SITE } from '../data/site';
   description="Privacy Policy for Trellis Marketing (trellismktg.com), explaining how we handle contact form inquiries and protect visitor privacy."
 >
   <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream pt-32 sm:pt-36 pb-14 md:pb-20">
+    <div
+      class="framed-inner text-cream pt-32 sm:pt-36 pb-14 md:pb-20"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
       <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
         <img
-          src="/media/hero/hero-lattice-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/about-lattice-overlay-desktop.avif"
+          width="1600"
+          height="1066"
           alt=""
           aria-hidden="true"
           loading="eager"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay z-0 pointer-events-none select-none"
         />
       </picture>
-      <div class="container-trellis max-w-3xl">
+      <div class="relative z-10 container-trellis max-w-3xl">
         <LeafKicker text="Legal" tone="dark" />
         <h1 class="mt-4 hero-glide-1 text-cream heading-accent-dark">Privacy <b>Policy</b></h1>
         <p class="mt-4 hero-glide-2 text-cream-muted text-sm m-0">

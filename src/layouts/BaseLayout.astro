@@ -119,7 +119,7 @@ const localBusinessSchema = {
         motionArmed = true;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        // Zero-reflow below-the-fold scroll reveals using async IntersectionObserver geometry
+        // Exact live Elementor scroll reveals: visibility:hidden (zero pre-transform shift) + rootMargin 0px, threshold 0
         const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
         if (els.length && 'IntersectionObserver' in window) {
           const seen = new WeakSet<Element>();
@@ -138,11 +138,12 @@ const localBusinessSchema = {
                 }
                 if (entry.isIntersecting) {
                   target.classList.remove('reveal-pending');
+                  target.classList.add('reveal-in');
                   io.unobserve(target);
                 }
               });
             },
-            { rootMargin: '0px 0px -30px 0px', threshold: 0.05 }
+            { rootMargin: '0px', threshold: 0 }
           );
           els.forEach((el) => io.observe(el));
         }
@@ -177,11 +178,17 @@ const localBusinessSchema = {
         }
       };
 
-      // Arm scroll-reveal & parallax on first user interaction so initial paint has 0ms main-thread overhead
+      // Arm scroll-reveal on first scroll/interaction (zero initial TBT/layout cost on mobile)
       const armOnInteract = () => initMotion();
-      window.addEventListener('scroll', armOnInteract, { once: true, passive: true });
-      window.addEventListener('wheel', armOnInteract, { once: true, passive: true });
-      window.addEventListener('touchstart', armOnInteract, { once: true, passive: true });
+      if (window.scrollY > 0) {
+        initMotion();
+      } else {
+        window.addEventListener('scroll', armOnInteract, { once: true, passive: true });
+        window.addEventListener('wheel', armOnInteract, { once: true, passive: true });
+        window.addEventListener('touchstart', armOnInteract, { once: true, passive: true });
+        window.addEventListener('pointerdown', armOnInteract, { once: true, passive: true });
+        window.addEventListener('keydown', armOnInteract, { once: true, passive: true });
+      }
     </script>
   </body>
 </html>

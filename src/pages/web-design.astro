@@ -446,7 +446,7 @@ const webFaqs: FaqItem[] = [
 
   <!-- Exact 5-Col Asymmetric Bento Resources Section (#e1b8237 -> #777cdd4: Featured Dark Frosted Card + 4 White Cards) -->
   {webDesignPosts.length > 0 && (
-    <section class="py-[50px] lg:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]">
+    <section class="py-[50px] lg:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px] cv-auto-mobile">
       <div class="max-w-[400px] sm:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1400px] mx-auto">
         <div class="max-w-[250px] md:max-w-none mx-auto text-center mb-[25px] md:mb-[50px] cv-auto" data-reveal="up">
           <LeafKicker text="Resources" align="center" showLeaf={false} />
@@ -555,7 +555,7 @@ const webFaqs: FaqItem[] = [
                 <div class="mt-[5px]">
                   <a
                     href={`/${post.id}/`}
-                    class="inline-flex items-center gap-[5px] py-1 font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent hover:text-primary no-underline transition-colors"
+                    class="inline-flex items-center gap-[5px] py-1 font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent-dark hover:text-primary no-underline transition-colors"
                   >
                     read more<span class="sr-only">: {post.data.title}</span> <span aria-hidden="true">»</span>
                   </a>
@@ -568,7 +568,7 @@ const webFaqs: FaqItem[] = [
         <!-- Centered Bottom Blog Prompt (#c3c48ee + #0f56fc6) -->
         <div class="mt-[50px] text-center flex flex-col items-center gap-[25px]" data-reveal="up">
           <p class="m-0 font-sans text-[16px] desk:text-[18px] leading-[1.6] text-primary">
-            <strong class="font-bold text-accent">Go even deeper</strong> with practical insights on web design.
+            <strong class="font-bold text-accent-dark">Go even deeper</strong> with practical insights on web design.
           </p>
           <div>
             <Button href="/blog/" variant="primary" class="!text-[11px] md:!text-[12px] desk:!text-[14px]">

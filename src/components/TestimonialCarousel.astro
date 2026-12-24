@@ -28,7 +28,7 @@ const slides = [
 ---
 
 <!-- Exact warm sand sunlit window-shadow framed 25px card (#adb7ee9 -> #86bc332 -> #6e9e568 -> #c9087dd) -->
-<section id={id} class="framed-outer">
+<section id={id} class="framed-outer cv-auto-mobile">
   <div class="framed-inner bg-sand text-primary py-[50px] md:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px]">
     <picture>
       <source media="(max-width: 768px)" srcset="/media/hero/sand-window-mobile.webp" type="image/webp" />
@@ -108,24 +108,22 @@ const slides = [
       </div>
     </div>
 
-    <!-- Centered Minimal Pagination Dots (exact live 25px spacing + WCAG 24x44px hit targets) -->
-    <div class="mt-[15px] flex items-center justify-center" data-carousel-dots>
+    <!-- Centered Minimal Pagination Dots (exact live Swiper 6px bullets with 4px side margins = 14px center-to-center) -->
+    <div class="mt-[25px] flex items-center justify-center gap-[8px]" data-carousel-dots>
       {testimonials.map((_, i) => (
-        <button
-          type="button"
+        <span
           data-dot-index={i}
-          aria-label={`View testimonial ${i + 1}`}
-          aria-current={i === 0 ? 'true' : undefined}
-          class="w-6 h-11 flex items-center justify-center bg-transparent border-0 p-0 cursor-pointer group"
+          title={`Slide ${i + 1}`}
+          class="inline-flex items-center justify-center p-[2px] cursor-pointer group rounded-full"
         >
           <span
             data-dot-pill
             class:list={[
-              'block h-[7px] rounded-full transition-all duration-300',
-              i === 0 ? 'bg-primary w-[7px] scale-110' : 'bg-primary/25 w-[7px] group-hover:bg-primary/60',
+              'block w-[6px] h-[6px] rounded-full transition-all duration-300',
+              i === 0 ? 'bg-primary scale-110' : 'bg-primary/25 group-hover:bg-primary/60',
             ]}
           />
-        </button>
+        </span>
       ))}
     </div>
   </div>
@@ -189,7 +187,7 @@ const slides = [
 
       const track = stage.querySelector<HTMLElement>('[data-carousel-track]');
       const section = stage.closest('section');
-      const dots = Array.from(section?.querySelectorAll<HTMLButtonElement>('[data-dot-index]') || []);
+      const dots = Array.from(section?.querySelectorAll<HTMLElement>('[data-dot-index]') || []);
       const count = Number(stage.dataset.count || 7);
       if (!track || count < 2) return;
 
@@ -209,8 +207,6 @@ const slides = [
         dots.forEach((d, i) => {
           const pill = d.querySelector<HTMLElement>('[data-dot-pill]');
           const isCurrent = i === active;
-          if (isCurrent) d.setAttribute('aria-current', 'true');
-          else d.removeAttribute('aria-current');
           if (!pill) return;
           pill.classList.toggle('bg-primary', isCurrent);
           pill.classList.toggle('scale-110', isCurrent);
@@ -259,6 +255,13 @@ const slides = [
         dot.addEventListener('click', () => {
           goTo(LEAD + i);
           resetAutoplay();
+        });
+        dot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            goTo(LEAD + i);
+            resetAutoplay();
+          }
         });
       });
 

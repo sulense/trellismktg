@@ -17,6 +17,7 @@ export interface Props {
   ctaText?: string;
   ctaHref?: string;
   ctaButtonText?: string;
+  sectionClass?: string;
   emitSchema?: boolean;
   id?: string;
 }
@@ -29,6 +30,7 @@ const {
   ctaText = 'Still have questions? Get in touch.',
   ctaHref = '#start',
   ctaButtonText = '',
+  sectionClass = 'py-[75px] md:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]',
   emitSchema = true,
   id,
 } = Astro.props;
@@ -50,8 +52,8 @@ const hasSplitCta = ctaText.includes('?');
 const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
 ---
 
-<!-- Exact centered FAQ section (#fe70b12 -> #77ac17c -> #eebba36: 800px desktop / 700px laptop, exclusive single-open 300ms accordion) -->
-<section id={id} class="py-[75px] md:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]">
+<!-- Exact centered FAQ section (#fe70b12 -> #77ac17c -> #eebba36: 800px desktop / 700px laptop, exclusive single-open smooth accordion) -->
+<section id={id} class={`${sectionClass} cv-auto-mobile`}>
   {emitSchema && <JsonLd data={faqSchema} />}
   <div class="max-w-[400px] sm:max-w-[600px] lg:max-w-[700px] desk:max-w-[800px] mx-auto">
     <div class="text-center max-w-[350px] md:max-w-[650px] lg:max-w-none mx-auto mb-[25px] md:mb-[35px] cv-auto" data-reveal="up">
@@ -90,17 +92,20 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
             class="faq-item group rounded-[15px] bg-white overflow-hidden"
             open={idx === 0}
           >
-            <summary class="flex items-center justify-between gap-4 p-[20px] md:p-[25px] text-left focus-visible:outline-accent">
-              <h3 class="text-[16px] desk:text-[18px] font-serif font-semibold text-primary group-open:text-accent-dark transition-colors duration-300 leading-[1.4] tracking-[-0.025em]">
+            <summary
+              class="flex items-center justify-between gap-4 p-[20px] md:p-[25px] text-left focus-visible:outline-accent"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <h3 class="text-[16px] desk:text-[18px] font-serif font-semibold text-primary group-open:text-accent-dark transition-colors duration-500 leading-[1.4] tracking-[-0.025em]">
                 {item.question}
               </h3>
               <span
                 aria-hidden="true"
-                class="shrink-0 w-5 h-5 text-primary group-open:text-accent-dark flex items-center justify-center transition-colors duration-300"
+                class="shrink-0 w-5 h-5 text-primary group-open:text-accent-dark flex items-center justify-center transition-colors duration-500"
               >
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                   <path d="M1.5 6h9" />
-                  <path d="M6 1.5v9" class="faq-plus-v origin-center transition-transform duration-300" />
+                  <path d="M6 1.5v9" class="faq-plus-v origin-center transition-transform duration-500" />
                 </svg>
               </span>
             </summary>
@@ -116,25 +121,29 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
       </div>
     </div>
 
-    <div class="mt-[25px] text-center flex flex-col items-center gap-[18px]" data-reveal="up" data-reveal-delay="100">
-      <p class="m-0 text-primary font-sans text-[16px] desk:text-[18px] leading-[1.6]">
-        {hasSplitCta ? (
-          <Fragment>
-            <strong class="font-bold text-accent-dark">{ctaLead}?</strong>{' '}
-            <a href={ctaHref} class="text-primary hover:text-secondary no-underline transition-colors">{ctaRest.trim()}</a>
-          </Fragment>
-        ) : (
-          <a href={ctaHref} class="font-bold text-secondary hover:text-primary no-underline">{ctaText}</a>
+    {(ctaText || ctaButtonText) && (
+      <div class="mt-[25px] text-center flex flex-col items-center gap-[18px]" data-reveal="up" data-reveal-delay="100">
+        {ctaText && (
+          <p class="m-0 text-primary font-sans text-[16px] desk:text-[18px] leading-[1.6]">
+            {hasSplitCta ? (
+              <Fragment>
+                <strong class="font-bold text-accent-dark">{ctaLead}?</strong>{' '}
+                <a href={ctaHref} class="text-primary hover:text-secondary no-underline transition-colors">{ctaRest.trim()}</a>
+              </Fragment>
+            ) : (
+              <a href={ctaHref} class="font-bold text-secondary hover:text-primary no-underline">{ctaText}</a>
+            )}
+          </p>
         )}
-      </p>
-      {ctaButtonText && (
-        <div>
-          <Button href={ctaHref} variant="primary" class="!text-[11px] md:!text-[12px] desk:!text-[13px]">
-            {ctaButtonText}
-          </Button>
-        </div>
-      )}
-    </div>
+        {ctaButtonText && (
+          <div>
+            <Button href={ctaHref} variant="primary" class="!text-[11px] md:!text-[12px] desk:!text-[13px]">
+              {ctaButtonText}
+            </Button>
+          </div>
+        )}
+      </div>
+    )}
   </div>
 </section>
 
@@ -162,6 +171,7 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
 
         const close = () => {
           if (!details.open && state !== 'opening') return;
+          summary.setAttribute('aria-expanded', 'false');
           if (reducedMotion) {
             details.open = false;
             return;
@@ -173,9 +183,9 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
           const endH = `${summary.offsetHeight}px`;
           anim = details.animate(
             { height: [startH, endH] },
-            { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            { duration: 480, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
           );
-          content.animate({ opacity: [1, 0] }, { duration: 220, easing: 'ease-out' });
+          content.animate({ opacity: [1, 0], transform: ['translateY(0)', 'translateY(-4px)'] }, { duration: 340, easing: 'ease-out' });
           anim.onfinish = () => {
             details.open = false;
             details.style.height = '';
@@ -190,6 +200,7 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
 
         const open = () => {
           if (details.open && state !== 'closing') return;
+          summary.setAttribute('aria-expanded', 'true');
           if (reducedMotion) {
             details.open = true;
             return;
@@ -204,11 +215,11 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
             const endH = `${summary.offsetHeight + content.offsetHeight}px`;
             anim = details.animate(
               { height: [startH, endH] },
-              { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+              { duration: 550, easing: 'cubic-bezier(0.37, 0, 0.22, 1)' }
             );
             content.animate(
               { opacity: [0, 1], transform: ['translateY(-6px)', 'translateY(0)'] },
-              { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+              { duration: 500, easing: 'cubic-bezier(0.37, 0, 0.22, 1)' }
             );
             anim.onfinish = () => {
               details.open = true;
@@ -254,7 +265,8 @@ const [ctaLead, ctaRest] = hasSplitCta ? ctaText.split('?') : ['', ctaText];
     faqInit = true;
     initFaqAccordions();
   };
-  window.addEventListener('scroll', armFaq, { once: true, passive: true });
   window.addEventListener('pointerdown', armFaq, { once: true, passive: true, capture: true });
+  window.addEventListener('touchstart', armFaq, { once: true, passive: true, capture: true });
   window.addEventListener('keydown', armFaq, { once: true, passive: true, capture: true });
+  window.addEventListener('focusin', armFaq, { once: true, passive: true, capture: true });
 </script>

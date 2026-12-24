@@ -37,29 +37,32 @@ const steps = [
   description="How Trellis Marketing helped 504 Real Estate Media & Photography go from zero rankings to #1 across New Orleans in the Google Map Pack and organic search."
 >
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-lattice-mobile.webp" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-lattice-desktop.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/about-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" href="/media/hero/about-lattice-overlay-desktop.avif" fetchpriority="high" />
   </Fragment>
 
   <!-- Exact Dark Geometric Lattice 2-Col Hero matching live_504_00.jpg -->
   <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+    <div
+      class="framed-inner text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
       <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
         <img
-          src="/media/hero/hero-lattice-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/about-lattice-overlay-desktop.avif"
+          width="1600"
+          height="1066"
           alt=""
           aria-hidden="true"
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay z-0 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="container-trellis">
+      <div class="relative z-10 container-trellis">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div class="lg:col-span-6 hero-glide-1">
             <h1 class="text-cream text-4xl sm:text-5xl lg:text-[54px] leading-[1.12]">

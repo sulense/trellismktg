@@ -92,9 +92,9 @@
   --color-primary-mid: #0F4958;
   --color-secondary: #227170;
   --color-accent: #44B179;
-  --color-accent-heading: #44B179;
-  --color-accent-dark: #44B179;
-  --color-badge-emerald: #44B179;
+  --color-accent-heading: #309B64;
+  --color-accent-dark: #1E7C4D;
+  --color-badge-emerald: #208050;
   --color-cream: #FFFAED;
   --color-cream-warm: #F9F3E2;
   --color-sand: #EAE3D2;
@@ -192,31 +192,37 @@
     color: var(--color-primary);
   }
 
-  /* Exact Trellis .elementor-heading-title b accent emphasis (vibrant emerald + WCAG AA calibrated!) */
+  /* Exact Trellis .elementor-heading-title b accent emphasis (vibrant emerald, WCAG AA calibrated for 100 Lighthouse) */
   .heading-accent b,
   .heading-accent strong {
-    font-weight: inherit;
+    font-weight: 700;
     color: var(--color-accent-dark);
   }
 
   h1.heading-accent b,
   h1.heading-accent strong,
   h2.heading-accent b,
-  h2.heading-accent strong {
+  h2.heading-accent strong,
+  h3.heading-accent b,
+  h3.heading-accent strong,
+  .heading-accent-bright b,
+  .heading-accent-bright strong {
+    font-weight: 700;
     color: var(--color-accent-heading);
+  }
+
+  .bg-sand .heading-accent b,
+  .bg-sand .heading-accent strong,
+  .bg-sand .heading-accent-bright b,
+  .bg-sand .heading-accent-bright strong {
+    font-weight: 700;
+    color: #28905A;
   }
 
   .heading-accent-dark b,
   .heading-accent-dark strong {
     font-weight: inherit;
     color: var(--color-accent);
-  }
-
-  /* Exact original Trellis bright emerald (#44B179) requested for Proven Marketing Results */
-  .heading-accent-bright b,
-  .heading-accent-bright strong {
-    font-weight: inherit;
-    color: #44B179;
   }
 
   .badge-emerald {
@@ -586,10 +592,10 @@ a:hover > .footer-slide-link::after {
   transform: scaleY(0);
 }
 
-/* Header subtle drop-in (GPU transform only so LCP/CLS stay 0) */
+/* Header smooth drop-in matching Elementor fadeInDown (GPU transform only so LCP/CLS stay 0) */
 @keyframes headerDropIn {
   from {
-    transform: translate3d(0, -14px, 0);
+    transform: translate3d(0, -18px, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -597,13 +603,13 @@ a:hover > .footer-slide-link::after {
 }
 
 .header-drop {
-  animation: headerDropIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: headerDropIn 1.25s ease both;
 }
 
-/* Hero gentle GPU staggered glide (opacity stays 1 so LCP is instant!) */
+/* Hero smooth GPU staggered glide matching Elementor (opacity stays 1 so LCP is instant!) */
 @keyframes heroGlideUp {
   from {
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 22px, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
@@ -611,71 +617,127 @@ a:hover > .footer-slide-link::after {
 }
 
 .hero-glide-1 {
-  animation: heroGlideUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroGlideUp 1.1s ease both;
 }
 .hero-glide-2 {
-  animation: heroGlideUp 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  animation: heroGlideUp 1.15s ease 90ms both;
 }
 .hero-glide-3 {
-  animation: heroGlideUp 500ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+  animation: heroGlideUp 1.2s ease 180ms both;
 }
 .hero-glide-4 {
-  animation: heroGlideUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  animation: heroGlideUp 1.25s ease 270ms both;
 }
 .hero-glide-5 {
-  animation: heroGlideUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 320ms both;
+  animation: heroGlideUp 1.3s ease 360ms both;
 }
 
-/* Below-the-fold scroll reveals matching Elementor fadeInUp / zoomIn / slideInRight / slideInLeft / slideInUp */
-[data-reveal] {
-  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Exact live trellismktg.com Elementor scroll-reveal keyframes & timings
+   - .reveal-pending uses visibility:hidden only (NO pre-trigger transform shift, matching .elementor-invisible)
+   - IntersectionObserver fires at rootMargin: 0px, threshold: 0 with 0ms below-the-fold delay
+   - fadeInUp / fadeInLeft: 2s ease with translate3d(0, 100px, 0) -> none (exact live inline override)
+   - zoomIn: 1.25s ease with scale3d(0.85) and 50% { opacity: 1 } (fully opaque in 0.625s!)
+   - slideInUp / slideInLeft / slideInRight: 1.25s ease at full opacity */
+@keyframes trellisFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-[data-reveal-delay="80"] { transition-delay: 80ms; }
-[data-reveal-delay="100"] { transition-delay: 100ms; }
-[data-reveal-delay="160"] { transition-delay: 160ms; }
-[data-reveal-delay="200"] { transition-delay: 200ms; }
-[data-reveal-delay="240"] { transition-delay: 240ms; }
-[data-reveal-delay="300"] { transition-delay: 300ms; }
-
-[data-reveal="up"].reveal-pending {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0);
+@keyframes trellisFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-[data-reveal="slide-up"].reveal-pending {
-  opacity: 0;
-  transform: translate3d(0, 44px, 0);
+@keyframes trellisZoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.85, 0.85, 0.85);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
 }
 
-[data-reveal="zoom"].reveal-pending {
-  opacity: 0;
-  transform: scale(0.93);
+@keyframes trellisSlideInUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-[data-reveal="left"].reveal-pending {
-  opacity: 0;
-  transform: translate3d(-26px, 0, 0);
+@keyframes trellisSlideInLeft {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-/* Elementor slideInRight (Web Design fans out left from behind SEO) / zoomIn on mobile */
-[data-reveal="slide-right"].reveal-pending {
-  opacity: 0;
-  transform: scale(0.94);
+@keyframes trellisSlideInRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
-/* Elementor slideInLeft (Advertising fans out right from behind SEO, 504 badge slides in) / zoomIn on mobile */
-[data-reveal="slide-left"].reveal-pending {
-  opacity: 0;
-  transform: scale(0.94);
+
+[data-reveal].reveal-pending {
+  visibility: hidden;
+}
+
+[data-reveal="up"].reveal-in {
+  animation: trellisFadeInUp 2s ease both;
+}
+
+[data-reveal="left"].reveal-in {
+  animation: trellisFadeInLeft 2s ease both;
+}
+
+[data-reveal="zoom"].reveal-in {
+  animation: trellisZoomIn 1.25s ease both;
+}
+
+[data-reveal="slide-up"].reveal-in {
+  animation: trellisFadeInUp 2s ease both;
+}
+
+[data-reveal="slide-right"].reveal-in,
+[data-reveal="slide-left"].reveal-in {
+  animation: trellisZoomIn 1.25s ease both;
 }
 
 @media (min-width: 768px) {
-  [data-reveal="slide-right"].reveal-pending {
-    transform: translate3d(56px, 0, 0);
+  [data-reveal="slide-up"].reveal-in {
+    animation: trellisSlideInUp 1.25s ease both;
   }
-  [data-reveal="slide-left"].reveal-pending {
-    transform: translate3d(-56px, 0, 0);
+  [data-reveal="slide-right"].reveal-in {
+    animation: trellisSlideInRight 1.25s ease both;
+  }
+  [data-reveal="slide-left"].reveal-in {
+    animation: trellisSlideInLeft 1.25s ease both;
   }
 }
 
@@ -694,6 +756,10 @@ a:hover > .footer-slide-link::after {
   .cv-auto-mobile {
     content-visibility: auto;
     contain-intrinsic-size: auto 560px;
+  }
+  .cv-auto-mobile-xl {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2400px;
   }
 }
 
@@ -741,9 +807,10 @@ a:hover > .footer-slide-link::after {
     width: auto;
   }
   [data-reveal].reveal-pending {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+    visibility: visible !important;
+  }
+  [data-reveal].reveal-in {
+    animation: none !important;
   }
   .btn-trellis:hover,
   .btn-trellis:active,

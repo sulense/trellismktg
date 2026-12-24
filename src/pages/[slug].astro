@@ -83,21 +83,24 @@ const breadcrumbSchema = {
   )}
   <article>
     <header class="framed-outer">
-      <div class="framed-inner bg-primary-deep text-cream pt-32 sm:pt-36 pb-14 md:pb-20">
+      <div
+        class="framed-inner text-cream pt-32 sm:pt-36 pb-14 md:pb-20"
+        style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+      >
         <picture>
-          <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+          <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
           <img
-            src="/media/hero/hero-lattice-desktop.webp"
-            width="1440"
-            height="900"
+            src="/media/hero/about-lattice-overlay-desktop.avif"
+            width="1600"
+            height="1066"
             alt=""
             aria-hidden="true"
             loading="eager"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+            class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay z-0 pointer-events-none select-none"
           />
         </picture>
-        <div class="container-trellis max-w-4xl">
+        <div class="relative z-10 container-trellis max-w-4xl">
           <nav aria-label="Breadcrumb" class="mb-4">
             <ol class="flex flex-wrap items-center gap-2 text-xs font-display font-bold uppercase tracking-[0.18em] m-0 p-0 list-none text-cream-muted">
               <li><a href="/" class="inline-flex items-center min-h-[40px] py-1 text-accent hover:text-cream no-underline">Home</a></li>
@@ -145,14 +148,14 @@ const breadcrumbSchema = {
         </figure>
       )}
 
-      <div class="prose-trellis">
+      <div class="prose-trellis cv-auto-mobile">
         <Content />
       </div>
     </div>
   </article>
 
   <!-- Related Articles -->
-  <section class="py-16 bg-cream-warm/70 border-t border-sand">
+  <section class="py-16 bg-cream-warm/70 border-t border-sand cv-auto-mobile">
     <div class="container-trellis">
       <div class="flex items-end justify-between gap-4 mb-10" data-reveal="up">
         <div>

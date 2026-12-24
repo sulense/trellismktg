@@ -2,6 +2,9 @@
 import { SITE } from '../data/site';
 
 const year = new Date().getFullYear();
+const currentPath = Astro.url.pathname;
+const pagesWithoutStart = new Set(['/blog/', '/our-case-studies/', '/google-algorithm-updates/', '/privacy-policy/', '/404', '/404/', '/404.html']);
+const contactHref = pagesWithoutStart.has(currentPath) ? '/#start' : '#start';
 
 const colOne = [
   { label: 'Home', href: '/' },
@@ -16,13 +19,14 @@ const colTwo = [
 ];
 ---
 
-<!-- Exact boxed footer (#4febac30): centered 1240px desktop / 800px tablet / 400px mobile container, 60%/40% desktop split -->
-<footer class="bg-cream px-[20px] sm:px-[25px] desk:px-[50px] py-[25px] desk:py-[50px] mb-[25px]">
-  <div class="max-w-[400px] md:max-w-[800px] lg:max-w-[1140px] desk:max-w-[1240px] mx-auto flex flex-col md:flex-row items-center md:items-start justify-between gap-[20px] md:gap-0">
-    <!-- Left (#105717f: 60% desktop / 50% tablet) -->
-    <div class="p-[10px] w-full md:w-[50%] lg:w-[60%] flex flex-col items-center md:items-start text-center md:text-left" data-reveal="up">
-      <div class="p-[10px] flex flex-col items-center md:items-start">
-        <a href="/" aria-label="Trellis Marketing — Home" class="inline-block">
+<!-- Exact live Elementor Footer (#4febac30, post-497.css): 1340px boxed desktop / 800px tablet / 400px mobile, 60%/40% split -->
+<footer class="bg-cream px-[20px] md:px-[25px] lg:px-[50px] py-[25px] lg:py-[50px] mb-0 md:mb-[25px] cv-auto-mobile">
+  <div class="max-w-[400px] md:max-w-[800px] lg:max-w-[1340px] mx-auto flex flex-col md:flex-row items-center md:items-stretch justify-between gap-[20px] md:gap-0">
+    <!-- Left (#105717f: 60% desktop / 50% tablet, gap 25px) -->
+    <div class="p-[10px] w-full md:w-[50%] lg:w-[60%] flex flex-col items-center md:items-start text-center md:text-left gap-[25px]" data-reveal="up">
+      <!-- Inner brand + info + CTA (#0870b6e: default Elementor 20px flex gap) -->
+      <div class="p-[10px] w-full flex flex-col items-center md:items-start gap-[20px]">
+        <a href="/" aria-label="Trellis Marketing — Home" class="inline-block leading-none">
           <img
             src="/brand/trellis.svg"
             alt="Trellis Marketing"
@@ -30,37 +34,43 @@ const colTwo = [
             height="37"
             loading="lazy"
             decoding="async"
-            class="w-[175px] h-[37px] object-contain block"
+            class="w-[150px] desk:w-[175px] h-auto object-contain block"
           />
         </a>
 
-        <p class="mt-[34px] font-display text-[9px] md:text-[11px] desk:text-[12px] leading-none font-bold uppercase tracking-[0.25em] text-primary m-0">
+        <p class="max-w-[250px] md:max-w-[300px] lg:max-w-none font-display text-[9px] md:text-[10px] lg:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-primary m-0">
           Marketing Agency Based In New Orleans
         </p>
 
-        <address class="not-italic mt-[26px] flex flex-col items-center md:items-start gap-[15px]">
+        <address class="not-italic flex flex-col items-center md:items-start gap-[15px]">
           <a
             href={SITE.address.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-serif text-[16px] leading-[1.2] font-normal text-primary hover:text-secondary no-underline transition-colors"
+            class="block py-[4px] -my-[4px] font-serif text-[14px] desk:text-[16px] leading-[1.2] tracking-[-0.025em] font-normal text-primary hover:text-secondary no-underline transition-colors"
           >
             {SITE.address.full}
           </a>
           <a
             href={SITE.phoneHref}
-            class="font-serif text-[16px] leading-[1.2] font-normal text-primary hover:text-secondary no-underline transition-colors"
+            class="block py-[4px] -my-[4px] font-serif text-[14px] desk:text-[16px] leading-[1.2] tracking-[-0.025em] font-normal text-primary hover:text-secondary no-underline transition-colors"
           >
             {SITE.phone}
           </a>
         </address>
 
-        <a href="#start" class="mt-[31px] btn-trellis btn-trellis-primary !text-[10px] md:!text-[12px]">
-          Contact Us
-        </a>
+        <div class="mt-0 md:mt-[10px]">
+          <a
+            href={contactHref}
+            class="inline-flex items-center justify-center rounded-full bg-primary hover:bg-secondary text-white font-display text-[10px] lg:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] px-[20px] py-[8px] md:px-[25px] md:py-[15px] desk:px-[30px] shadow-[0_25px_100px_0_rgba(0,0,0,0.25)] no-underline transition-[background-color,transform] duration-200 hover:scale-105"
+          >
+            <span style="text-box-trim: trim-both; padding-block-start: 0.2em;">Contact Us</span>
+          </a>
+        </div>
       </div>
 
-      <div class="px-[10px] pt-[35px] pb-[10px] flex flex-wrap items-center justify-center md:justify-start gap-x-[10px] gap-y-1 text-[14px] leading-[1.4] text-body">
+      <!-- Copyright + Privacy (#ad169e5: gap 10px) -->
+      <div class="p-[10px] flex flex-wrap items-center justify-center md:justify-start gap-[10px] text-[14px] leading-[1.4] text-body">
         <span>© {year}. All rights reserved.</span>
         <a href="/privacy-policy/" class="text-body underline underline-offset-2 hover:text-secondary transition-colors">
           Privacy Policy
@@ -68,15 +78,16 @@ const colTwo = [
       </div>
     </div>
 
-    <!-- Right (#3d4a746: 40% desktop / 50% tablet) -->
-    <div class="p-[10px] w-full md:w-[50%] lg:w-[40%] shrink-0" data-reveal="up">
-      <div class="p-[10px] flex justify-between">
-        <ul class="m-0 p-[10px] list-none w-1/2">
-          {colOne.map((link, i) => (
-            <li class:list={[i < colOne.length - 1 ? 'pb-[20px]' : '']}>
+    <!-- Right (#3d4a746: 40% desktop / 50% tablet, gap 0px, mobile order-first matching live) -->
+    <div class="order-first md:order-none p-[10px] w-full md:w-[50%] lg:w-[40%] shrink-0 flex flex-col" data-reveal="up">
+      <!-- Nav columns (#d223945: hidden on mobile matching live elementor-hidden-mobile) -->
+      <div class="hidden md:flex justify-between p-[10px]">
+        <ul class="m-0 p-[10px] list-none w-1/2 flex flex-col gap-[20px]">
+          {colOne.map((link) => (
+            <li class="flex items-center leading-[1.2]">
               <a
                 href={link.href}
-                class="font-sans text-[16px] leading-[1.2] text-primary hover:text-secondary no-underline transition-colors"
+                class="font-sans text-[14px] desk:text-[16px] leading-[1.2] text-primary hover:text-secondary no-underline transition-colors"
               >
                 <span class="footer-slide-link">{link.label}</span>
               </a>
@@ -84,12 +95,12 @@ const colTwo = [
           ))}
         </ul>
 
-        <ul class="m-0 p-[10px] list-none w-1/2 text-right">
-          {colTwo.map((link, i) => (
-            <li class:list={[i < colTwo.length - 1 ? 'pb-[20px]' : '']}>
+        <ul class="m-0 p-[10px] list-none w-1/2 flex flex-col items-end gap-[20px]">
+          {colTwo.map((link) => (
+            <li class="flex items-center justify-end leading-[1.2]">
               <a
                 href={link.href}
-                class="font-sans text-[16px] leading-[1.2] text-primary hover:text-secondary no-underline transition-colors"
+                class="font-sans text-[14px] desk:text-[16px] leading-[1.2] text-primary hover:text-secondary no-underline transition-colors"
               >
                 <span class="footer-slide-link">{link.label}</span>
               </a>
@@ -98,35 +109,34 @@ const colTwo = [
         </ul>
       </div>
 
-      <div class="p-[20px] flex items-center justify-center md:justify-end gap-[14px]">
+      <!-- Social icons (#d791d16: padding 20px, 25px circles with 15px icons & 15px gap) -->
+      <div class="p-[20px] flex items-center justify-center md:justify-end gap-[15px]">
         {SITE.socials.map((s) => (
           <a
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Trellis Marketing on ${s.name}`}
-            class="w-[28px] h-[28px] rounded-full bg-sand text-primary hover:bg-secondary hover:text-cream flex items-center justify-center transition-colors duration-200"
+            class="w-[25px] h-[25px] rounded-full bg-sand text-primary hover:bg-secondary hover:text-cream flex items-center justify-center transition-colors duration-200"
           >
             {s.icon === 'facebook' && (
-              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z" />
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 320 512" fill="currentColor">
+                <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
               </svg>
             )}
             {s.icon === 'youtube' && (
-              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3.01 3.01 0 0 0 2.12 2.13c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.01 3.01 0 0 0 2.12-2.13c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 576 512" fill="currentColor">
+                <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z" />
               </svg>
             )}
             {s.icon === 'linkedin' && (
-              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 448 512" fill="currentColor">
+                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
               </svg>
             )}
             {s.icon === 'instagram' && (
-              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 448 512" fill="currentColor">
+                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
               </svg>
             )}
           </a>

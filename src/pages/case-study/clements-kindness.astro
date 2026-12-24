@@ -41,28 +41,32 @@ const strategiesBottom = [
 >
   <Fragment slot="head">
     <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-bg-mobile.webp" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-bg-desktop.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" href="/media/hero/hero-overlay-desktop.avif" fetchpriority="high" />
   </Fragment>
 
   <!-- Exact Centered Dark Vine-Lattice Hero matching live_clements_00.jpg -->
   <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream pt-36 sm:pt-44 pb-12 px-5 sm:px-12 flex flex-col justify-between min-h-[620px]">
+    <div
+      class="framed-inner text-cream pt-36 sm:pt-44 pb-12 px-5 sm:px-12 flex flex-col justify-between min-h-[620px]"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
       <picture>
         <source media="(max-width: 768px)" srcset="/media/hero/hero-bg-mobile.webp" type="image/webp" />
+        <source media="(min-width: 769px)" srcset="/media/hero/hero-overlay-desktop.avif" type="image/avif" />
         <img
-          src="/media/hero/hero-bg-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/hero-overlay-desktop.webp"
+          width="1800"
+          height="1200"
           alt=""
           aria-hidden="true"
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-top md:opacity-15 md:mix-blend-overlay z-0 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="hero-glide-1 my-auto py-8 max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
+      <div class="relative z-10 hero-glide-1 my-auto py-8 max-w-3xl mx-auto text-center flex flex-col items-center gap-5">
         <span class="font-display text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
           Web Design Case Study
         </span>
@@ -79,7 +83,7 @@ const strategiesBottom = [
         </div>
       </div>
 
-      <div class="w-full max-w-[1240px] mx-auto pt-8 flex items-center gap-4 sm:gap-6">
+      <div class="relative z-10 w-full max-w-[1240px] mx-auto pt-8 flex items-center gap-4 sm:gap-6">
         <span aria-hidden="true" class="flex-1 h-px bg-cream/20"></span>
         <p class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.25em] text-cream text-center m-0 shrink-0">
           Clement’s Kindness • Greenville, SC

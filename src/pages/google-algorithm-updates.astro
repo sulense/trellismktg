@@ -1,376 +1,1529 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactSection from '../components/ContactSection.astro';
-
-const responseSteps = [
-  {
-    num: '01',
-    title: 'Evaluate Our Sites',
-    body: 'We look across the websites we manage in different industries and markets. Who gained? Who lost? Which types of pages moved?',
-  },
-  {
-    num: '02',
-    title: 'Watch Our Test Sites',
-    body: "We maintain websites specifically for SEO experimentation. They help us test theories without experimenting recklessly on a client's primary website.",
-  },
-  {
-    num: '03',
-    title: 'Study the Experts',
-    body: "We follow SEO professionals who analyze algorithm changes and perform update recoveries for a living, comparing their findings against what we're seeing ourselves—including ",
-    links: [
-      { label: 'Glenn Gabe', href: 'https://www.gsqi.com/' },
-      { label: 'Lily Ray', href: 'https://lilyray.nyc/' },
-    ],
-  },
-  {
-    num: '04',
-    title: 'Build a Hypothesis',
-    body: 'We want a reason behind every recommendation—not simply, “rankings dropped, so let’s rewrite everything.” So we start with a clear hypothesis and try to control as many variables as we can.',
-  },
-  {
-    num: '05',
-    title: 'Test + Measure',
-    body: "We make thoughtful changes, measure what happens and continue refining. It's tough to control everything in order to run perfect experiments, but we try our best. And we keep testing. SEO is never really finished.",
-    wide: true,
-  },
-];
-
-interface AlgoUpdate {
-  year: string;
-  category: string;
-  major?: boolean;
-  name: string;
-  summary: string;
-  legacy: string;
-}
-
-const updates: AlgoUpdate[] = [
-  {
-    year: '2003',
-    category: 'Spam + Content',
-    name: 'Florida',
-    summary: "One of Google's first truly disruptive algorithm updates. Florida dramatically reduced rankings for websites relying on obvious early SEO tactics such as keyword stuffing and excessive optimization.",
-    legacy: "Florida marked the beginning of Google's long-running effort to separate websites that genuinely deserved visibility from websites engineered primarily to manipulate rankings.",
-  },
-  {
-    year: '2005–06',
-    category: 'Links + Technical',
-    name: 'Jagger & Big Daddy',
-    summary: "These updates improved Google's ability to evaluate backlinks, duplicate content and website architecture. Big Daddy also represented a major infrastructure change in how Google crawled and indexed sites.",
-    legacy: 'Technical SEO and the quality of links increasingly mattered—not simply how many links a website could acquire.',
-  },
-  {
-    year: '2009',
-    category: 'Authority',
-    name: 'Vince',
-    summary: 'Google began showing a stronger preference for recognizable, trusted brands for certain competitive searches.',
-    legacy: 'SEO became increasingly connected to real-world authority. Building a recognizable, trusted business became harder to separate from building a website Google trusted.',
-  },
-  {
-    year: '2010',
-    category: 'Technical',
-    name: 'Caffeine',
-    summary: "Caffeine rebuilt much of Google's indexing infrastructure, allowing Google to discover and process new and updated content much faster.",
-    legacy: "Search became significantly more real-time. New content could enter Google's index much faster than before.",
-  },
-  {
-    year: '2011',
-    category: 'Content Quality',
-    major: true,
-    name: 'Panda',
-    summary: 'Panda targeted low-quality, thin, duplicate and mass-produced content, particularly the enormous “content farms” built primarily to capture organic search traffic.',
-    legacy: 'This was one of the biggest moments in SEO history. Google became far better at evaluating overall content quality—not simply whether a page contained the correct keywords.',
-  },
-  {
-    year: '2012',
-    category: 'Links',
-    major: true,
-    name: 'Penguin',
-    summary: 'Penguin targeted manipulative link-building practices, including paid links, link networks and highly unnatural anchor-text patterns.',
-    legacy: 'The era of “more backlinks equals better rankings” began ending. Link quality, relevance and legitimacy became increasingly important.',
-  },
-  {
-    year: '2012',
-    category: 'Local SEO',
-    name: 'Venice',
-    summary: "Venice began incorporating a searcher's geographic location more aggressively into traditional organic search results.",
-    legacy: 'Local SEO moved closer to the center of Google Search. Businesses could increasingly rank differently depending on where the person searching was physically located.',
-  },
-  {
-    year: '2013',
-    category: 'Language + Intent',
-    major: true,
-    name: 'Hummingbird',
-    summary: "Hummingbird represented a major rewrite of Google's ranking technology focused on understanding the meaning and intent behind searches instead of simply matching individual keywords.",
-    legacy: 'SEO increasingly became about answering topics, needs and questions instead of repeating an exact keyword throughout a page.',
-  },
-  {
-    year: '2014',
-    category: 'Local SEO',
-    name: 'Pigeon',
-    summary: "Pigeon significantly changed local search, tying Google's traditional organic ranking signals more closely to Maps and local results while improving its understanding of location and distance.",
-    legacy: 'Strong websites became increasingly important to strong local SEO. Pigeon helped build the foundation for the modern local search ecosystem.',
-  },
-  {
-    year: '2015',
-    category: 'Mobile',
-    name: 'Mobilegeddon',
-    summary: 'Google began giving mobile-friendly websites a ranking advantage in mobile search.',
-    legacy: 'Mobile optimization went from “nice to have” to essential. Designing a website primarily around desktop users quickly became outdated.',
-  },
-  {
-    year: '2015',
-    category: 'Machine Learning',
-    name: 'RankBrain',
-    summary: "RankBrain brought machine learning more deeply into Google's ranking systems, helping it interpret unfamiliar searches and better understand relationships between words and concepts.",
-    legacy: 'Search became increasingly driven by intent and machine learning rather than straightforward keyword matching.',
-  },
-  {
-    year: '2016',
-    category: 'Local SEO',
-    name: 'Possum',
-    summary: "Possum significantly altered local results, particularly how Google filtered nearby businesses and how rankings changed based on the searcher's physical location.",
-    legacy: 'Local rankings became increasingly hyperlocal. Two people several miles apart could perform the exact same search and receive different Map Pack results.',
-  },
-  {
-    year: '2017',
-    category: 'Content Quality',
-    name: 'Fred',
-    summary: '“Fred” was an unofficial name given to an update that appeared to disproportionately affect websites filled with thin content primarily designed to generate advertising or affiliate revenue.',
-    legacy: 'Creating content solely to capture traffic and monetize the visitor became an increasingly risky strategy.',
-  },
-  {
-    year: '2018',
-    category: 'Trust + Authority',
-    major: true,
-    name: 'The “Medic” Update',
-    summary: "A major core update heavily affected health, medical, financial and other websites where inaccurate information could significantly affect someone's life.",
-    legacy: 'The SEO industry became increasingly focused on expertise, authority and trust—especially for so-called YMYL (“Your Money or Your Life”) topics.',
-  },
-  {
-    year: '2019',
-    category: 'Natural Language',
-    name: 'BERT',
-    summary: "BERT improved Google's natural-language processing, allowing it to better understand context and subtle relationships between words within searches.",
-    legacy: 'Google became significantly better at understanding natural human language. Writing awkwardly around exact-match keywords became even less necessary.',
-  },
-  {
-    year: '2021',
-    category: 'Original Content',
-    name: 'Product Reviews Updates',
-    summary: 'Google began specifically rewarding detailed product reviews demonstrating original research, expertise and firsthand knowledge instead of generic summaries assembled from information available elsewhere.',
-    legacy: "Firsthand experience became increasingly valuable, foreshadowing Google's broader emphasis on genuinely useful and original content.",
-  },
-  {
-    year: '2021',
-    category: 'UX + Technical',
-    name: 'Core Web Vitals & Page Experience',
-    summary: 'Google formally incorporated page-experience measurements such as loading performance, visual stability and responsiveness into its ranking considerations.',
-    legacy: 'Technical website performance became easier to measure and harder to ignore, although excellent performance alone was never a substitute for strong content and authority.',
-  },
-  {
-    year: '2022',
-    category: 'Content Quality',
-    major: true,
-    name: 'Helpful Content Update',
-    summary: 'Google introduced a system specifically intended to reduce visibility for websites producing large quantities of content primarily to attract search-engine traffic rather than genuinely help people.',
-    legacy: "This became one of the defining themes of modern SEO: people-first content. The system was eventually incorporated more deeply into Google's core ranking systems.",
-  },
-  {
-    year: '2023',
-    category: 'Content Quality',
-    name: 'September Helpful Content Update',
-    summary: 'A particularly significant Helpful Content update created substantial gains and losses across publishers, review sites and content-heavy websites.',
-    legacy: 'It reinforced the idea that quality can extend beyond a single page. Publishing large volumes of mediocre content can create problems that cannot always be fixed by improving only one article.',
-  },
-  {
-    year: '2024',
-    category: 'Core + Spam',
-    major: true,
-    name: 'March Core Update',
-    summary: "One of Google's largest and most complex updates combined changes across multiple ranking systems while incorporating helpful-content signals more directly into Google's core systems. Google also introduced stronger spam policies targeting scaled content abuse, expired-domain abuse and site-reputation abuse.",
-    legacy: 'The dividing line became increasingly clear between publishing something because it is genuinely useful and manufacturing content simply because keyword research says traffic exists.',
-  },
-  {
-    year: '2024–Present',
-    category: 'Modern Search',
-    name: 'The Era of Continuous Core Updates',
-    summary: 'At this point, assigning a catchy animal name to every Google change is no longer particularly useful. Google now rolls out broad core updates multiple times a year while smaller ranking-system changes happen continuously in the background. Spam systems, machine learning and AI-driven search systems continue to evolve alongside them.',
-    legacy: 'SEO is becoming less about reacting to individual updates and more about building websites that continue to deserve visibility regardless of the next update.',
-  },
-];
 ---
 
 <BaseLayout
-  title="Google Algorithm Updates History & How We Handle Them - Trellis Marketing"
-  description="A complete history of major Google algorithm updates from 2003 to today, and how Trellis Marketing evaluates, tests, and responds without panic."
+  title="Google Algorithm Updates - Trellis"
+  description="A history of Google algorithm updates from 2003 to today, and how Trellis Marketing evaluates, tests, and responds without panic."
 >
-  <!-- Exact live_algo_00.jpg Editorial Opening Directly on Warm Cream (no dark banner!) -->
-  <section class="pt-36 sm:pt-44 pb-16">
-    <div class="container-trellis max-w-[820px] hero-glide-1">
-      <h1 class="text-primary text-3xl sm:text-5xl lg:text-[52px] leading-[1.15]">
-        A History of Google Algorithm Updates and How We Handle Them At Trellis
-      </h1>
-
-      <div class="mt-8 space-y-5 text-body text-[16px] leading-[1.8]">
-        <p class="m-0">
-          If you work in SEO long enough, you learn to recognize a particular kind of headline:
-        </p>
-
-        <!-- Exact mint-tinted callout quote bar with emerald left border matching live_algo_00.jpg -->
-        <blockquote class="m-0 rounded-[10px] bg-[#EEF5F2] border-l-4 border-accent-dark px-6 py-5">
-          <p class="m-0 font-sans text-lg sm:text-xl font-bold text-primary">
-            “Google Just Released a Major Algorithm Update.”
-          </p>
-        </blockquote>
-
-        <p class="m-0">
-          That is usually followed by a few days – or weeks – of rankings bouncing around, SEO professionals comparing notes, and business owners wondering whether something is wrong with their website.
-        </p>
-        <p class="m-0">
-          Google changes its search systems constantly. Most changes are small enough that nobody notices them. Several times a year, however, Google rolls out broader <strong class="text-primary font-bold">core updates</strong> that can significantly reshuffle search results.
-        </p>
-        <p class="m-0">
-          It is also important to understand that <strong class="text-primary font-bold">not every type of business is affected equally.</strong>
-        </p>
-        <p class="m-0">
-          Large publishers, ecommerce websites, affiliate sites, national lead-generation sites and businesses competing for high-volume organic keywords often experience the most obvious volatility. A website ranking for thousands of keywords gives Google plenty of opportunities to reassess where its pages belong.
-        </p>
-        <p class="m-0">
-          Local search relies heavily on factors like relevance, distance and prominence. So while an organic algorithm update might dramatically rearrange websites ranking for a broad national search, the businesses appearing in the Map Pack for someone searching “plumber near me” may barely move.
-        </p>
-        <p class="m-0">
-          That does <strong class="text-primary font-bold">not</strong> mean local businesses are immune. Website authority, links, content quality and organic visibility can still contribute to local performance, and Google has released updates over the years that specifically affected local search.
-        </p>
-        <p class="m-0">
-          It simply means that when the SEO industry appears to be melting down over an algorithm update, your local business website may not require an emergency response.
-        </p>
+  <div class="algo-page-shell">
+    <div class="trellis-algo-resource">
+      <div class="algo-title-wrap">
+        <h1>A History of Google Algorithm Updates and How We Handle Them At Trellis</h1>
       </div>
-    </div>
-  </section>
 
-  <!-- Exact Dark Teal #003341 "Our Approach" Container with 2x2 + Wide 5th Card matching live_algo_01 & 02 -->
-  <section class="py-8 md:py-12">
-    <div class="container-trellis max-w-[960px]">
-      <div class="rounded-[20px] bg-primary text-cream p-8 sm:p-12 md:p-14 shadow-[0_18px_46px_rgba(0,29,37,0.16)]" data-reveal="up">
-        <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-          Our Approach
-        </span>
-        <h2 class="mt-3 text-cream text-3xl sm:text-[40px] leading-[1.16]">
-          How We Respond to Google Updates at Trellis
-        </h2>
-        <div class="mt-5 space-y-4 text-cream-muted text-[15px] leading-[1.75] max-w-[700px]">
-          <p class="m-0">
-            Our first reaction to most major updates is to wait – not panic (though we usually want to panic).
-          </p>
-          <p class="m-0">
-            Algorithm updates can take days or weeks to fully roll out, and rankings frequently fluctuate while that happens. Making major changes to a website based on two or three days of data can create more problems than it solves.
-          </p>
-          <p class="m-0">
-            Once things begin settling down, our process generally looks like this:
-          </p>
+      <section class="algo-intro">
+        <p>If you work in SEO long enough, you learn to recognize a particular kind of headline:</p>
+
+        <p class="algo-lead">
+          “Google Just Released a Major Algorithm Update.”
+        </p>
+
+        <p>
+          That is usually followed by a few days – or weeks – of rankings bouncing around,
+          SEO professionals comparing notes, and business owners wondering whether
+          something is wrong with their website.
+        </p>
+
+        <p>
+          Google changes its search systems constantly. Most changes are small enough
+          that nobody notices them. Several times a year, however, Google rolls out
+          broader <strong>core updates</strong> that can significantly reshuffle search
+          results.
+        </p>
+
+        <p>
+          It is also important to understand that <strong>not every type of business is
+          affected equally</strong>.
+        </p>
+
+        <p>
+          Large publishers, ecommerce websites, affiliate sites, national
+          lead-generation sites and businesses competing for high-volume organic
+          keywords often experience the most obvious volatility. A website ranking for
+          thousands of keywords gives Google plenty of opportunities to reassess where
+          its pages belong.
+        </p>
+
+        <p>
+          For many small and local businesses, the impact is often less dramatic,
+          particularly in the Local Map Pack.
+        </p>
+
+        <p>
+          Local search relies heavily on factors like relevance, distance and
+          prominence. So while an organic algorithm update might dramatically
+          rearrange websites ranking for a broad national search, the businesses
+          appearing in the Map Pack for someone searching “plumber near me” may barely
+          move.
+        </p>
+
+        <p>
+          That does <strong>not</strong> mean local businesses are immune. Website
+          authority, links, content quality and organic visibility can still contribute
+          to local performance, and Google has released updates over the years that
+          specifically affected local search.
+        </p>
+
+        <p>
+          It simply means that when the SEO industry appears to be melting down over an
+          algorithm update, your local business website may not require an emergency
+          response.
+        </p>
+      </section>
+
+      <section class="trellis-response">
+        <span class="section-eyebrow">Our Approach</span>
+
+        <h2>How We Respond to Google Updates at Trellis</h2>
+
+        <p>Our first reaction to most major updates is to wait – not panic (though we usually want to panic).</p>
+
+        <p>
+          Algorithm updates can take days or weeks to fully roll out, and rankings
+          frequently fluctuate while that happens. Making major changes to a website
+          based on two or three days of data can create more problems than it solves.
+        </p>
+
+        <p>
+          Once things begin settling down, our process generally looks like this:
+        </p>
+
+        <div class="response-grid">
+          <div class="response-card">
+            <span class="response-number">01</span>
+            <h3>Evaluate Our Sites</h3>
+            <p>
+              We look across the websites we manage in different industries and
+              markets. Who gained? Who lost? Which types of pages moved?
+            </p>
+          </div>
+
+          <div class="response-card">
+            <span class="response-number">02</span>
+            <h3>Watch Our Test Sites</h3>
+            <p>
+              We maintain websites specifically for SEO experimentation. They help us
+              test theories without experimenting recklessly on a client's primary
+              website.
+            </p>
+          </div>
+
+          <div class="response-card">
+            <span class="response-number">03</span>
+            <h3>Study the Experts</h3>
+            <p>
+              We follow SEO professionals who analyze algorithm changes and perform
+              update recoveries for a living, comparing their findings against what
+              we're seeing ourselves. <a href="https://www.gsqi.com/" target="_blank" rel="noopener noreferrer">Glenn Gabe</a> and <a href="https://lilyray.nyc/" target="_blank" rel="noopener noreferrer">Lily Ray</a> are two we pay close attention to (shoutout, we love you guys).
+            </p>
+          </div>
+
+          <div class="response-card">
+            <span class="response-number">04</span>
+            <h3>Build a Hypothesis</h3>
+            <p>
+              We want a reason behind every recommendation—not simply, “rankings
+              dropped, so let's rewrite everything.” So we start with a clear hypothesis and try to control as many variabls as we can.
+            </p>
+          </div>
+
+          <div class="response-card">
+            <span class="response-number">05</span>
+            <h3>Test + Measure</h3>
+            <p>
+              We make thoughtful changes, measure what happens and continue refining. It's tough to control in order to run perfect experiments, but we try our best. And we keep testing.
+              SEO is never really finished.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-          {responseSteps.map((step) => (
-            <article
-              class:list={[
-                'rounded-[12px] bg-white/[0.06] border border-white/12 p-6',
-                step.wide ? 'md:col-span-2' : '',
-              ]}
-            >
-              <span class="font-display text-xs font-bold tracking-[0.2em] text-[#5ED194]">
-                {step.num}
-              </span>
-              <h3 class="mt-2 text-lg sm:text-xl text-cream">{step.title}</h3>
-              <p class="mt-2.5 text-sm text-cream-muted leading-[1.7] m-0">
-                {step.body}
-                {step.links && (
-                  <Fragment>
-                    <a href={step.links[0].href} target="_blank" rel="noopener noreferrer" class="text-[#5ED194] underline hover:text-cream">
-                      {step.links[0].label}
-                    </a>{' '}
-                    and{' '}
-                    <a href={step.links[1].href} target="_blank" rel="noopener noreferrer" class="text-[#5ED194] underline hover:text-cream">
-                      {step.links[1].label}
-                    </a>{' '}
-                    are two we pay close attention to (shoutout, we love you guys).
-                  </Fragment>
-                )}
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
+      <section class="algorithm-history">
+        <header class="timeline-heading">
+          <span class="section-eyebrow">Google Algorithm History</span>
+          <h2>The Updates That Changed Search</h2>
+          <p>
+            Google has made thousands of changes over the years. These are some of the
+            major updates that fundamentally changed the way SEO works.
+          </p>
+        </header>
 
-  <!-- Exact Vertical Emerald Timeline + White Pill Year Badges + Mint Legacy Box matching live_algo_03 -->
-  <section class="py-16 md:py-24">
-    <div class="container-trellis max-w-[960px]">
-      <div class="mb-12" data-reveal="up">
-        <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-accent-dark">
-          Google Algorithm Timeline
-        </span>
-        <h2 class="mt-3 text-primary text-3xl sm:text-[42px]">The Updates That Changed Search</h2>
-        <p class="mt-3 text-body text-[15px] max-w-[540px] m-0">
-          Google has made thousands of changes over the years. These are some of the major updates that fundamentally changed the way SEO works.
-        </p>
-      </div>
-
-      <ol class="m-0 p-0 list-none space-y-6 relative before:hidden md:before:block before:absolute before:left-[3.25rem] before:top-4 before:bottom-4 before:w-[2px] before:bg-accent-heading/45">
-        {updates.map((u) => (
-          <li class="grid grid-cols-1 md:grid-cols-[7.5rem_1fr] gap-4 md:gap-8 items-start">
-            <div class="pt-3 md:flex md:justify-center relative z-10">
-              <span class="inline-block font-sans text-xs font-bold text-primary bg-white border-2 border-accent-heading rounded-full px-3.5 py-1.5 shadow-xs">
-                {u.year}
-              </span>
+        <div class="algo-timeline">
+          <!-- FLORIDA -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2003</span>
             </div>
 
-            <article class="rounded-[15px] bg-white border border-sand-border/80 p-7 md:p-8 shadow-[0_8px_24px_rgba(0,51,65,0.05)]">
-              <div class="flex flex-wrap items-center gap-2 mb-3">
-                <span class="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-accent-dark bg-[#EEF5F2] px-3 py-1 rounded-full">
-                  {u.category}
-                </span>
-                {u.major && (
-                  <span class="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-cream bg-primary px-3 py-1 rounded-full">
-                    Major Shift
-                  </span>
-                )}
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Spam + Content</span>
+                  <h3>Florida</h3>
+                </div>
+                <span class="algo-year-mobile">2003</span>
               </div>
 
-              <h3 class="text-xl md:text-2xl text-primary">{u.name}</h3>
-              <p class="mt-3 text-body text-[15px] leading-[1.75] m-0">{u.summary}</p>
+              <p>
+                One of Google's first truly disruptive algorithm updates. Florida
+                dramatically reduced rankings for websites relying on obvious early SEO
+                tactics such as keyword stuffing and excessive optimization.
+              </p>
 
-              <!-- Exact soft mint callout box with green left border matching live_algo_03 -->
-              <div class="mt-5 rounded-[8px] bg-[#F1F7F4] border-l-[3px] border-accent-dark px-5 py-4">
-                <p class="font-display text-[10px] font-bold uppercase tracking-[0.22em] text-accent-dark m-0">
-                  Lasting Legacy
-                </p>
-                <p class="mt-1.5 text-sm text-primary leading-[1.65] m-0">
-                  {u.legacy}
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Florida marked the beginning of Google's long-running effort to
+                  separate websites that genuinely deserved visibility from websites
+                  engineered primarily to manipulate rankings.
                 </p>
               </div>
-            </article>
-          </li>
-        ))}
-      </ol>
+            </div>
+          </article>
 
-      <!-- What Hasn't Changed -->
-      <div class="mt-16 rounded-[20px] bg-primary text-cream p-8 md:p-12 space-y-4">
-        <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-accent">
-          The Bigger Picture
-        </span>
-        <h2 class="text-cream text-2xl md:text-3xl">What Hasn't Changed</h2>
-        <p class="text-cream-muted leading-relaxed m-0">
-          Looking across more than two decades of Google updates, there is a surprisingly consistent pattern. Google has and is getting better and better at identifying shortcuts. I (Brooks here) can say firsthand that some of the stuff I did on personal sites back in 2015 does not work anymore – and for good reason!
+          <!-- JAGGER -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2005–06</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-links">Links + Technical</span>
+                  <h3>Jagger &amp; Big Daddy</h3>
+                </div>
+                <span class="algo-year-mobile">2005–06</span>
+              </div>
+
+              <p>
+                These updates improved Google's ability to evaluate backlinks,
+                duplicate content and website architecture. Big Daddy also represented
+                a major infrastructure change in how Google crawled and indexed sites.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Technical SEO and the <strong>quality</strong> of links increasingly
+                  mattered—not simply how many links a website could acquire.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- VINCE -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2009</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-authority">Authority</span>
+                  <h3>Vince</h3>
+                </div>
+                <span class="algo-year-mobile">2009</span>
+              </div>
+
+              <p>
+                Google began showing a stronger preference for recognizable, trusted
+                brands for certain competitive searches.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  SEO became increasingly connected to real-world authority. Building a
+                  recognizable, trusted business became harder to separate from
+                  building a website Google trusted.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CAFFEINE -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2010</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-technical">Technical</span>
+                  <h3>Caffeine</h3>
+                </div>
+                <span class="algo-year-mobile">2010</span>
+              </div>
+
+              <p>
+                Caffeine rebuilt much of Google's indexing infrastructure, allowing
+                Google to discover and process new and updated content much faster.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Search became significantly more real-time. New content could enter
+                  Google's index much faster than before.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PANDA -->
+          <article class="algo-event algo-major">
+            <div class="algo-marker">
+              <span>2011</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Content Quality</span>
+                  <span class="major-badge">Major Shift</span>
+                  <h3>Panda</h3>
+                </div>
+                <span class="algo-year-mobile">2011</span>
+              </div>
+
+              <p>
+                Panda targeted low-quality, thin, duplicate and mass-produced content,
+                particularly the enormous “content farms” built primarily to capture
+                organic search traffic.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  This was one of the biggest moments in SEO history. Google became far
+                  better at evaluating overall content quality—not simply whether a
+                  page contained the correct keywords.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PENGUIN -->
+          <article class="algo-event algo-major">
+            <div class="algo-marker">
+              <span>2012</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-links">Links</span>
+                  <span class="major-badge">Major Shift</span>
+                  <h3>Penguin</h3>
+                </div>
+                <span class="algo-year-mobile">2012</span>
+              </div>
+
+              <p>
+                Penguin targeted manipulative link-building practices, including paid
+                links, link networks and highly unnatural anchor-text patterns.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  The era of “more backlinks equals better rankings” began ending.
+                  Link <strong>quality, relevance and legitimacy</strong> became
+                  increasingly important.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- VENICE -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2012</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-local">Local SEO</span>
+                  <h3>Venice</h3>
+                </div>
+                <span class="algo-year-mobile">2012</span>
+              </div>
+
+              <p>
+                Venice began incorporating a searcher's geographic location more
+                aggressively into traditional organic search results.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Local SEO moved closer to the center of Google Search. Businesses
+                  could increasingly rank differently depending on where the person
+                  searching was physically located.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- HUMMINGBIRD -->
+          <article class="algo-event algo-major">
+            <div class="algo-marker">
+              <span>2013</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-ai">Language + Intent</span>
+                  <span class="major-badge">Major Shift</span>
+                  <h3>Hummingbird</h3>
+                </div>
+                <span class="algo-year-mobile">2013</span>
+              </div>
+
+              <p>
+                Hummingbird represented a major rewrite of Google's ranking technology
+                focused on understanding the <strong>meaning and intent</strong> behind
+                searches instead of simply matching individual keywords.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  SEO increasingly became about answering topics, needs and questions
+                  instead of repeating an exact keyword throughout a page.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PIGEON -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2014</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-local">Local SEO</span>
+                  <h3>Pigeon</h3>
+                </div>
+                <span class="algo-year-mobile">2014</span>
+              </div>
+
+              <p>
+                Pigeon significantly changed local search, tying Google's traditional
+                organic ranking signals more closely to Maps and local results while
+                improving its understanding of location and distance.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Strong websites became increasingly important to strong local SEO.
+                  Pigeon helped build the foundation for the modern local search
+                  ecosystem.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- MOBILEGEDDON -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2015</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-technical">Mobile</span>
+                  <h3>Mobilegeddon</h3>
+                </div>
+                <span class="algo-year-mobile">2015</span>
+              </div>
+
+              <p>
+                Google began giving mobile-friendly websites a ranking advantage in
+                mobile search.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Mobile optimization went from “nice to have” to essential. Designing
+                  a website primarily around desktop users quickly became outdated.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- RANKBRAIN -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2015</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-ai">Machine Learning</span>
+                  <h3>RankBrain</h3>
+                </div>
+                <span class="algo-year-mobile">2015</span>
+              </div>
+
+              <p>
+                RankBrain brought machine learning more deeply into Google's ranking
+                systems, helping it interpret unfamiliar searches and better understand
+                relationships between words and concepts.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Search became increasingly driven by intent and machine learning
+                  rather than straightforward keyword matching.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- POSSUM -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2016</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-local">Local SEO</span>
+                  <h3>Possum</h3>
+                </div>
+                <span class="algo-year-mobile">2016</span>
+              </div>
+
+              <p>
+                Possum significantly altered local results, particularly how Google
+                filtered nearby businesses and how rankings changed based on the
+                searcher's physical location.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Local rankings became increasingly hyperlocal. Two people several
+                  miles apart could perform the exact same search and receive different
+                  Map Pack results.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- FRED -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2017</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Content Quality</span>
+                  <h3>Fred</h3>
+                </div>
+                <span class="algo-year-mobile">2017</span>
+              </div>
+
+              <p>
+                “Fred” was an unofficial name given to an update that appeared to
+                disproportionately affect websites filled with thin content primarily
+                designed to generate advertising or affiliate revenue.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Creating content solely to capture traffic and monetize the visitor
+                  became an increasingly risky strategy.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- MEDIC -->
+          <article class="algo-event algo-major">
+            <div class="algo-marker">
+              <span>2018</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-authority">Trust + Authority</span>
+                  <span class="major-badge">Major Shift</span>
+                  <h3>The “Medic” Update</h3>
+                </div>
+                <span class="algo-year-mobile">2018</span>
+              </div>
+
+              <p>
+                A major core update heavily affected health, medical, financial and
+                other websites where inaccurate information could significantly affect
+                someone's life.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  The SEO industry became increasingly focused on expertise, authority
+                  and trust—especially for so-called <strong>YMYL (“Your Money or Your
+                  Life”)</strong> topics.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- BERT -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2019</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-ai">Natural Language</span>
+                  <h3>BERT</h3>
+                </div>
+                <span class="algo-year-mobile">2019</span>
+              </div>
+
+              <p>
+                BERT improved Google's natural-language processing, allowing it to
+                better understand context and subtle relationships between words within
+                searches.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Google became significantly better at understanding natural human
+                  language. Writing awkwardly around exact-match keywords became even
+                  less necessary.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT REVIEWS -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2021</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Original Content</span>
+                  <h3>Product Reviews Updates</h3>
+                </div>
+                <span class="algo-year-mobile">2021</span>
+              </div>
+
+              <p>
+                Google began specifically rewarding detailed product reviews
+                demonstrating original research, expertise and firsthand knowledge
+                instead of generic summaries assembled from information available
+                elsewhere.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Firsthand experience became increasingly valuable, foreshadowing
+                  Google's broader emphasis on genuinely useful and original content.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CORE WEB VITALS -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2021</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-technical">UX + Technical</span>
+                  <h3>Core Web Vitals &amp; Page Experience</h3>
+                </div>
+                <span class="algo-year-mobile">2021</span>
+              </div>
+
+              <p>
+                Google formally incorporated page-experience measurements such as
+                loading performance, visual stability and responsiveness into its
+                ranking considerations.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  Technical website performance became easier to measure and harder to
+                  ignore, although excellent performance alone was never a substitute
+                  for strong content and authority.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- HELPFUL CONTENT -->
+          <article class="algo-event algo-major">
+            <div class="algo-marker">
+              <span>2022</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Content Quality</span>
+                  <span class="major-badge">Major Shift</span>
+                  <h3>Helpful Content Update</h3>
+                </div>
+                <span class="algo-year-mobile">2022</span>
+              </div>
+
+              <p>
+                Google introduced a system specifically intended to reduce visibility
+                for websites producing large quantities of content primarily to
+                attract search-engine traffic rather than genuinely help people.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  This became one of the defining themes of modern SEO:
+                  <strong>people-first content</strong>. The system was eventually
+                  incorporated more deeply into Google's core ranking systems.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2023 HCU -->
+          <article class="algo-event">
+            <div class="algo-marker">
+              <span>2023</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Content Quality</span>
+                  <h3>September Helpful Content Update</h3>
+                </div>
+                <span class="algo-year-mobile">2023</span>
+              </div>
+
+              <p>
+                A particularly significant Helpful Content update created substantial
+                gains and losses across publishers, review sites and content-heavy
+                websites.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  It reinforced the idea that quality can extend beyond a single page.
+                  Publishing large volumes of mediocre content can create problems that
+                  cannot always be fixed by improving only one article.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2024 CORE -->
+          <article class="algo-event algo-major">
+            <div class="algo-marker">
+              <span>2024</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-content">Core + Spam</span>
+                  <span class="major-badge">Major Shift</span>
+                  <h3>March Core Update</h3>
+                </div>
+                <span class="algo-year-mobile">2024</span>
+              </div>
+
+              <p>
+                One of Google's largest and most complex updates combined changes
+                across multiple ranking systems while incorporating helpful-content
+                signals more directly into Google's core systems.
+              </p>
+
+              <p>
+                Google also introduced stronger spam policies targeting scaled content
+                abuse, expired-domain abuse and site-reputation abuse.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  The dividing line became increasingly clear between
+                  <strong>publishing something because it is genuinely useful</strong>
+                  and manufacturing content simply because keyword research says
+                  traffic exists.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- CONTINUOUS ERA -->
+          <article class="algo-event algo-current">
+            <div class="algo-marker">
+              <span>2024–</span>
+            </div>
+
+            <div class="algo-card">
+              <div class="algo-card-top">
+                <div>
+                  <span class="algo-tag tag-ai">Modern Search</span>
+                  <h3>The Era of Continuous Core Updates</h3>
+                </div>
+                <span class="algo-year-mobile">2024–Present</span>
+              </div>
+
+              <p>
+                At this point, assigning a catchy animal name to every Google change is
+                no longer particularly useful.
+              </p>
+
+              <p>
+                Google now rolls out broad core updates multiple times a year while
+                smaller ranking-system changes happen continuously in the background.
+                Spam systems, machine learning and AI-driven search systems continue to
+                evolve alongside them.
+              </p>
+
+              <div class="algo-legacy">
+                <span>Lasting Legacy</span>
+                <p>
+                  SEO is becoming less about reacting to individual updates and more
+                  about building websites that continue to deserve visibility
+                  <strong>regardless of the next update</strong>.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="algo-conclusion">
+        <span class="section-eyebrow">The Bigger Picture</span>
+        <h2>What Hasn't Changed</h2>
+
+        <p>
+          Looking across more than two decades of Google updates, there is a
+          surprisingly consistent pattern. Google has and is getting better and better at identifying shortcuts. I (Brooks here) can say firsthand that some of the stuff I did on personal sites back in 2015 does not work anymore –and for good reason!
         </p>
-        <p class="text-cream-muted leading-relaxed m-0">
-          Today, AI makes producing enormous amounts of average content easier than ever. That means Google's incentive to distinguish between information that merely exists and information that actually deserves to rank has never been stronger. We'll keep adding to this list as updates occur.
+
+        <p>
+          Today, AI makes producing enormous amounts of average content easier than
+          ever. That means Google's incentive to distinguish between
+          <strong>information that merely exists</strong> and information that actually
+          deserves to rank has never been stronger. It seems like that's what they're most focused on at the moment. We'll keep adding to this list as updates occur – though as mentioned above, it's happening super frequently at the moment!
         </p>
-      </div>
+      </section>
     </div>
-  </section>
-
-  <ContactSection />
+  </div>
 </BaseLayout>
+
+<style>
+  /* Exact Elementor #58f7f12 boxed shell (1340px max-width, 14% top padding, 0% bottom padding) */
+  .algo-page-shell {
+    width: 100%;
+    padding-top: 14%;
+    padding-bottom: 0;
+    padding-inline: 0;
+  }
+
+  @media (max-width: 767px) {
+    .algo-page-shell {
+      padding-top: 112px;
+      padding-inline: 16px;
+    }
+  }
+
+  /* =========================================================
+     TRELLIS — GOOGLE ALGORITHM HISTORY RESOURCE (exact post-3219.css)
+     All styles scoped to .trellis-algo-resource
+     ========================================================= */
+  .trellis-algo-resource {
+    --trellis-dark: #003342;
+    --trellis-green: #389b6c;
+    --trellis-green-text: #2b7c54;
+    --trellis-green-badge: #2d8258;
+    --trellis-green-dark: #346e6a;
+    --trellis-green-light: #e7f4ee;
+    --trellis-green-pale: #f2f8f5;
+
+    --trellis-teal: #346e6a;
+    --trellis-navy: #003342;
+
+    --trellis-cream: #f7f4ee;
+    --trellis-white: #ffffff;
+
+    --trellis-text: #2f3d3d;
+    --trellis-muted: #596666;
+    --trellis-border: #dbe7e3;
+
+    --trellis-shadow: 0 18px 50px rgba(23, 35, 29, 0.08);
+
+    --timeline-width: 110px;
+    --timeline-gap: 42px;
+
+    width: 100%;
+    max-width: 1340px;
+    margin-inline: auto;
+    color: var(--trellis-text);
+    font-family: var(--font-sans);
+    font-size: 18px;
+  }
+
+  @media (max-width: 1366px) {
+    .trellis-algo-resource {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 1340px) and (min-width: 768px) {
+    .algo-page-shell {
+      padding-inline: 20px;
+    }
+  }
+
+  /* Title wrapper matching live inline padding: 20px 100px 28px 156px on desktop */
+  .algo-title-wrap {
+    padding: 20px 100px 28px 156px;
+  }
+
+  @media (max-width: 1199px) {
+    .algo-title-wrap {
+      padding: 20px 40px 28px 40px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .algo-title-wrap {
+      padding: 12px 0 22px 0;
+    }
+  }
+
+  /* GENERAL TYPOGRAPHY (exact Elementor Kit 485 + post-3219.css) */
+  .trellis-algo-resource h1 {
+    font-family: var(--font-serif);
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--trellis-text);
+    margin: 0;
+  }
+
+  .trellis-algo-resource h2 {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--trellis-dark);
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .trellis-algo-resource h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--trellis-dark);
+  }
+
+  @media (max-width: 1366px) {
+    .trellis-algo-resource h1 {
+      font-size: 48px;
+    }
+    .trellis-algo-resource h2 {
+      font-size: 36px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .trellis-algo-resource h1 {
+      font-size: 32px;
+    }
+    .trellis-algo-resource h2 {
+      font-size: 24px;
+    }
+  }
+
+  .trellis-algo-resource p {
+    line-height: 1.75;
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+
+  .trellis-algo-resource p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .trellis-algo-resource strong {
+    color: var(--trellis-dark);
+    font-weight: 700;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--trellis-green-text);
+  }
+
+  /* ARTICLE INTRO */
+  .algo-intro {
+    max-width: 850px;
+    margin: 0 auto 70px;
+  }
+
+  .algo-lead {
+    position: relative;
+    margin: 34px 0 !important;
+    padding: 28px 34px;
+    background: var(--trellis-green-pale);
+    border-left: 5px solid var(--trellis-green);
+    border-radius: 0 14px 14px 0;
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.3 !important;
+    font-weight: 700;
+    color: var(--trellis-dark);
+  }
+
+  /* TRELLIS RESPONSE SECTION */
+  .trellis-response {
+    max-width: 1050px;
+    margin: 0 auto 100px;
+    padding: clamp(32px, 5vw, 58px);
+    background: var(--trellis-navy);
+    border-radius: 22px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .trellis-response h2 {
+    margin-bottom: 18px;
+    color: #fff;
+  }
+
+  .trellis-response p {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .trellis-response .section-eyebrow {
+    color: #8fd0ae;
+  }
+
+  .response-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 34px;
+  }
+
+  .response-card {
+    position: relative;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 15px;
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .response-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .response-card:last-child {
+    grid-column: span 2;
+  }
+
+  .response-number {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #8fd0ae;
+  }
+
+  .response-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .response-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .response-card a {
+    color: #6AD2CF;
+    border: 1px solid rgba(106, 210, 207, 0.28);
+    padding: 0 4px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .response-card a:hover {
+    color: #8ee6e3;
+    border-color: rgba(142, 230, 227, 0.55);
+  }
+
+  /* TIMELINE HEADING */
+  .algorithm-history {
+    max-width: 1100px;
+    margin: 0 auto 90px;
+  }
+
+  .timeline-heading {
+    max-width: 720px;
+    margin-bottom: 58px;
+  }
+
+  .timeline-heading h2 {
+    margin-bottom: 14px;
+  }
+
+  .timeline-heading p {
+    margin-bottom: 0;
+    color: var(--trellis-muted);
+  }
+
+  /* TIMELINE */
+  .algo-timeline {
+    position: relative;
+  }
+
+  /* Continuous vertical green-to-teal gradient line */
+  .algo-timeline::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    bottom: 9px;
+    left: calc(var(--timeline-width) / 2);
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      var(--trellis-green),
+      var(--trellis-teal) 65%,
+      #b9d7cc 88%,
+      transparent
+    );
+  }
+
+  /* INDIVIDUAL EVENT */
+  .algo-event {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--timeline-width) 1fr;
+    gap: var(--timeline-gap);
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 1023px) {
+    .algo-event {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 280px;
+    }
+  }
+
+  .algo-event:last-child {
+    margin-bottom: 0;
+  }
+
+  /* YEAR MARKER */
+  .algo-marker {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 27px;
+  }
+
+  .algo-marker span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    min-height: 42px;
+    padding: 7px;
+    background: var(--trellis-white);
+    border: 2px solid var(--trellis-green);
+    border-radius: 100px;
+    box-shadow: 0 0 0 8px #fff;
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 700;
+    text-align: center;
+    color: var(--trellis-teal);
+  }
+
+  /* CARD */
+  .algo-card {
+    position: relative;
+    padding: 30px 32px;
+    background: #fff;
+    border: 1px solid var(--trellis-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(23, 35, 29, 0.045);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .algo-card:hover {
+    transform: translateY(-3px);
+    border-color: #c7d4cb;
+    box-shadow: var(--trellis-shadow);
+  }
+
+  /* Pointer triangle from card toward timeline */
+  .algo-card::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: -9px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-left: 1px solid var(--trellis-border);
+    border-bottom: 1px solid var(--trellis-border);
+    transform: rotate(45deg);
+  }
+
+  /* CARD TOP */
+  .algo-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 15px;
+  }
+
+  .algo-card h3 {
+    margin: 9px 0 0;
+    font-size: clamp(23px, 2.5vw, 31px);
+    line-height: 1.15;
+  }
+
+  .algo-card > p {
+    margin: 0 0 16px;
+  }
+
+  .algo-year-mobile {
+    display: none;
+  }
+
+  /* TAGS */
+  .algo-tag,
+  .major-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 5px;
+    padding: 6px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .algo-tag {
+    background: var(--trellis-green-light);
+    color: var(--trellis-green-dark);
+  }
+
+  .tag-content {
+    background: #edf4eb;
+    color: #466440;
+  }
+
+  .tag-links {
+    background: #edf2f5;
+    color: #405b69;
+  }
+
+  .tag-local {
+    background: #edf5f1;
+    color: #30634e;
+  }
+
+  .tag-technical {
+    background: #f1f1f5;
+    color: #53556a;
+  }
+
+  .tag-ai {
+    background: #f2edf5;
+    color: #66506f;
+  }
+
+  .tag-authority {
+    background: #f6f0e8;
+    color: #735c41;
+  }
+
+  .major-badge {
+    background: var(--trellis-navy);
+    color: #fff;
+  }
+
+  /* LASTING LEGACY BOX */
+  .algo-legacy {
+    position: relative;
+    margin-top: 23px;
+    padding: 19px 21px 19px 24px;
+    background: var(--trellis-green-pale);
+    border-radius: 10px;
+  }
+
+  .algo-legacy::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    bottom: 17px;
+    left: 0;
+    width: 3px;
+    background: var(--trellis-green);
+    border-radius: 5px;
+  }
+
+  .algo-legacy > span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--trellis-green-text);
+  }
+
+  .algo-legacy p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--trellis-text);
+  }
+
+  /* MAJOR ALGORITHM EVENTS */
+  .algo-major .algo-card {
+    border-color: #b9cabe;
+  }
+
+  .algo-major .algo-marker span {
+    background: var(--trellis-green-badge);
+    border-color: var(--trellis-green-badge);
+    color: #fff;
+  }
+
+  /* CURRENT / CONTINUING ERA */
+  .algo-current .algo-card {
+    background: var(--trellis-navy);
+    border-color: var(--trellis-navy);
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .algo-current .algo-card h3,
+  .algo-current .algo-card strong {
+    color: #fff;
+  }
+
+  .algo-current .algo-card > p {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .algo-current .algo-card::before {
+    background: var(--trellis-navy);
+    border-color: var(--trellis-navy);
+  }
+
+  .algo-current .algo-legacy {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .algo-current .algo-legacy p {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .algo-current .algo-legacy > span {
+    color: #b7d1bf;
+  }
+
+  /* CONCLUSION */
+  .algo-conclusion {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* TABLET (exact post-3219.css @media max-width: 800px) */
+  @media (max-width: 800px) {
+    .trellis-response {
+      border-radius: 16px;
+    }
+
+    .response-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .response-card:last-child {
+      grid-column: auto;
+    }
+
+    .algo-timeline::before {
+      left: 27px;
+    }
+
+    .algo-event {
+      grid-template-columns: 55px 1fr;
+      gap: 20px;
+    }
+
+    .algo-marker {
+      padding-top: 30px;
+    }
+
+    .algo-marker span {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      padding: 0;
+      font-size: 0;
+      border-width: 4px;
+      box-shadow: 0 0 0 6px #fff;
+    }
+
+    .algo-year-mobile {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 5px 9px;
+      background: var(--trellis-green-light);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--trellis-green-dark);
+      white-space: nowrap;
+    }
+
+    .algo-current .algo-year-mobile {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+  }
+
+  /* MOBILE (exact post-3219.css @media max-width: 560px) */
+  @media (max-width: 560px) {
+    .algo-intro {
+      margin-bottom: 55px;
+    }
+
+    .algo-lead {
+      padding: 22px;
+    }
+
+    .trellis-response {
+      margin-left: -6px;
+      margin-right: -6px;
+      padding: 28px 22px;
+    }
+
+    .timeline-heading {
+      margin-bottom: 38px;
+    }
+
+    .algo-timeline::before {
+      left: 12px;
+    }
+
+    .algo-event {
+      grid-template-columns: 25px 1fr;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+
+    .algo-marker {
+      padding-top: 30px;
+    }
+
+    .algo-marker span {
+      width: 14px;
+      height: 14px;
+      min-height: 14px;
+      border-width: 3px;
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    .algo-card {
+      padding: 23px 20px;
+      border-radius: 14px;
+    }
+
+    .algo-card::before {
+      display: none;
+    }
+
+    .algo-card-top {
+      flex-direction: column-reverse;
+      gap: 8px;
+    }
+
+    .algo-card h3 {
+      margin-top: 9px;
+    }
+
+    .algo-tag,
+    .major-badge {
+      margin-bottom: 4px;
+    }
+
+    .algo-legacy {
+      padding: 17px 17px 17px 20px;
+    }
+  }
+</style>

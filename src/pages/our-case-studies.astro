@@ -1,7 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactSection from '../components/ContactSection.astro';
 
 import nolitaImg from '../assets/trellis/nolita-img-1024x559.jpg';
 import clementsImg from '../assets/trellis/clements-img-1024x559.jpg';
@@ -20,7 +19,7 @@ const caseStudies = [
   {
     slug: 'clements-kindness',
     date: 'August 5, 2026',
-    title: "Clement’s Kindness",
+    title: 'Clement’s Kindness',
     excerpt:
       'Web Design Case Study Clement’s Kindness A story-first website redesign that invites partners, donors, and the community into an incredible',
     image: clementsImg,
@@ -42,55 +41,73 @@ const caseStudies = [
   title="Case Studies - Trellis Marketing | Proven SEO & Web Design Results"
   description="Explore real SEO and web design case studies from Trellis Marketing in New Orleans—see how we help small businesses rank higher and win more customers."
 >
-  <!-- Exact live_casestudies_00.jpg layout: clean cream canvas opening straight into 3 dark teal #003341 cards -->
-  <section class="pt-36 sm:pt-40 pb-20 md:pb-24">
-    <div class="container-trellis">
+  <!-- Exact live trellismktg.com/our-case-studies/ layout (#c0cc0fc 1340px boxed, pt 12%, pb 0% -> #f1562b6 3-col 30px gap tpl=2036 frosted dark cards, no Contact section) -->
+  <section class="pt-[120px] md:pt-[150px] desk:pt-[12%] pb-0 px-[15px] md:px-[25px] lg:px-[13px] desk:px-0">
+    <div class="max-w-[400px] sm:max-w-[800px] lg:max-w-[1340px] mx-auto">
       <h1 class="sr-only">Case Studies</h1>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 hero-glide-1">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px] auto-rows-fr">
         {caseStudies.map((cs, idx) => (
-          <article class="group rounded-[15px] bg-primary text-cream overflow-hidden flex flex-col justify-between shadow-[0_14px_38px_rgba(0,29,37,0.16)] hover:shadow-[0_22px_54px_rgba(0,29,37,0.24)] transition-shadow">
-            <a href={`/case-study/${cs.slug}/`} class="block aspect-[16/11] overflow-hidden bg-primary-deep">
+          <article
+            class="flex"
+            data-reveal="zoom"
+            data-reveal-delay={idx * 100}
+          >
+            <a
+              href={`/case-study/${cs.slug}/`}
+              class="group relative isolate w-full rounded-[15px] bg-primary text-cream overflow-hidden flex flex-col blog-card-glow no-underline"
+            >
+              <!-- Exact loop-2036 subtle bottom-anchored background image under 80% #001D25 overlay -->
               <Picture
                 src={cs.image}
                 formats={['webp']}
-                widths={[400, 768]}
-                sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 410px"
-                quality={74}
-                alt={cs.alt}
+                widths={[400, 640]}
+                sizes="(max-width: 768px) 92vw, 427px"
+                quality={65}
+                alt=""
+                aria-hidden="true"
                 loading={idx === 0 ? 'eager' : 'lazy'}
-                fetchpriority={idx === 0 ? 'high' : undefined}
                 decoding="async"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class="absolute inset-0 w-full h-full object-cover object-bottom -z-20 pointer-events-none select-none"
               />
-            </a>
-            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-cream-muted">
+              <div aria-hidden="true" class="absolute inset-0 bg-[#001D25]/80 -z-10 pointer-events-none"></div>
+
+              <!-- Exact 300px desktop top image (#369ce47) -->
+              <div class="relative shrink-0 h-[240px] sm:h-[300px] overflow-hidden bg-primary-deep">
+                <Picture
+                  src={cs.image}
+                  formats={['webp']}
+                  widths={[480, 768]}
+                  sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 427px"
+                  quality={78}
+                  alt={cs.alt}
+                  loading="eager"
+                  fetchpriority={idx === 0 ? 'high' : undefined}
+                  decoding="async"
+                  class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+
+              <!-- Exact loop-2036 frosted dark content panel (#3ea01c5: 50px L/R, 40px T/B, 4 direct flex children with space-evenly + 10px gap) -->
+              <div class="backdrop-blur-[10px] px-[25px] sm:px-[50px] py-[30px] sm:py-[40px] flex-1 flex flex-col justify-evenly gap-[10px] shadow-[0_-5px_100px_rgba(0,29,37,0.28)]">
+                <time class="block mt-[10px] font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream-muted">
                   {cs.date}
-                </div>
-                <h2 class="mt-3 text-2xl text-cream leading-[1.25]">
-                  <a href={`/case-study/${cs.slug}/`} class="text-cream hover:text-accent no-underline transition-colors">
-                    {cs.title}
-                  </a>
+                </time>
+                <h2 class="text-[22px] desk:text-[28px] text-cream group-hover:text-accent leading-[1.2] tracking-[-0.025em] m-0 transition-colors">
+                  {cs.title}
                 </h2>
-                <p class="mt-3.5 text-cream-muted text-[15px] leading-[1.7] m-0">
+                <p class="text-cream font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">
                   {cs.excerpt}
                 </p>
+                <span class="mt-[5px] flex items-center gap-[5px] w-fit font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent group-hover:text-cream transition-colors">
+                  <span style="padding-block-start: 0.2em; text-box-trim: trim-both;">read more</span>
+                  <span aria-hidden="true">»</span>
+                </span>
               </div>
-              <div class="mt-5">
-                <a
-                  href={`/case-study/${cs.slug}/`}
-                  class="inline-flex items-center gap-1.5 min-h-[44px] py-2 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-accent hover:text-cream no-underline transition-colors"
-                >
-                  read more<span class="sr-only">: {cs.title}</span> <span aria-hidden="true">»</span>
-                </a>
-              </div>
-            </div>
+            </a>
           </article>
         ))}
       </div>
     </div>
   </section>
-
-  <ContactSection />
 </BaseLayout>

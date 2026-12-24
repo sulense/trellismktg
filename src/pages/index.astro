@@ -177,7 +177,7 @@ const services = [
   </section>
 
   <!-- 2. WARM SAND SUNLIT WINDOW-SHADOW SECTION: BRAD LEDFORD + BUILT AROUND YOU + TIFFANY HAYERS (#dbcf2b6 -> #9c98053) -->
-  <section class="framed-outer pt-0">
+  <section class="framed-outer pt-0 cv-auto-mobile">
     <div class="framed-inner bg-sand text-primary pt-[100px] pb-[50px] md:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px]">
       <picture>
         <source media="(max-width: 768px)" srcset="/media/hero/sand-window-mobile.webp" type="image/webp" />
@@ -281,7 +281,7 @@ const services = [
   </section>
 
   <!-- 3. BUILT FOR YOUR BUSINESS — EXACT 3-CARD WHITE OVERLAPPING ELEVATED ROW (#08dd3a3 -> #eaf91de) -->
-  <section class="py-[50px] md:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px]">
+  <section id="services" class="scroll-mt-16 py-[50px] md:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px] cv-auto-mobile">
     <div class="max-w-[320px] sm:max-w-[800px] lg:max-w-[960px] desk:max-w-[1140px] mx-auto">
       <div class="max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[25px] md:mb-[50px] cv-auto" data-reveal="up">
         <LeafKicker text="Built For Your Business" align="center" showLeaf={false} />
@@ -595,7 +595,7 @@ const services = [
   <TestimonialCarousel />
 
   <!-- 8. RESOURCES — EXACT 5-COL ASYMMETRIC BENTO BLOG GRID (FROSTED DARK FEATURED CARD + 4 WHITE CARDS, #57b528f -> #70a98d1) -->
-  <section class="py-[50px] md:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px]">
+  <section id="resources" class="scroll-mt-16 py-[50px] md:py-[100px] desk:py-[150px] px-[10px] md:px-[15px] desk:px-[50px] cv-auto-mobile-xl">
     <div class="max-w-[400px] sm:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1300px] mx-auto">
       <div class="max-w-[650px] mx-auto text-center mb-[25px] md:mb-[50px] cv-auto" data-reveal="up">
         <LeafKicker text="Resources" align="center" showLeaf={false} />
@@ -707,7 +707,7 @@ const services = [
               <div class="mt-[5px]">
                 <a
                   href={`/${post.id}/`}
-                  class="inline-flex items-center gap-[5px] py-1 font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent hover:text-primary no-underline transition-colors"
+                  class="inline-flex items-center gap-[5px] py-1 font-display text-[9px] sm:text-[10px] leading-none font-bold uppercase tracking-[0.25em] text-accent-dark hover:text-primary no-underline transition-colors"
                 >
                   read more<span class="sr-only">: {post.data.title}</span> <span aria-hidden="true">»</span>
                 </a>
@@ -720,7 +720,7 @@ const services = [
       <!-- Centered Bottom Blog Prompt (#8bd8278) -->
       <div class="mt-[50px] text-center flex flex-col items-center gap-[25px]" data-reveal="up">
         <p class="m-0 font-sans text-[16px] desk:text-[18px] leading-[1.6] text-primary">
-          <strong class="font-bold text-accent">Go even deeper</strong> with practical insights on digital marketing.
+          <strong class="font-bold text-accent-dark">Go even deeper</strong> with practical insights on digital marketing.
         </p>
         <div>
           <Button href="/blog/" variant="primary" class="!text-[11px] md:!text-[12px] desk:!text-[14px]">

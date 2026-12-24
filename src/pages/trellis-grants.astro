@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LeafKicker from '../components/LeafKicker.astro';
 import FaqAccordion, { type FaqItem } from '../components/FaqAccordion.astro';
-import ContactSection from '../components/ContactSection.astro';
 
 const included = [
   'WordPress-designed website (strategy, design, & development)',
@@ -49,7 +47,7 @@ const grantFaqs: FaqItem[] = [
   {
     question: 'Are there any costs associated or is it entirely free?',
     answer:
-      'This grant covers all costs associated with a basic website. Unique features or technical requirements could incur costs. We do ask that you commit to at least six months of a service plan (hosting, maintenance, and support – you can expect to pay around $125/mo). After those six months, you can continue or we can hand things off to you.',
+      'This grant covers all costs associated with a basic website. Unique features or technical requirements could incur costs. We do ask that you commit to at least six months of a service plan (hosting, maintenance, and support – you can expect to pay around $125/mo). After those six months, you can continue or we can hand things off to you. This is mainly to ensure the site remains secure, up-to-date, and actively working for your organization from day one.',
   },
   {
     question: 'What qualifies as the "Greater New Orleans" area?',
@@ -60,64 +58,81 @@ const grantFaqs: FaqItem[] = [
 ---
 
 <BaseLayout
-  title="Trellis Grants - The Trellis Website Grant for New Orleans Nonprofits"
-  description="The Trellis Website Grant awards one Greater New Orleans 501(c)(3) nonprofit a professionally designed website at no cost to amplify their mission."
+  title="Trellis Grants - Trellis"
+  description="We're awarding one Greater New Orleans nonprofit a professionally designed website – built at no cost – to help amplify their mission and better serve our community."
 >
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/hero-lattice-mobile.webp" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/hero-lattice-desktop.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/about-lattice-mobile.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" href="/media/hero/about-lattice-overlay-desktop.avif" fetchpriority="high" />
     <link rel="preload" href="/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin />
   </Fragment>
 
-  <!-- Exact Centered Dark Geometric Lattice Framed Hero matching live_grants_00.jpg -->
-  <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream pt-36 sm:pt-44 pb-16 md:pb-24 px-5 sm:px-12 text-center">
+  <!-- 1. EXACT LIVE HERO (#ed2fd54 -> #cfe5b99 -> #585ef0d -> #8b8d3bc) -->
+  <section class="pt-[10px] pb-[10px] px-[10px] md:pt-[15px] md:pb-[32px] md:px-[15px]">
+    <div
+      class="relative isolate overflow-hidden rounded-[15px] md:rounded-[25px] text-cream pt-[100px] pb-[25px] pl-[25px] pr-[15px] md:pt-[150px] md:pb-[25px] md:px-[25px] lg:pt-[127px] lg:pb-[41px] lg:px-[50px]"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
+      <!-- Exact live home-lattice-backdrop overlay (opacity: 0.25, mix-blend-mode: overlay, center center) -->
       <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
         <img
-          src="/media/hero/hero-lattice-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/about-lattice-overlay-desktop.avif"
+          width="1600"
+          height="1066"
           alt=""
           aria-hidden="true"
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay z-0 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="container-trellis max-w-4xl space-y-6 hero-glide-1">
-        <LeafKicker text="The Trellis Website Grant" tone="dark" align="center" showLeaf={false} />
-        <h1 class="text-cream heading-accent-dark text-[30px] sm:text-5xl lg:text-[56px] leading-[1.12]">
-          <b class="block">Strengthening Local Nonprofits</b>
-          <span>through Web Design</span>
-        </h1>
-        <p class="text-cream text-base md:text-[18px] leading-[1.8] max-w-[660px] mx-auto m-0">
-          <strong class="font-bold">We’re awarding one Greater New Orleans nonprofit a professionally designed website</strong> – built at no cost – to help amplify their mission and better serve our community. Learn more about what’s included and eligibility requirements:
-        </p>
-        <p class="text-cream text-base md:text-[18px] font-bold leading-[1.6] max-w-[600px] mx-auto pt-2 m-0">
-          We’ve closed applications for 2026, but will reopen them in early 2027!
-        </p>
+      <!-- #585ef0d boxed inner (1340px desktop / 700px tablet / 400px mobile, pt 36px pb 24px) -->
+      <div class="relative z-10 max-w-[400px] md:max-w-[700px] lg:max-w-[1340px] mx-auto pt-[36px] pb-[24px]">
+        <!-- #8b8d3bc inner text stack (12% L/R padding on desktop, flex-col centered on >=768px, left-aligned on mobile) -->
+        <div class="px-0 lg:px-[12%] flex flex-col items-start md:items-center text-left md:text-center gap-[20px]">
+          <p class="hero-glide-1 max-w-[225px] md:max-w-[250px] lg:max-w-none font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream m-0">
+            The Trellis Website Grant
+          </p>
+
+          <h1 class="hero-glide-2 max-w-[350px] md:max-w-[500px] lg:max-w-none text-cream heading-accent-dark font-serif font-semibold text-[32px] md:text-[36px] lg:text-[44px] desk:text-[60px] leading-[1.3] tracking-[-0.025em] m-0">
+            <b>Strengthening Local Nonprofits</b> through Web Design
+          </h1>
+
+          <div class="hero-glide-3 w-full md:max-w-[400px] lg:max-w-[600px] mb-[15px] font-sans text-[16px] lg:text-[18px] desk:text-[20px] leading-[1.8] text-cream">
+            <p class="mt-0 mb-[18px]">
+              <strong class="font-bold">We’re awarding one Greater New Orleans nonprofit a professionally designed website</strong> – built at no cost – to help amplify their mission and better serve our community. Learn more about what’s included and eligibility requirements:
+            </p>
+            <p class="m-0">
+              <strong class="font-bold">We’ve closed applications for 2026, but will reopen them in early 2027!</strong>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Exact 2-Column Editorial Lists on Cream matching live_grants_00.jpg -->
-  <section class="py-16 md:py-22">
-    <div class="container-trellis max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-      <div data-reveal="up">
-        <h2 class="text-primary text-3xl sm:text-[38px]">What’s Included:</h2>
-        <ul class="mt-6 space-y-3 pl-5 list-disc text-body text-[16px] leading-[1.75]">
+  <!-- 2. EXACT TWO-COLUMN EDITORIAL LISTS (#beddca3: 1340px boxed, 4% padding, 50%/50% split) -->
+  <section class="p-[4%]">
+    <div class="max-w-[767px] md:max-w-[1024px] lg:max-w-[1340px] mx-auto flex flex-col md:flex-row">
+      <div class="w-full md:w-1/2 p-[10px] flex flex-col gap-[20px]" data-reveal="up">
+        <h2 class="text-primary font-serif font-semibold text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em] m-0">
+          What's Included:
+        </h2>
+        <ul class="m-0 pl-[40px] list-disc text-body font-sans text-[16px] desk:text-[18px] leading-[1.8] space-y-0">
           {included.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
       </div>
 
-      <div data-reveal="up">
-        <h2 class="text-primary text-3xl sm:text-[38px]">How It Works:</h2>
-        <ul class="mt-6 space-y-3 pl-5 list-disc text-body text-[16px] leading-[1.75]">
+      <div class="w-full md:w-1/2 p-[10px] flex flex-col gap-[20px]" data-reveal="up" data-reveal-delay="80">
+        <h2 class="text-primary font-serif font-semibold text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em] m-0">
+          How It Works:
+        </h2>
+        <ul class="m-0 pl-[40px] list-disc text-body font-sans text-[16px] desk:text-[18px] leading-[1.8] space-y-0">
           {timeline.map((item) => (
             <li set:html={item} />
           ))}
@@ -126,9 +141,13 @@ const grantFaqs: FaqItem[] = [
     </div>
   </section>
 
-  <!-- Exact Full-Width Sunlit Tile Sand Eligibility Banner matching live_grants_01.jpg -->
-  <section class="framed-outer">
-    <div class="framed-inner bg-sand text-primary py-14 sm:py-16 md:py-20 px-6 sm:px-12 md:px-16">
+  <!-- 3. EXACT ELIGIBILITY REQUIREMENTS SAND BANNER (#4545d6d -> #d7326ef -> #049e30f) -->
+  <section id="more" class="px-[10px] py-[10px] -my-[10px] md:px-[15px] md:py-[15px] md:-my-[15px]">
+    <div
+      class="relative isolate overflow-hidden rounded-[15px] md:rounded-[25px] bg-sand text-primary py-[50px] px-0 md:py-[100px] md:px-[25px] desk:py-[50px] desk:px-[50px]"
+      data-reveal="up"
+    >
+      <!-- Exact live sunlit tile backdrop (home-case-studies-bg + subtle negative scroll parallax) -->
       <picture>
         <source media="(max-width: 768px)" srcset="/media/hero/sand-tile-mobile.webp" type="image/webp" />
         <img
@@ -139,30 +158,46 @@ const grantFaqs: FaqItem[] = [
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          data-parallax
+          class="absolute -inset-y-12 inset-x-0 w-full h-[calc(100%+6rem)] object-cover object-center z-0 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="max-w-[1160px] mx-auto" data-reveal="up">
-        <h2 class="text-primary text-3xl sm:text-[40px] mb-8">Eligibility Requirements:</h2>
+      <div class="relative z-10 max-w-[600px] md:max-w-[700px] lg:max-w-[1340px] mx-auto px-[25px] md:px-[10px] py-[10px]" data-reveal="up">
+        <div class="min-h-[60px] flex items-center mb-[20px]">
+          <h2 class="text-primary font-serif font-semibold text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em] md:max-w-[500px] desk:max-w-none m-0">
+            Eligibility Requirements:
+          </h2>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-5">
-          <ul class="m-0 p-0 list-none space-y-5">
+        <!-- #5e2e53b8 2-col checklist grid with exact 26px Font Awesome #227170 checkmarks -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
+          <ul class="m-0 p-0 list-none flex flex-col gap-[22px]">
             {eligibilityLeft.map((item) => (
-              <li class="flex items-start gap-3.5 text-primary text-[16px] leading-[1.65]">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6766" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-1">
-                  <path d="M20 6 9 17l-5-5" />
+              <li class="flex items-start gap-[15px] text-primary font-sans text-[16px] desk:text-[20px] leading-[1.6]">
+                <svg
+                  aria-hidden="true"
+                  class="shrink-0 w-[25px] h-[25px] md:w-[26px] md:h-[26px] mt-[3px] fill-secondary"
+                  viewBox="0 0 512 512"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z" />
                 </svg>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          <ul class="m-0 p-0 list-none space-y-5">
+          <ul class="m-0 p-0 list-none flex flex-col gap-[22px]">
             {eligibilityRight.map((item) => (
-              <li class="flex items-start gap-3.5 text-primary text-[16px] leading-[1.65]">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D6766" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-1">
-                  <path d="M20 6 9 17l-5-5" />
+              <li class="flex items-start gap-[15px] text-primary font-sans text-[16px] desk:text-[20px] leading-[1.6]">
+                <svg
+                  aria-hidden="true"
+                  class="shrink-0 w-[25px] h-[25px] md:w-[26px] md:h-[26px] mt-[3px] fill-secondary"
+                  viewBox="0 0 512 512"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z" />
                 </svg>
                 <span>{item}</span>
               </li>
@@ -173,15 +208,51 @@ const grantFaqs: FaqItem[] = [
     </div>
   </section>
 
+  <!-- 4. EXACT CENTERED FAQ SECTION (#583021c: 800px desktop / 700px laptop / 600px tablet, NO footer CTA line) -->
   <FaqAccordion
     kicker=""
     headingHtml="Frequently Asked <b>Questions</b>"
     items={grantFaqs}
+    ctaText=""
+    sectionClass="-mt-[50px] pt-[90px] pb-[75px] px-[10px] md:-mt-[100px] md:pt-[140px] md:pb-[100px] md:px-[15px] desk:-mt-[136px] desk:pt-[220px] desk:pb-[150px] desk:px-[50px]"
   />
 
-  <ContactSection
-    headingHtml="Submit An <b>Application</b>"
-    subtext="We’ve closed applications for 2026, but will reopen them in early 2027! Leave your organization's info here and we'll let you know as soon as the 2027 application window opens."
-    buttonText="Join 2027 Waitlist"
-  />
+  <!-- 5. EXACT SUBMIT AN APPLICATION CTA BANNER (#dfe4d31 -> #d28bd7f -> #197a703: NO form, NO button!) -->
+  <section id="start" class="p-[10px] md:p-[15px] scroll-mt-24">
+    <div
+      class="relative isolate overflow-hidden rounded-[15px] md:rounded-[25px] bg-primary text-cream pt-[50px] pb-[25px] px-0 md:py-[100px] md:px-[50px] desk:py-[150px] desk:px-[50px]"
+      data-reveal="zoom"
+    >
+      <picture>
+        <source media="(max-width: 768px)" srcset="/media/hero/contact-bg-mobile.webp" type="image/webp" />
+        <img
+          src="/media/hero/contact-overlay-desktop.webp"
+          width="1800"
+          height="1198"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-50 md:mix-blend-overlay z-0 pointer-events-none select-none"
+        />
+      </picture>
+
+      <div class="relative z-10 max-w-[500px] lg:max-w-[700px] desk:max-w-[900px] mx-auto p-[25px] md:p-[10px] flex flex-col items-center justify-center text-center gap-[25px]">
+        <h2
+          class="max-w-[350px] md:max-w-[500px] lg:max-w-none text-cream heading-accent-dark font-serif font-semibold text-[32px] md:text-[48px] desk:text-[60px] leading-[1.1] tracking-[-0.025em] m-0"
+          data-reveal="up"
+        >
+          Submit An <b>Application</b>
+        </h2>
+
+        <p
+          class="max-w-[500px] lg:max-w-[600px] desk:max-w-[700px] mb-[15px] text-cream font-sans text-[15px] lg:text-[16px] desk:text-[18px] leading-[1.8] m-0"
+          data-reveal="up"
+          data-reveal-delay="80"
+        >
+          <strong class="font-bold">We’ve closed applications for 2026, but will reopen them in early 2027!</strong>
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

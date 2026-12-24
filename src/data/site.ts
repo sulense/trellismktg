@@ -48,6 +48,7 @@ export const NAV_ITEMS = [
   { label: 'About', href: '/about/' },
   {
     label: 'Services',
+    anchor: 'services',
     children: [
       { label: 'SEO', href: '/seo/', desc: 'Local & organic search campaigns that drive qualified leads.' },
       { label: 'Web Design', href: '/web-design/', desc: 'Fast, story-first websites built to convert visitors.' },
@@ -56,6 +57,7 @@ export const NAV_ITEMS = [
   },
   {
     label: 'Resources',
+    anchor: 'resources',
     children: [
       { label: 'Blog', href: '/blog/', desc: 'Practical insights on SEO, web design, and digital growth.' },
       { label: 'Case Studies', href: '/our-case-studies/', desc: 'Real ranking and revenue wins for small businesses.' },

@@ -132,42 +132,55 @@ const seoFaqs: FaqItem[] = [
   <Fragment slot="head">
     <link rel="preload" as="image" type="image/webp" media="(max-width: 768px)" href="/media/hero/seo-hero-mobile.webp" fetchpriority="high" />
     <link rel="preload" as="image" type="image/webp" media="(min-width: 769px)" href="/media/hero/seo-hero-desktop.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" href="/media/hero/about-lattice-overlay-desktop.avif" fetchpriority="high" />
   </Fragment>
 
-  <!-- Exact Dark Geometric Lattice Hero -->
+  <!-- Exact Dark Geometric Lattice Service Hero (1600px container, crisp 0.25 overlay lattice, floating transparent SEO graphic) -->
   <section class="framed-outer">
-    <div class="framed-inner bg-primary-deep text-cream min-h-[calc(100svh-30px)] flex items-center pt-32 sm:pt-36 pb-16 md:pb-24">
+    <div
+      class="framed-inner text-cream min-h-[calc(100svh-30px)] flex items-center pt-[100px] pb-[25px] px-[25px] md:pt-[150px] md:pb-[25px] desk:pb-[50px] desk:px-[50px]"
+      style="background-image: linear-gradient(-45deg, #001D25 0%, #003341 100%);"
+    >
       <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/hero-lattice-mobile.webp" type="image/webp" />
+        <source media="(max-width: 768px)" srcset="/media/hero/about-lattice-mobile.webp" type="image/webp" />
         <img
-          src="/media/hero/hero-lattice-desktop.webp"
-          width="1440"
-          height="900"
+          src="/media/hero/about-lattice-overlay-desktop.avif"
+          width="1600"
+          height="1066"
           alt=""
           aria-hidden="true"
           loading="eager"
+          fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center md:opacity-25 md:mix-blend-overlay z-0 pointer-events-none select-none"
         />
       </picture>
 
-      <div class="container-trellis">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-6 space-y-6 hero-glide-1">
-            <LeafKicker text="New Orleans SEO Services" tone="dark" showLeaf={false} />
-            <h1 class="text-cream heading-accent-dark text-4xl sm:text-5xl lg:text-[54px] leading-[1.1]">
+      <div class="relative z-10 w-full max-w-[400px] md:max-w-[700px] lg:max-w-[1340px] desk:max-w-[1600px] mx-auto">
+        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-[25px] lg:gap-[50px]">
+          <div class="w-full lg:w-[46%] flex flex-col items-start md:items-center lg:items-start text-left md:text-center lg:text-left">
+            <p class="hero-glide-1 font-display text-[10px] md:text-[11px] desk:text-[12px] leading-[1.4] font-bold uppercase tracking-[0.25em] text-cream max-w-[225px] md:max-w-[250px] lg:max-w-none m-0">
+              New Orleans SEO Services
+            </p>
+            <h1 class="hero-glide-2 mt-[14px] text-cream heading-accent-dark text-[32px] md:text-[36px] lg:text-[44px] desk:text-[60px] leading-[1.1] tracking-[-0.025em] max-w-[350px] md:max-w-[500px] lg:max-w-[600px]">
               <b>Local SEO</b> for Small Businesses in NOLA
             </h1>
-            <p class="text-cream-muted text-base md:text-[17px] leading-[1.8] m-0">
+            <p class="hero-glide-3 mt-[20px] mb-[35px] text-cream font-sans text-[16px] lg:text-[18px] desk:text-[20px] leading-[1.8] max-w-[400px] lg:max-w-[600px]">
               From strategy and technical foundations to content, rankings, backlink building, and ongoing optimization, we handle the full scope of SEO for your business – whether you’re in the New Orleans area or elsewhere. We help you show up on Google, in the local Map Pack, and in AI search results, to help you generate the highest quality leads out there.
             </p>
-            <div class="pt-3">
-              <Button href="#start" variant="light">Start the Conversation</Button>
+            <div class="hero-glide-4">
+              <Button
+                href="#start"
+                variant="light"
+                class="!text-primary-deep !text-[10px] md:!text-[12px] lg:!text-[13px] desk:!text-[14px]"
+              >
+                Start the Conversation
+              </Button>
             </div>
           </div>
 
-          <div class="lg:col-span-6">
-            <picture>
+          <div class="w-full lg:w-[52%] flex justify-center lg:justify-end hero-glide-1">
+            <picture class="w-full max-w-[780px] block">
               <source media="(max-width: 768px)" srcset="/media/hero/seo-hero-mobile.webp" type="image/webp" />
               <img
                 src="/media/hero/seo-hero-desktop.webp"
@@ -176,8 +189,7 @@ const seoFaqs: FaqItem[] = [
                 alt="New Orleans SEO campaign rankings and organic traffic dashboard graphic"
                 loading="eager"
                 fetchpriority="high"
-                decoding="async"
-                class="w-full h-auto rounded-[18px] shadow-[0_24px_60px_rgba(0,0,0,0.35)]"
+                class="w-full h-auto block select-none"
               />
             </picture>
           </div>
@@ -186,15 +198,17 @@ const seoFaqs: FaqItem[] = [
     </div>
   </section>
 
-  <!-- Why Trellis for SEO -->
-  <section class="py-20 md:py-28 cv-auto-tall">
-    <div class="container-trellis">
-      <div class="max-w-2xl mx-auto text-center mb-14" data-reveal="up">
+  <!-- Why Trellis for SEO (1140px boxed, 48px H2, 40px padded cards, 650px bubbles) -->
+  <section class="py-[50px] lg:py-[100px] desk:py-[150px] px-[25px] desk:px-[50px] cv-auto-tall">
+    <div class="w-full max-w-[320px] md:max-w-[800px] lg:max-w-[1140px] mx-auto">
+      <div class="max-w-[500px] desk:max-w-[650px] mx-auto text-center mb-[35px] md:mb-[50px]" data-reveal="up">
         <LeafKicker text="Search Still Matters" align="center" showLeaf={false} />
-        <h2 class="mt-4 text-primary heading-accent">Why should you let us <b>manage your SEO</b>?</h2>
+        <h2 class="mt-3 text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+          Why should you let us <b>manage your SEO</b>?
+        </h2>
       </div>
 
-      <div class="mb-12 max-w-[780px] mx-auto">
+      <div class="mb-[40px] md:mb-[50px] max-w-[600px] desk:max-w-[650px] mx-auto" data-reveal="up">
         <TestimonialBubble
           quote="I hired Brooks and Trellis to get my new site ranked well. Everything he committed to happened, within a few months I found myself ranking on top of Google results."
           name="Aryeh Weinstein"
@@ -202,20 +216,25 @@ const seoFaqs: FaqItem[] = [
           image={aryehAvatar}
           imageAlt="Aryeh Weinstein, Bar Mitzvah Prep"
           tone="white"
+          metaSize="compact"
         />
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-        {pillars.map((p) => (
-          <article class="rounded-[15px] bg-white p-8 shadow-[0_14px_34px_rgba(0,51,65,0.07)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-[15px] md:gap-[18px] desk:gap-[20px]">
+        {pillars.map((p, idx) => (
+          <article
+            data-reveal="zoom"
+            data-reveal-delay={idx * 100}
+            class="rounded-[15px] bg-white p-[25px] lg:p-[30px] desk:p-[40px] flex flex-col gap-[16px] desk:gap-[18px] shadow-[0_25px_100px_rgba(0,0,0,0.15)] hover:shadow-[0_25px_100px_rgba(0,0,0,0.25)] transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.03]"
+          >
             <LeafKicker text={p.kicker} />
-            <h3 class="mt-4 text-xl md:text-2xl text-primary heading-accent" set:html={p.titleHtml} />
-            <p class="mt-3.5 text-body text-[15px] leading-[1.7] m-0">{p.body}</p>
+            <h3 class="text-[20px] desk:text-[22px] font-serif font-semibold leading-[1.4] tracking-[-0.025em] text-primary heading-accent m-0" set:html={p.titleHtml} />
+            <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.6] m-0">{p.body}</p>
           </article>
         ))}
       </div>
 
-      <div class="mt-12 max-w-[780px] mx-auto">
+      <div class="mt-[45px] md:mt-[55px] max-w-[600px] desk:max-w-[650px] mx-auto" data-reveal="up">
         <TestimonialBubble
           quote="Trellis helped me get ranked nationwide for some really valuable keywords that helped me grow my business."
           name="Harris Gubin"
@@ -223,34 +242,34 @@ const seoFaqs: FaqItem[] = [
           image={harrisAvatar}
           imageAlt="Harris Gubin, Corner Booth Franchise Coaching"
           tone="white"
+          metaSize="compact"
         />
       </div>
     </div>
   </section>
 
-  <!-- Framed Diagonal Lattice 8-Step SEO Process -->
-  <section class="framed-outer">
-    <div class="framed-inner bg-sand text-primary py-20 md:py-28">
-      <picture>
-        <source media="(max-width: 768px)" srcset="/media/hero/lattice-bg-mobile.webp" type="image/webp" />
+  <!-- Boxed Rounded Lattice 8-Step SEO Process (1400px container, 45px sand strips, 80px icons, 1000px Beyond SEO banner) -->
+  <section class="py-[25px] md:py-[50px] px-[10px] md:px-[15px] desk:px-[50px] cv-auto-tall">
+    <div class="w-full max-w-[400px] md:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1400px] mx-auto">
+      <div class="relative rounded-[15px] md:rounded-[25px] bg-[#EAE3D2] text-primary p-[20px] md:p-[30px] lg:p-[40px] desk:p-[50px] overflow-hidden isolate">
         <img
-          src="/media/hero/lattice-bg-desktop.webp"
-          width="1200"
-          height="800"
+          src="/media/web-design/lattice-raw.webp"
+          width="1400"
+          height="933"
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover -z-10 pointer-events-none select-none"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.07] z-0 pointer-events-none select-none"
         />
-      </picture>
 
-      <div class="container-trellis">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
-          <div class="lg:col-span-7 space-y-5" data-reveal="up">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-[25px] lg:gap-[40px] items-center mb-[35px] md:mb-[50px]">
+          <div class="lg:col-span-7 space-y-4" data-reveal="up">
             <LeafKicker text="Our SEO Process" />
-            <h2 class="text-primary heading-accent">Search engine optimization that's <b>built to work</b></h2>
-            <p class="text-body text-[15px] leading-[1.75] m-0">
+            <h2 class="text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+              Search engine optimization that's <b>built to work</b>
+            </h2>
+            <p class="text-body font-sans text-[14px] desk:text-[16px] leading-[1.7] m-0">
               SEO isn’t a one-off task or a checklist, but an ongoing system. Our process is designed to create durable growth by grounding every decision in research, strategy, and real user intent. Each step builds on the last, ensuring your site earns visibility in search and converts that attention into meaningful action. Whether you want to rank in New Orleans, Metairie, somewhere else, or nationwide – our process works.
             </p>
           </div>
@@ -260,86 +279,111 @@ const seoFaqs: FaqItem[] = [
               formats={['webp']}
               widths={[480, 768]}
               sizes="(max-width: 1024px) 92vw, 480px"
-              quality={72}
+              quality={76}
               alt="Trellis Marketing SEO growth strategy diagram"
               loading="lazy"
               decoding="async"
-              class="w-full h-auto rounded-[16px]"
+              class="w-full h-auto block"
             />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 cv-auto-tall">
-          {steps.map((s) => (
-            <article class="rounded-[15px] bg-white overflow-hidden shadow-[0_14px_34px_rgba(0,51,65,0.08)] flex flex-col">
-              <div aria-hidden="true" class="h-6 bg-sand/75 w-full"></div>
-              <div class="p-6 flex-1 flex flex-col">
-                <div class="flex items-center justify-between gap-3 mb-5">
-                  <div class="w-12 h-12 flex items-center justify-center">
-                    <Image
-                      src={s.icon}
-                      alt=""
-                      aria-hidden="true"
-                      width={44}
-                      height={44}
-                      widths={[44, 88]}
-                      sizes="44px"
-                      format="webp"
-                      loading="lazy"
-                      decoding="async"
-                      class="w-11 h-11 object-contain"
-                    />
-                  </div>
-                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-secondary">
-                    {s.step}
-                  </span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[15px] md:gap-[20px] desk:gap-[25px] relative z-10 cv-auto-tall">
+          {steps.map((s, idx) => (
+            <article
+              data-reveal="zoom"
+              data-reveal-delay={(idx % 4) * 70}
+              class="relative rounded-[15px] bg-white overflow-hidden shadow-[0_25px_100px_rgba(0,0,0,0.18)] px-[25px] pt-[65px] pb-[25px] flex flex-col transition-transform duration-300 ease-out hover:scale-[1.03]"
+            >
+              <div aria-hidden="true" class="absolute top-0 inset-x-0 h-[45px] bg-[#EAE3D2] rounded-t-[15px]"></div>
+              <div class="flex items-center justify-between gap-3 mb-[16px]">
+                <div class="w-[56px] h-[56px] desk:w-[68px] desk:h-[68px] flex items-center justify-center">
+                  <Image
+                    src={s.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={68}
+                    height={68}
+                    widths={[56, 68, 136]}
+                    sizes="(max-width: 1366px) 56px, 68px"
+                    format="webp"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-contain"
+                  />
                 </div>
-                <h3 class="text-lg md:text-xl text-primary">{s.title}</h3>
-                <p class="mt-3 text-sm text-body leading-[1.65] m-0">{s.body}</p>
+                <span class="font-display text-[10px] desk:text-[11px] font-bold uppercase tracking-[0.25em] text-secondary">
+                  {s.step}
+                </span>
               </div>
+              <h3 class="text-[18px] desk:text-[20px] font-serif font-semibold leading-[1.2] tracking-[-0.025em] text-primary mb-[10px]">
+                {s.title}
+              </h3>
+              <p class="text-body font-sans text-[14px] desk:text-[15px] leading-[1.6] m-0">{s.body}</p>
             </article>
           ))}
         </div>
 
-        <!-- Centered Dark Lattice Beyond SEO Callout -->
-        <div class="mt-16 max-w-[860px] mx-auto relative pb-6" data-reveal="up">
-          <div class="rounded-[20px] bg-primary text-cream px-8 sm:px-14 pt-12 pb-16 text-center relative overflow-hidden isolate shadow-[0_18px_46px_rgba(0,29,37,0.22)]">
+        <!-- Centered 1000px Dark Lattice Beyond SEO Banner -->
+        <div class="mt-[35px] md:mt-[45px] mb-[26px] max-w-[600px] lg:max-w-[800px] desk:max-w-[1000px] mx-auto relative z-10" data-reveal="up">
+          <div
+            class="rounded-[25px] text-cream px-[30px] md:px-[50px] pt-[40px] md:pt-[50px] pb-[40px] md:pb-[56px] text-center relative overflow-hidden isolate shadow-[0_25px_100px_rgba(0,0,0,0.25)]"
+            style="background-image: linear-gradient(-125deg, #003341 0%, #001D25 100%);"
+          >
             <img
-              src="/media/hero/hero-lattice-desktop.webp"
-              width="1440"
-              height="900"
+              src="/media/web-design/strategy-bg.webp"
+              width="1000"
+              height="667"
               alt=""
               aria-hidden="true"
               loading="lazy"
               decoding="async"
-              class="absolute inset-0 w-full h-full object-cover opacity-55 -z-10 pointer-events-none select-none"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-10 mix-blend-overlay z-0 pointer-events-none select-none"
             />
-            <LeafKicker text="Beyond SEO" tone="dark" align="center" showLeaf={false} />
-            <h3 class="mt-3 text-2xl sm:text-3xl text-cream heading-accent-dark">Looking for more than <b>SEO</b>?</h3>
-            <p class="mt-4 text-cream-muted text-sm sm:text-base leading-[1.75] max-w-[600px] mx-auto m-0">
-              SEO works best when it’s part of a bigger system. That’s why we also design high-performing websites and run thoughtful ad campaigns so everything works together to attract, convert, and grow. If you need more than SEO rankings, we’ve got you covered.
-            </p>
+            <div class="relative z-10">
+              <LeafKicker text="Beyond SEO" tone="dark" align="center" showLeaf={false} />
+              <h3 class="mt-3 text-cream heading-accent-dark text-[24px] md:text-[28px] desk:text-[36px] leading-[1.2] tracking-[-0.025em] font-serif font-semibold">
+                Looking for more than <b>SEO</b>?
+              </h3>
+              <p class="mt-[14px] mb-[10px] text-cream font-sans text-[14px] desk:text-[16px] leading-[1.6] max-w-[900px] mx-auto">
+                SEO works best when it’s part of a bigger system. That’s why we also design high-performing websites and run thoughtful ad campaigns so everything works together to attract, convert, and grow. If you need more than SEO rankings, we’ve got you covered.
+              </p>
+            </div>
           </div>
-          <div class="flex flex-wrap justify-center gap-3 -mt-6 relative z-10">
-            <Button href="/web-design/" variant="light">Web Design</Button>
-            <Button href="/ppc-ads/" variant="emerald">Advertising</Button>
+          <div class="mt-[20px] md:mt-0 md:absolute md:inset-x-0 md:bottom-0 md:translate-y-1/2 flex flex-wrap justify-center gap-3 z-20">
+            <Button
+              href="/web-design/"
+              variant="light"
+              class="!text-primary-deep !text-[10px] lg:!text-[11px] desk:!text-[12px] !shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
+            >
+              Web Design
+            </Button>
+            <Button
+              href="/ppc-ads/"
+              variant="emerald"
+              class="!text-primary-deep !text-[10px] lg:!text-[11px] desk:!text-[12px] !shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
+            >
+              Advertising
+            </Button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- AI Search / GEO Section -->
-  <section class="py-20 md:py-28">
-    <div class="container-trellis">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+  <!-- AI Search / GEO Section (clean floating graphic, 1340px container) -->
+  <section class="py-[60px] md:py-[100px] desk:py-[120px] px-[25px] desk:px-[50px] cv-auto-mobile">
+    <div class="w-full max-w-[400px] md:max-w-[800px] lg:max-w-[1200px] desk:max-w-[1340px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-[35px] lg:gap-[50px] items-center">
         <div class="lg:col-span-6 space-y-5" data-reveal="up">
           <LeafKicker text="Focused On Your Growth" />
-          <h2 class="text-primary heading-accent">Show Up Everywhere Your Customers Are <b>Searching</b></h2>
-          <p class="text-body leading-relaxed m-0">
+          <h2 class="text-primary heading-accent text-[24px] md:text-[36px] desk:text-[48px] leading-[1.2] tracking-[-0.025em]">
+            Show Up Everywhere Your Customers Are <b>Searching</b>
+          </h2>
+          <p class="text-body font-sans text-[16px] desk:text-[18px] leading-[1.8] m-0">
             People in Louisiana and across the nation are no longer only searching on Google. They’re also asking AI tools like ChatGPT, Claude, and Gemini for recommendations.
           </p>
-          <p class="text-body leading-relaxed m-0">
+          <p class="text-body font-sans text-[16px] desk:text-[18px] leading-[1.8] m-0">
             Our focus is not just on traditional Google rankings anymore. We help you show up wherever your customers might search. We are still learning a lot about how to optimize for AI, but we’re committed to continued learning and always testing for our customers.
           </p>
           <div class="pt-2">
@@ -351,12 +395,12 @@ const seoFaqs: FaqItem[] = [
             src={aiSearchImg}
             formats={['webp']}
             widths={[480, 768]}
-            sizes="(max-width: 1024px) 92vw, 560px"
-            quality={72}
+            sizes="(max-width: 1024px) 92vw, 600px"
+            quality={78}
             alt="AI search platforms including ChatGPT, Claude, and Gemini showing local business recommendations"
             loading="lazy"
             decoding="async"
-            class="w-full h-auto rounded-[18px] shadow-[0_18px_46px_rgba(0,51,65,0.12)]"
+            class="w-full h-auto block"
           />
         </div>
       </div>
@@ -373,6 +417,7 @@ const seoFaqs: FaqItem[] = [
     kicker="SEO FAQ"
     headingHtml="Common questions about <b>SEO and local search</b>"
     items={seoFaqs}
+    ctaButtonText="Contact Us"
   />
 
   <ContactSection
